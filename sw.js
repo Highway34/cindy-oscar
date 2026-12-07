@@ -1,5 +1,5 @@
 /* SW mínimo para permitir Instalar / Añadir a inicio */
-const CACHE = 'rincon-v36'; // v36: modo lectura zen, notas al margen, postal descargable, bloque Ahora mismo e índice de capítulos
+const CACHE = 'rincon-v37'; // v37: cambiar nombre a Antonio en todo el blog
 self.addEventListener('install', e => {
   self.skipWaiting();
 });
