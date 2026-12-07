@@ -1,13 +1,13 @@
 {
-  "name": "Nuestro Rincón ♥ Cindy & Oscar",
-  "short_name": "Cindy & Oscar ♥",
-  "description": "Nuestro blog ♥ poemas, eventos e ideas con amor",
+  "name": "Nuestro Rincón — Cindy y Oscar",
+  "short_name": "Cindy y Oscar",
+  "description": "Nuestro rincón: poemas, eventos, cartas e ideas.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0e0d12",
-  "theme_color": "#0e0d12",
+  "background_color": "#1f0e19",
+  "theme_color": "#1f0e19",
   "icons": [
     {
       "src": "icon-192.png",
