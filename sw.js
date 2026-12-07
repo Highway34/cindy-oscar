@@ -1,5 +1,5 @@
 /* SW mínimo para permitir Instalar / Añadir a inicio */
-const CACHE = 'rincon-v34'; // v34: constelaciones sutiles en movimiento, mapa interactivo de estrellas y planes gratis
+const CACHE = 'rincon-v35'; // v35: pregunta del día, cápsula del tiempo 2027 y guía interactiva de lugares en Bogotá
 self.addEventListener('install', e => {
   self.skipWaiting();
 });

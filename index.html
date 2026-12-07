@@ -16,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%232e1424'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' fill='%23edd0c2' font-family='Georgia,serif' font-size='28' font-weight='600'>CO</text></svg>">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=34').catch(()=>{});let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing)return;refreshing=true;location.reload();});});}</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=35').catch(()=>{});let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing)return;refreshing=true;location.reload();});});}</script>
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
@@ -1817,6 +1817,282 @@ footer.site-footer{
   vertical-align:middle;
 }
 
+/* BLOQUES INTERACTIVOS: PREGUNTA DEL DIA + CAPSULA DEL TIEMPO */
+.interactivos-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:1.5rem;
+  margin-bottom:5rem;
+}
+@media(min-width:900px){
+  .interactivos-grid{
+    grid-template-columns:1fr 1fr;
+    gap:2rem;
+    align-items:stretch;
+  }
+}
+.pregunta-card{
+  background-color:var(--vino);
+  color:var(--vino-ink);
+  padding:clamp(2rem,4vw,3rem);
+  display:flex;
+  flex-direction:column;
+  gap:1.1rem;
+}
+.pregunta-head-title{
+  font-family:var(--font-serif);
+  font-weight:600;
+  font-size:clamp(1.85rem,1.35rem + 1.5vw,2.55rem);
+  line-height:1.05;
+}
+.pregunta-texto{
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-weight:500;
+  font-size:clamp(1.6rem,1.25rem + 1.1vw,2.2rem);
+  line-height:1.25;
+}
+.pregunta-form{
+  display:flex;
+  flex-direction:column;
+  gap:.75rem;
+  margin-top:.25rem;
+}
+.pregunta-form select,.pregunta-form textarea{
+  width:100%;
+  background-color:var(--bg);
+  color:var(--ink);
+  border:none;
+  padding:.8rem 1rem;
+  font-family:var(--font-ui);
+  font-size:var(--step-body);
+}
+.pregunta-form textarea{
+  min-height:84px;
+  resize:vertical;
+  line-height:1.5;
+}
+.pregunta-acciones{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.6rem;
+}
+.pregunta-card .btn{
+  background-color:var(--vino-ink);
+  color:var(--vino);
+}
+.pregunta-card .pill{
+  background-color:var(--bg);
+  color:var(--ink);
+}
+.pregunta-hist{
+  margin-top:.5rem;
+  display:flex;
+  flex-direction:column;
+  gap:.65rem;
+}
+.pregunta-hist-item{
+  background-color:var(--bg);
+  color:var(--ink);
+  padding:.85rem 1rem;
+  font-size:var(--step-small);
+  line-height:1.5;
+}
+.pregunta-hist-meta{
+  color:var(--muted);
+  font-weight:600;
+  margin-bottom:.2rem;
+}
+
+.capsula-card{
+  background-color:var(--surface);
+  color:var(--ink);
+  padding:clamp(2rem,4vw,3rem);
+  display:flex;
+  flex-direction:column;
+  gap:1.1rem;
+}
+.capsula-card h2{
+  font-family:var(--font-serif);
+  font-weight:600;
+  font-size:clamp(1.85rem,1.35rem + 1.5vw,2.55rem);
+  line-height:1.05;
+}
+.capsula-cuenta{
+  background-color:var(--field-1);
+  color:var(--field-1-ink);
+  padding:1.1rem 1.25rem;
+  font-family:var(--font-serif);
+  font-size:clamp(1.45rem,1.15rem + 0.9vw,1.95rem);
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+}
+.capsula-lista{
+  display:flex;
+  flex-direction:column;
+  gap:.65rem;
+}
+.capsula-item{
+  background-color:var(--bg);
+  padding:.9rem 1.05rem;
+  display:flex;
+  flex-direction:column;
+  gap:.25rem;
+}
+.capsula-item-top{
+  display:flex;
+  justify-content:space-between;
+  gap:.5rem;
+  font-size:var(--step-small);
+  color:var(--muted);
+}
+.capsula-item-texto{
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-size:1.15rem;
+  color:var(--ink);
+}
+.capsula-form{
+  display:flex;
+  flex-direction:column;
+  gap:.7rem;
+  margin-top:auto;
+  padding-top:.5rem;
+}
+.capsula-form select,.capsula-form textarea{
+  width:100%;
+  background-color:var(--bg);
+  color:var(--ink);
+  border:none;
+  padding:.8rem 1rem;
+  font-family:var(--font-ui);
+  font-size:var(--step-body);
+}
+.capsula-form textarea{
+  min-height:76px;
+  resize:vertical;
+}
+
+/* GUIA INTERACTIVA DE NUESTROS LUGARES EN BOGOTA */
+.lugares-sec{
+  margin-bottom:5rem;
+}
+.lugares-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:1.25rem;
+  flex-wrap:wrap;
+  margin-bottom:1.6rem;
+}
+.lugares-head h2{
+  font-family:var(--font-serif);
+  font-weight:500;
+  font-size:var(--step-head);
+  line-height:0.98;
+  letter-spacing:-0.02em;
+}
+.lugares-head p{
+  color:var(--muted);
+  max-width:44ch;
+  margin-top:.4rem;
+}
+.lugares-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:1.1rem;
+}
+@media(min-width:720px){
+  .lugares-grid{grid-template-columns:repeat(2,1fr);gap:1.25rem}
+}
+@media(min-width:1040px){
+  .lugares-grid{grid-template-columns:repeat(3,1fr)}
+}
+.lugar-card{
+  background-color:var(--surface);
+  padding:1.6rem 1.5rem;
+  display:flex;
+  flex-direction:column;
+  gap:.6rem;
+  transition:background-color 180ms ease;
+}
+.lugar-card:hover{background-color:var(--surface-2)}
+.lugar-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:.5rem;
+}
+.lugar-zona{
+  font-size:var(--step-small);
+  color:var(--muted);
+}
+.lugar-estado{
+  font-size:var(--step-small);
+  font-weight:700;
+  padding:.18rem .58rem;
+  border:none;
+  cursor:pointer;
+  font-family:var(--font-ui);
+}
+.lugar-estado.visitado{
+  background-color:var(--estado-ok);
+  color:var(--estado-ok-ink);
+}
+.lugar-estado.pendiente{
+  background-color:var(--bg);
+  color:var(--ink);
+}
+.lugar-card h3{
+  font-family:var(--font-serif);
+  font-weight:600;
+  font-size:1.5rem;
+  line-height:1.12;
+}
+.lugar-nota{
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-size:1.18rem;
+  line-height:1.5;
+  color:var(--muted);
+}
+.lugar-add-details{
+  margin-top:1.5rem;
+}
+.lugar-add-details summary{
+  display:inline-flex;
+  align-items:center;
+  background-color:var(--surface);
+  color:var(--ink);
+  padding:.75rem 1.35rem;
+  font-size:var(--step-small);
+  font-weight:700;
+  cursor:pointer;
+  list-style:none;
+}
+.lugar-add-details summary::-webkit-details-marker{display:none}
+.lugar-add-form{
+  margin-top:1rem;
+  background-color:var(--surface);
+  padding:1.5rem;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:.85rem;
+}
+@media(min-width:640px){
+  .lugar-add-form{grid-template-columns:1fr 1fr}
+}
+.lugar-add-form input,.lugar-add-form textarea{
+  width:100%;
+  background-color:var(--bg);
+  color:var(--ink);
+  border:none;
+  padding:.8rem 1rem;
+  font-family:var(--font-ui);
+  font-size:var(--step-body);
+}
+.lugar-add-form .full{grid-column:1 / -1}
+
 .fade{animation:subir 280ms cubic-bezier(.16,1,.3,1)}
 @keyframes subir{
   from{opacity:0;transform:translateY(10px)}
@@ -1961,6 +2237,70 @@ footer.site-footer{
       <button class="btn" type="button" onclick="abrirModalAlbum()">Ver álbum completo</button>
     </div>
     <div class="mosaico-editorial" id="mosaicoPortada"></div>
+  </section>
+
+  <section class="interactivos-grid" aria-label="Espacios interactivos para los dos">
+    <article class="pregunta-card">
+      <h2 class="pregunta-head-title">Conversación de hoy</h2>
+      <div class="pregunta-texto" id="preguntaTexto"></div>
+      <div class="pregunta-form">
+        <select id="preguntaAutor" aria-label="Quién responde">
+          <option value="Cindy">Responde Cindy</option>
+          <option value="Oscar">Responde Oscar</option>
+        </select>
+        <textarea id="preguntaResp" placeholder="Escribe una respuesta breve para guardarla juntos..."></textarea>
+      </div>
+      <div class="pregunta-acciones">
+        <button class="btn" type="button" onclick="guardarRespuestaDia()">Guardar respuesta</button>
+        <button class="pill" type="button" onclick="otraPreguntaDia()">Otra pregunta</button>
+        <button class="pill" type="button" onclick="compartirPreguntaWa()">Enviar por WhatsApp</button>
+      </div>
+      <div id="msgPreg" class="msg" aria-live="polite" style="color:var(--vino-ink)"></div>
+      <div class="pregunta-hist" id="preguntaHist"></div>
+    </article>
+
+    <article class="capsula-card">
+      <h2>Cápsula del primer año</h2>
+      <p style="color:var(--muted)">Para abrir el 18 de septiembre de 2027.</p>
+      <div class="capsula-cuenta" id="capsulaCuenta">Cargando cuenta regresiva...</div>
+      <div class="capsula-lista" id="capsulaLista"></div>
+      <div class="capsula-form">
+        <select id="capAutor" aria-label="Quién sella la nota">
+          <option value="Oscar">Sella Oscar</option>
+          <option value="Cindy">Sella Cindy</option>
+        </select>
+        <textarea id="capTexto" placeholder="Escribe una promesa o deseo para nuestro primer año juntos..."></textarea>
+        <button class="btn" type="button" onclick="sellarCapsula()">Sellar en la cápsula</button>
+        <div id="msgCap" class="msg" aria-live="polite"></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="lugares-sec" aria-label="Nuestros lugares en Bogotá">
+    <div class="lugares-head">
+      <div>
+        <h2>Nuestros lugares en Bogotá</h2>
+        <p>Sitios donde ya dejamos recuerdos y rincones pendientes por descubrir juntos. Toca el estado para marcar un lugar como visitado.</p>
+      </div>
+      <div class="plan-filtros" style="margin-bottom:0" role="group" aria-label="Filtrar lugares">
+        <button class="plan-filtro-btn activo" type="button" data-flugar="todos" onclick="setFiltroLugares('todos')">Todos</button>
+        <button class="plan-filtro-btn" type="button" data-flugar="visitado" onclick="setFiltroLugares('visitado')">Ya fuimos</button>
+        <button class="plan-filtro-btn" type="button" data-flugar="pendiente" onclick="setFiltroLugares('pendiente')">Por visitar</button>
+      </div>
+    </div>
+    <div class="lugares-grid" id="lugaresGrid"></div>
+    <details class="lugar-add-details">
+      <summary>Añadir un nuevo lugar nuestro</summary>
+      <div class="lugar-add-form">
+        <input id="lNombre" placeholder="Nombre del lugar (ej. Parque de los Novios)" autocomplete="off">
+        <input id="lZona" placeholder="Zona o barrio (ej. Chapinero, Centro)" autocomplete="off">
+        <textarea id="lNota" class="full" placeholder="Recuerdo o plan que queremos hacer ahí..." style="min-height:74px"></textarea>
+        <div class="full">
+          <button class="btn" type="button" onclick="agregarLugar()">Guardar lugar</button>
+          <div id="msgLugar" class="msg" aria-live="polite"></div>
+        </div>
+      </div>
+    </details>
   </section>
 
   <!-- MODAL ALBUM DE FOTOS DEDICADO -->
@@ -2308,7 +2648,7 @@ function poemaSorpresa(){
 }
 function exportarRespaldo(){
   try{
-    const data = {poemas:lista, eventos:eventos||[], ideas:ideas||[], musica:musica||[], planesChecks:store.get('planes-checks',{}), planesCustom:store.get('planes-custom',[]), cartasCustom:store.get('cartas-custom',[]), cartasLeidas:store.get('cartas-leidas',{}), fecha:new Date().toISOString()};
+    const data = {poemas:lista, eventos:eventos||[], ideas:ideas||[], musica:musica||[], planesChecks:store.get('planes-checks',{}), planesCustom:store.get('planes-custom',[]), cartasCustom:store.get('cartas-custom',[]), cartasLeidas:store.get('cartas-leidas',{}), preguntasResp:store.get('preguntas-resp',[]), capsulaNotas:store.get('capsula-2027',[]), lugaresChecks:store.get('lugares-checks',{}), lugaresCustom:store.get('lugares-custom',[]), fecha:new Date().toISOString()};
     const blob = new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
     const a = document.createElement('a'); a.href=URL.createObjectURL(blob);
     a.download='respaldo-nuestro-rincon.json'; a.click();
@@ -4062,6 +4402,209 @@ function siguienteEstrella(){
     pointer.active = false;
   }, {passive: true});
 })();
+
+// --- PREGUNTA DEL DIA PARA LOS DOS ---
+const PREGUNTAS_DIA = [
+  "¿Cuál fue el pequeño momento de esta semana en el que más te habría gustado abrazarme?",
+  "Si pudiéramos repetir una de nuestras citas exactamente igual, ¿cuál elegirías hoy?",
+  "¿Qué canción te recuerda inmediatamente a nosotros?",
+  "¿Qué es algo sencillo que hacemos juntos y que te da mucha paz?",
+  "Si hoy tuviéramos tres horas libres sin celular, ¿a dónde nos escaparíamos?",
+  "¿Qué detalle mío te hizo sonreír sin que yo me diera cuenta?",
+  "¿Cuál es el plan gratuito que más ganas tienes de hacer conmigo pronto?",
+  "¿En qué lugar de Bogotá te gustaría que nos tomáramos la próxima foto?",
+  "¿Qué hábito bonito te gustaría que inventáramos solo para nosotros dos?",
+  "¿Cuál ha sido tu recuerdo favorito desde el 18 de septiembre?",
+  "Si escribiéramos una carta para dentro de cinco años, ¿qué frase no podría faltar?",
+  "¿Qué comida o café se ha vuelto oficialmente nuestro?",
+  "¿Qué es lo que más admiras de cómo somos cuando estamos solos?",
+  "Si hoy fuera un domingo sin afán, ¿cómo empezaría nuestra mañana?",
+  "¿Qué libro, película o disco quieres que compartamos juntos este mes?",
+  "¿Cuál fue la primera vez que pensaste que esto iba en serio?",
+  "¿Qué aroma, clima o sonido te hace pensar en mí?",
+  "Si tuviéramos que ponerle título a este capítulo de nuestra historia, ¿cómo se llamaría?"
+];
+let preguntaIdx = (() => {
+  const hoy = new Date();
+  const seed = hoy.getFullYear() * 372 + hoy.getMonth() * 31 + hoy.getDate();
+  return seed % PREGUNTAS_DIA.length;
+})();
+
+function pintarPreguntaDia(){
+  const el = document.getElementById('preguntaTexto');
+  if(el) el.textContent = PREGUNTAS_DIA[preguntaIdx];
+  const hist = document.getElementById('preguntaHist');
+  if(!hist) return;
+  const arr = store.get('preguntas-resp', []);
+  const recientes = Array.isArray(arr) ? arr.slice(0, 3) : [];
+  hist.innerHTML = '';
+  recientes.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'pregunta-hist-item';
+    div.innerHTML = '<div class="pregunta-hist-meta">' + esc(item.autor) + ' · ' + esc(fmtFecha(item.fecha)) + '</div><div>' + esc(item.respuesta) + '</div>';
+    hist.appendChild(div);
+  });
+}
+function otraPreguntaDia(){
+  preguntaIdx = (preguntaIdx + 1) % PREGUNTAS_DIA.length;
+  pintarPreguntaDia();
+}
+function guardarRespuestaDia(){
+  const autor = (document.getElementById('preguntaAutor') || {}).value || 'Cindy';
+  const ta = document.getElementById('preguntaResp');
+  const txt = (ta ? ta.value : '').trim();
+  if(!txt){ toast('msgPreg', 'Escribe primero tu respuesta.'); return; }
+  const arr = store.get('preguntas-resp', []);
+  const listaR = Array.isArray(arr) ? arr : [];
+  listaR.unshift({
+    pregunta: PREGUNTAS_DIA[preguntaIdx],
+    autor: autor,
+    respuesta: txt,
+    fecha: new Date().toISOString().slice(0, 10)
+  });
+  store.set('preguntas-resp', listaR);
+  if(ta) ta.value = '';
+  pintarPreguntaDia();
+  toast('msgPreg', 'Respuesta guardada en este dispositivo.');
+}
+function compartirPreguntaWa(){
+  const ta = document.getElementById('preguntaResp');
+  const resp = (ta ? ta.value : '').trim();
+  const q = PREGUNTAS_DIA[preguntaIdx];
+  const texto = resp
+    ? 'Pregunta de hoy en Nuestro Rincón: "' + q + '" Mi respuesta: ' + resp
+    : 'Pregunta de hoy en Nuestro Rincón: "' + q + '" ¿Tú qué respondes?';
+  window.open('https://wa.me/?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+}
+pintarPreguntaDia();
+
+// --- CAPSULA DEL TIEMPO (18 DE SEPTIEMBRE DE 2027) ---
+const CAPSULA_FECHA = new Date('2027-09-18T00:00:00');
+const CAPSULA_BASE = [
+  {
+    autor: "Oscar",
+    fecha: "2026-12-07",
+    texto: "Si estamos leyendo esto el 18 de septiembre de 2027, cumplimos nuestro primer año juntos. Gracias por cada tarde simple, por tu risa y por seguir eligiéndome cada día."
+  }
+];
+function actualizarCuentaCapsula(){
+  const el = document.getElementById('capsulaCuenta');
+  if(!el) return;
+  const ahora = new Date();
+  const diff = CAPSULA_FECHA - ahora;
+  if(diff <= 0){
+    el.textContent = 'La cápsula del primer año ya está abierta.';
+    return;
+  }
+  const dias = Math.floor(diff / 86400000);
+  const horas = Math.floor((diff % 86400000) / 3600000);
+  el.textContent = 'Faltan ' + dias + ' días y ' + horas + ' horas para abrirla';
+}
+function pintarCapsula(){
+  const cont = document.getElementById('capsulaLista');
+  if(!cont) return;
+  const abierta = new Date() >= CAPSULA_FECHA;
+  const custom = store.get('capsula-2027', []);
+  const todas = [...CAPSULA_BASE, ...(Array.isArray(custom) ? custom : [])];
+  cont.innerHTML = '';
+  todas.forEach(n => {
+    const div = document.createElement('div');
+    div.className = 'capsula-item';
+    div.innerHTML = '<div class="capsula-item-top"><span>De ' + esc(n.autor) + ' · ' + esc(fmtFecha(n.fecha)) + '</span><span>' + (abierta ? 'Abierta' : 'Sellada hasta sep 2027') + '</span></div>' +
+      '<div class="capsula-item-texto">' + (abierta ? esc(n.texto) : 'Mensaje sellado esperando nuestro primer aniversario.') + '</div>';
+    cont.appendChild(div);
+  });
+}
+function sellarCapsula(){
+  const autor = (document.getElementById('capAutor') || {}).value || 'Oscar';
+  const ta = document.getElementById('capTexto');
+  const txt = (ta ? ta.value : '').trim();
+  if(!txt){ toast('msgCap', 'Escribe tu mensaje para sellarlo.'); return; }
+  const arr = store.get('capsula-2027', []);
+  const listaC = Array.isArray(arr) ? arr : [];
+  listaC.push({autor: autor, texto: txt, fecha: new Date().toISOString().slice(0, 10)});
+  store.set('capsula-2027', listaC);
+  if(ta) ta.value = '';
+  pintarCapsula();
+  toast('msgCap', 'Nota sellada para el 18 de septiembre de 2027.');
+}
+actualizarCuentaCapsula();
+setInterval(actualizarCuentaCapsula, 60000);
+pintarCapsula();
+
+// --- GUIA INTERACTIVA DE NUESTROS LUGARES EN BOGOTA ---
+const LUGARES_BASE = [
+  {id:"l_guadalupe", nombre:"Cerro de Guadalupe", zona:"Cerros Orientales", nota:"Subimos entre pinos viendo toda Bogotá bajo un cielo despejado.", visitadoDefault:true},
+  {id:"l_candelaria", nombre:"Callejón de La Candelaria", zona:"Centro Histórico", nota:"Caminata bajo los paraguas de colores y hora azul entre faroles.", visitadoDefault:true},
+  {id:"l_cinemateca", nombre:"Cinemateca de Bogotá", zona:"Las Nieves", nota:"Cine francés, escaleras con luz y un beso robado al salir.", visitadoDefault:true},
+  {id:"l_ceramica", nombre:"Taller de pintura en cerámica", zona:"Bogotá", nota:"Delantales verdes, café tibio y manos manchadas de pintura.", visitadoDefault:true},
+  {id:"l_virgilio", nombre:"Biblioteca Virgilio Barco", zona:"Teusaquillo", nota:"Plan gratuito para leer juntos junto a los espejos de agua.", visitadoDefault:false},
+  {id:"l_botero", nombre:"Museo Botero", zona:"La Candelaria", nota:"Entrada libre para recorrer salas sin afán y tomar café al salir.", visitadoDefault:false},
+  {id:"l_simon", nombre:"Parque Simón Bolívar", zona:"Salitre", nota:"Picnic sobre el pasto con cartas escritas a mano y atardecer.", visitadoDefault:false},
+  {id:"l_novios", nombre:"Parque de los Novios", zona:"Barrios Unidos", nota:"Caminata tranquila alrededor del lago al caer la tarde.", visitadoDefault:false},
+  {id:"l_monserrate", nombre:"Monserrate", zona:"Cerros Orientales", nota:"Subir temprano juntos a ver amanecer sobre la ciudad.", visitadoDefault:false}
+];
+let filtroLugaresActual = 'todos';
+
+function setFiltroLugares(f){
+  filtroLugaresActual = f;
+  document.querySelectorAll('[data-flugar]').forEach(b => {
+    b.classList.toggle('activo', b.getAttribute('data-flugar') === f);
+  });
+  pintarLugares();
+}
+function toggleLugarVisitado(id, defaultVal){
+  const checks = store.get('lugares-checks', {});
+  const cur = (checks[id] !== undefined) ? !!checks[id] : !!defaultVal;
+  checks[id] = !cur;
+  store.set('lugares-checks', checks);
+  pintarLugares();
+}
+function pintarLugares(){
+  const cont = document.getElementById('lugaresGrid');
+  if(!cont) return;
+  const checks = store.get('lugares-checks', {});
+  const custom = store.get('lugares-custom', []);
+  const todos = [...LUGARES_BASE, ...(Array.isArray(custom) ? custom : [])].map(l => ({
+    ...l,
+    visitado: (checks[l.id] !== undefined) ? !!checks[l.id] : !!l.visitadoDefault
+  }));
+  const visibles = todos.filter(l => {
+    if(filtroLugaresActual === 'visitado') return l.visitado;
+    if(filtroLugaresActual === 'pendiente') return !l.visitado;
+    return true;
+  });
+  cont.innerHTML = '';
+  if(!visibles.length){
+    cont.innerHTML = '<div class="empty">No hay lugares en este filtro.</div>';
+    return;
+  }
+  visibles.forEach(l => {
+    const card = document.createElement('article');
+    card.className = 'lugar-card';
+    card.innerHTML = '<div class="lugar-top"><span class="lugar-zona">' + esc(l.zona || 'Bogotá') + '</span><button type="button" class="lugar-estado ' + (l.visitado ? 'visitado' : 'pendiente') + '">' + (l.visitado ? 'Ya fuimos' : 'Por visitar') + '</button></div>' +
+      '<h3>' + esc(l.nombre) + '</h3>' +
+      '<p class="lugar-nota">' + esc(l.nota || '') + '</p>';
+    card.querySelector('.lugar-estado').onclick = () => toggleLugarVisitado(l.id, l.visitadoDefault);
+    cont.appendChild(card);
+  });
+}
+function agregarLugar(){
+  const nom = (document.getElementById('lNombre') || {}).value.trim();
+  const zona = (document.getElementById('lZona') || {}).value.trim() || 'Bogotá';
+  const nota = (document.getElementById('lNota') || {}).value.trim();
+  if(!nom){ toast('msgLugar', 'Escribe el nombre del lugar.'); return; }
+  const arr = store.get('lugares-custom', []);
+  const listaL = Array.isArray(arr) ? arr : [];
+  listaL.unshift({id: 'lc_' + Date.now(), nombre: nom, zona: zona, nota: nota || 'Nuevo rincón para nuestra lista.', visitadoDefault: false});
+  store.set('lugares-custom', listaL);
+  document.getElementById('lNombre').value = '';
+  document.getElementById('lZona').value = '';
+  document.getElementById('lNota').value = '';
+  pintarLugares();
+  toast('msgLugar', 'Lugar añadido a nuestra guía.');
+}
+pintarLugares();
 
 </script>
 </body>
