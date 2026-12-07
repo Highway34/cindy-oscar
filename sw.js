@@ -1,5 +1,5 @@
 /* SW mínimo para permitir Instalar / Añadir a inicio */
-const CACHE = 'rincon-v35'; // v35: pregunta del día, cápsula del tiempo 2027 y guía interactiva de lugares en Bogotá
+const CACHE = 'rincon-v36'; // v36: modo lectura zen, notas al margen, postal descargable, bloque Ahora mismo e índice de capítulos
 self.addEventListener('install', e => {
   self.skipWaiting();
 });

@@ -16,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%232e1424'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' fill='%23edd0c2' font-family='Georgia,serif' font-size='28' font-weight='600'>CO</text></svg>">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=35').catch(()=>{});let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing)return;refreshing=true;location.reload();});});}</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=36').catch(()=>{});let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing)return;refreshing=true;location.reload();});});}</script>
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
@@ -2093,6 +2093,246 @@ footer.site-footer{
 }
 .lugar-add-form .full{grid-column:1 / -1}
 
+/* BARRA DE PROGRESO DE LECTURA */
+#scrollProgress{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:3px;
+  background-color:var(--accent);
+  transform-origin:left center;
+  transform:scaleX(0);
+  z-index:90;
+  pointer-events:none;
+}
+
+/* INDICE RAPIDO DE CAPITULOS */
+.chapter-nav{
+  position:sticky;
+  top:0;
+  z-index:35;
+  background-color:var(--bg);
+  padding:.65rem var(--gutter);
+  margin:0 0 2.5rem;
+}
+.chapter-nav-inner{
+  max-width:var(--max-w);
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  gap:.35rem;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.chapter-nav-inner::-webkit-scrollbar{display:none}
+.chapter-link{
+  flex:0 0 auto;
+  text-decoration:none;
+  color:var(--muted);
+  font-family:var(--font-ui);
+  font-size:var(--step-small);
+  font-weight:500;
+  padding:.48rem .85rem;
+  min-height:38px;
+  display:inline-flex;
+  align-items:center;
+  transition:background-color 180ms ease,color 180ms ease;
+}
+.chapter-link:hover{color:var(--ink);background-color:var(--surface)}
+.chapter-link.activo{
+  background-color:var(--accent);
+  color:var(--accent-ink);
+  font-weight:700;
+}
+
+/* BLOQUE EDITORIAL AHORA MISMO (NOW) */
+.ahora-sec{
+  margin-bottom:5rem;
+}
+.ahora-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:1rem;
+  flex-wrap:wrap;
+  margin-bottom:1.5rem;
+}
+.ahora-head h2{
+  font-family:var(--font-serif);
+  font-weight:500;
+  font-size:var(--step-head);
+  line-height:0.98;
+  letter-spacing:-0.02em;
+}
+.ahora-head p{
+  color:var(--muted);
+  margin-top:.35rem;
+  max-width:44ch;
+}
+.ahora-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:1rem;
+}
+@media(min-width:640px){
+  .ahora-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(min-width:1024px){
+  .ahora-grid{grid-template-columns:repeat(4,1fr);gap:1.25rem}
+}
+.ahora-item{
+  background-color:var(--surface);
+  padding:1.5rem 1.4rem;
+  display:flex;
+  flex-direction:column;
+  gap:.45rem;
+}
+.ahora-lbl{
+  font-size:var(--step-small);
+  font-weight:700;
+  color:var(--muted);
+}
+.ahora-val{
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-size:1.35rem;
+  line-height:1.3;
+  color:var(--ink);
+}
+.ahora-edit-panel{
+  display:none;
+  margin-top:1.25rem;
+  background-color:var(--surface);
+  padding:1.5rem;
+}
+.ahora-edit-panel.abierto{display:block;animation:subir 200ms ease}
+.ahora-edit-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:.85rem;
+  margin-bottom:1rem;
+}
+@media(min-width:640px){
+  .ahora-edit-grid{grid-template-columns:1fr 1fr}
+}
+.ahora-edit-panel input{
+  width:100%;
+  background-color:var(--bg);
+  color:var(--ink);
+  border:none;
+  padding:.78rem 1rem;
+  font-family:var(--font-ui);
+  font-size:var(--step-body);
+}
+
+/* MODO LECTURA ZEN + BARRA DE HERRAMIENTAS DEL VISOR + MARGINALIA */
+.visor-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.65rem;
+  flex-wrap:wrap;
+  margin-bottom:1.8rem;
+}
+.visor-tools{
+  display:flex;
+  align-items:center;
+  gap:.45rem;
+  flex-wrap:wrap;
+}
+.vbtn{
+  background-color:var(--papel-ink);
+  color:var(--papel);
+  border:none;
+  padding:.52rem .9rem;
+  min-height:38px;
+  font-family:var(--font-ui);
+  font-size:var(--step-small);
+  font-weight:600;
+  cursor:pointer;
+  transition:opacity 160ms ease;
+}
+.vbtn:hover{opacity:.86}
+.vbtn.sec{
+  background-color:transparent;
+  color:var(--papel-ink);
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+#visor.zen,#cartaVisor.zen{
+  position:fixed;
+  inset:0;
+  z-index:72;
+  margin:0;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  padding:clamp(2rem,5vw,4.5rem) clamp(1.5rem,8vw,6rem);
+}
+#visor.zen .visor-inner,#cartaVisor.zen .visor-inner{
+  max-width:740px;
+  margin:0 auto;
+}
+.marginalia-box{
+  margin-top:2.8rem;
+  padding-top:2rem;
+  background-color:var(--bg);
+  color:var(--ink);
+  padding:1.6rem 1.5rem;
+}
+.marginalia-box h3{
+  font-family:var(--font-serif);
+  font-weight:600;
+  font-size:1.5rem;
+  margin-bottom:.35rem;
+}
+.marginalia-sub{
+  font-size:var(--step-small);
+  color:var(--muted);
+  margin-bottom:1rem;
+}
+.marginalia-lista{
+  display:flex;
+  flex-direction:column;
+  gap:.65rem;
+  margin-bottom:1.1rem;
+}
+.marginalia-nota{
+  background-color:var(--surface);
+  padding:.85rem 1rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:.75rem;
+}
+.marginalia-nota-txt{
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-size:1.18rem;
+  line-height:1.45;
+  color:var(--ink);
+}
+.marginalia-nota-meta{
+  font-size:var(--step-small);
+  color:var(--muted);
+  margin-bottom:.2rem;
+}
+.marginalia-form{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.6rem;
+}
+.marginalia-form select,.marginalia-form input{
+  background-color:var(--surface);
+  color:var(--ink);
+  border:none;
+  padding:.72rem .95rem;
+  font-family:var(--font-ui);
+  font-size:var(--step-small);
+  min-height:42px;
+}
+.marginalia-form input{flex:1 1 220px}
+
 .fade{animation:subir 280ms cubic-bezier(.16,1,.3,1)}
 @keyframes subir{
   from{opacity:0;transform:translateY(10px)}
@@ -2109,6 +2349,7 @@ footer.site-footer{
 </style>
 </head>
 <body>
+<div id="scrollProgress" aria-hidden="true"></div>
 <canvas id="cieloConstelaciones" aria-hidden="true"></canvas>
 <div id="campanaPanel" role="button" tabindex="0" aria-label="Abrir poema nuevo" onclick="abrirPoemaNuevo()"></div>
 
@@ -2202,8 +2443,20 @@ footer.site-footer{
   </div>
 </section>
 
+<nav class="chapter-nav" aria-label="Índice de capítulos">
+  <div class="chapter-nav-inner">
+    <a class="chapter-link activo" href="#arriba" data-chap="arriba">Portada</a>
+    <a class="chapter-link" href="#capEstrellas" data-chap="capEstrellas">Estrellas</a>
+    <a class="chapter-link" href="#capAhora" data-chap="capAhora">Ahora</a>
+    <a class="chapter-link" href="#capRecuerdos" data-chap="capRecuerdos">Recuerdos</a>
+    <a class="chapter-link" href="#capConversacion" data-chap="capConversacion">Conversación</a>
+    <a class="chapter-link" href="#capLugares" data-chap="capLugares">Lugares</a>
+    <a class="chapter-link" href="#capArchivo" data-chap="capArchivo">Archivo</a>
+  </div>
+</nav>
+
 <div class="wrap">
-  <section class="constelacion-sec" aria-label="Constelación de nuestra historia">
+  <section class="constelacion-sec" id="capEstrellas" aria-label="Constelación de nuestra historia">
     <div class="constelacion-head">
       <div>
         <h2>Mapa de nuestras estrellas</h2>
@@ -2228,7 +2481,40 @@ footer.site-footer{
     </div>
   </section>
 
-  <section class="galeria-portada" aria-label="Galería de recuerdos">
+  <section class="ahora-sec" id="capAhora" aria-label="Lo que compartimos esta semana">
+    <div class="ahora-head">
+      <div>
+        <h2>Ahora mismo</h2>
+        <p>Una foto breve de esta semana: lo que escuchamos, lo que tenemos en mente y cómo estamos hoy.</p>
+      </div>
+      <button class="pill" type="button" onclick="toggleEditarAhora()">Actualizar ahora</button>
+    </div>
+    <div class="ahora-grid" id="ahoraGrid"></div>
+    <div class="ahora-edit-panel" id="ahoraEditPanel">
+      <div class="ahora-edit-grid">
+        <div class="input-field" style="margin-bottom:0">
+          <label class="lbl" for="ahEscuchando">Escuchando juntos</label>
+          <input id="ahEscuchando" autocomplete="off">
+        </div>
+        <div class="input-field" style="margin-bottom:0">
+          <label class="lbl" for="ahViendo">Viendo o leyendo</label>
+          <input id="ahViendo" autocomplete="off">
+        </div>
+        <div class="input-field" style="margin-bottom:0">
+          <label class="lbl" for="ahAntojo">Próximo antojo o plan</label>
+          <input id="ahAntojo" autocomplete="off">
+        </div>
+        <div class="input-field" style="margin-bottom:0">
+          <label class="lbl" for="ahEstado">Estado de hoy</label>
+          <input id="ahEstado" autocomplete="off">
+        </div>
+      </div>
+      <button class="btn" type="button" onclick="guardarAhora()">Guardar cambios</button>
+      <div id="msgAhora" class="msg" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="galeria-portada" id="capRecuerdos" aria-label="Galería de recuerdos">
     <div class="galeria-head">
       <div>
         <h2>Recuerdos recientes</h2>
@@ -2239,7 +2525,7 @@ footer.site-footer{
     <div class="mosaico-editorial" id="mosaicoPortada"></div>
   </section>
 
-  <section class="interactivos-grid" aria-label="Espacios interactivos para los dos">
+  <section class="interactivos-grid" id="capConversacion" aria-label="Espacios interactivos para los dos">
     <article class="pregunta-card">
       <h2 class="pregunta-head-title">Conversación de hoy</h2>
       <div class="pregunta-texto" id="preguntaTexto"></div>
@@ -2276,7 +2562,7 @@ footer.site-footer{
     </article>
   </section>
 
-  <section class="lugares-sec" aria-label="Nuestros lugares en Bogotá">
+  <section class="lugares-sec" id="capLugares" aria-label="Nuestros lugares en Bogotá">
     <div class="lugares-head">
       <div>
         <h2>Nuestros lugares en Bogotá</h2>
@@ -2338,7 +2624,7 @@ footer.site-footer{
   <div id="efimero" aria-label="Poema efímero de hoy" role="status"></div>
   <div id="aniv" aria-label="Aniversario del 18" role="status"></div>
 
-  <nav class="tabs" aria-label="Secciones">
+  <nav class="tabs" id="capArchivo" aria-label="Secciones">
     <button id="tabPoemas" type="button" class="activo" onclick="mostrar('poemas')">Poemas <span class="n" id="nPoemas"></span></button>
     <button id="tabEventos" type="button" onclick="mostrar('eventos')">Eventos <span class="n" id="nEv"></span></button>
     <button id="tabIdeas" type="button" onclick="mostrar('ideas')">Ideas <span class="n" id="nIdeas"></span></button>
@@ -2356,10 +2642,37 @@ footer.site-footer{
     <div class="grid" id="lista"></div>
 
     <div id="visor" role="dialog" aria-modal="false" aria-labelledby="vTitulo">
-      <h2 id="vTitulo"></h2>
-      <div class="fecha-v" id="vFecha"></div>
-      <div class="texto" id="vTexto"></div>
-      <button class="cerrar" type="button" onclick="cerrar()">Cerrar poema</button>
+      <div class="visor-inner">
+        <div class="visor-bar">
+          <div class="visor-tools">
+            <button class="vbtn sec" type="button" onclick="navegarPoema(-1)">Anterior</button>
+            <button class="vbtn sec" type="button" onclick="navegarPoema(1)">Siguiente</button>
+          </div>
+          <div class="visor-tools">
+            <button class="vbtn sec" type="button" onclick="ajustarLetraVisor(-1)" aria-label="Reducir tamaño de letra">A-</button>
+            <button class="vbtn sec" type="button" onclick="ajustarLetraVisor(1)" aria-label="Aumentar tamaño de letra">A+</button>
+            <button class="vbtn" type="button" id="btnZenPoema" onclick="toggleZen('visor','btnZenPoema')">Modo lectura</button>
+            <button class="vbtn" type="button" onclick="descargarPostalPoema()">Guardar postal</button>
+          </div>
+        </div>
+        <h2 id="vTitulo"></h2>
+        <div class="fecha-v" id="vFecha"></div>
+        <div class="texto" id="vTexto"></div>
+        <div class="marginalia-box" id="visorMarginalia">
+          <h3>Notas al margen</h3>
+          <p class="marginalia-sub">Subraya un verso o deja una nota pequeña junto a este poema.</p>
+          <div class="marginalia-lista" id="marginaliaLista"></div>
+          <div class="marginalia-form">
+            <select id="margAutor" aria-label="Quién anota">
+              <option value="Cindy">Cindy</option>
+              <option value="Oscar">Oscar</option>
+            </select>
+            <input id="margTexto" placeholder="Ej. Mi verso favorito es el último..." autocomplete="off">
+            <button class="btn" type="button" onclick="agregarMarginalia()">Anotar</button>
+          </div>
+        </div>
+        <button class="cerrar" type="button" onclick="cerrar()">Cerrar poema</button>
+      </div>
     </div>
 
     <div class="form">
@@ -2515,7 +2828,10 @@ footer.site-footer{
         <div class="frasco-texto" id="frascoTexto">Toca el botón para sacar un papelito del frasco.</div>
       </div>
       <div class="frasco-acciones">
-        <button class="btn" type="button" onclick="sacarRazon()">Sacar un papelito</button>
+        <div style="display:flex;gap:.65rem;flex-wrap:wrap">
+          <button class="btn" type="button" onclick="sacarRazon()">Sacar un papelito</button>
+          <button class="pill" type="button" style="background-color:var(--papel);color:var(--papel-ink);font-weight:700" onclick="descargarPostalRazon()">Guardar postal</button>
+        </div>
         <div class="frasco-contador" id="frascoContador">50 razones guardadas para ti</div>
       </div>
     </div>
@@ -2527,12 +2843,21 @@ footer.site-footer{
     <div class="cartas-grid" id="listaCartas"></div>
 
     <div id="cartaVisor" role="dialog" aria-modal="false" aria-labelledby="cvTitulo">
-      <div class="carta-para">Para: Cindy</div>
-      <h2 id="cvTitulo"></h2>
-      <div class="fecha-v" id="cvCuando"></div>
-      <div class="texto" id="cvTexto"></div>
-      <div class="carta-firma">Con todo mi amor,<br>Oscar</div>
-      <button class="cerrar" type="button" onclick="cerrarCarta()">Doblar y guardar carta</button>
+      <div class="visor-inner">
+        <div class="visor-bar">
+          <div class="carta-para" style="margin-bottom:0">Para: Cindy</div>
+          <div class="visor-tools">
+            <button class="vbtn sec" type="button" onclick="ajustarLetraVisor(-1)" aria-label="Reducir tamaño de letra">A-</button>
+            <button class="vbtn sec" type="button" onclick="ajustarLetraVisor(1)" aria-label="Aumentar tamaño de letra">A+</button>
+            <button class="vbtn" type="button" id="btnZenCarta" onclick="toggleZen('cartaVisor','btnZenCarta')">Modo lectura</button>
+          </div>
+        </div>
+        <h2 id="cvTitulo"></h2>
+        <div class="fecha-v" id="cvCuando"></div>
+        <div class="texto" id="cvTexto"></div>
+        <div class="carta-firma">Con todo mi amor,<br>Oscar</div>
+        <button class="cerrar" type="button" onclick="cerrarCarta()">Doblar y guardar carta</button>
+      </div>
     </div>
 
     <div class="form">
@@ -2640,15 +2965,11 @@ function toggleLike(key, btn){
 function poemaSorpresa(){
   const todos = todosPoemas(); if(!todos.length) return;
   const p = todos[Math.floor(Math.random()*todos.length)];
-  document.getElementById('vTitulo').textContent=p.titulo;
-  document.getElementById('vFecha').textContent=fmtFecha(p.fecha);
-  document.getElementById('vTexto').textContent=p.texto;
-  document.getElementById('visor').style.display='block';
-  document.getElementById('visor').scrollIntoView({behavior:'smooth',block:'center'});
+  abrirPoemaObj(p);
 }
 function exportarRespaldo(){
   try{
-    const data = {poemas:lista, eventos:eventos||[], ideas:ideas||[], musica:musica||[], planesChecks:store.get('planes-checks',{}), planesCustom:store.get('planes-custom',[]), cartasCustom:store.get('cartas-custom',[]), cartasLeidas:store.get('cartas-leidas',{}), preguntasResp:store.get('preguntas-resp',[]), capsulaNotas:store.get('capsula-2027',[]), lugaresChecks:store.get('lugares-checks',{}), lugaresCustom:store.get('lugares-custom',[]), fecha:new Date().toISOString()};
+    const data = {poemas:lista, eventos:eventos||[], ideas:ideas||[], musica:musica||[], planesChecks:store.get('planes-checks',{}), planesCustom:store.get('planes-custom',[]), cartasCustom:store.get('cartas-custom',[]), cartasLeidas:store.get('cartas-leidas',{}), preguntasResp:store.get('preguntas-resp',[]), capsulaNotas:store.get('capsula-2027',[]), lugaresChecks:store.get('lugares-checks',{}), lugaresCustom:store.get('lugares-custom',[]), marginalia:store.get('marginalia-poemas',{}), ahoraMismo:store.get('ahora-mismo',null), fecha:new Date().toISOString()};
     const blob = new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
     const a = document.createElement('a'); a.href=URL.createObjectURL(blob);
     a.download='respaldo-nuestro-rincon.json'; a.click();
@@ -2717,7 +3038,7 @@ function pintar(){
     const badge = p.origen==='fijo'? 'En la página' : p.origen==='nube'? 'Compartido' : 'Solo este dispositivo';
     d.innerHTML=`<h3>${esc(p.titulo)}${tagNuevo}</h3><div class="fecha">${esc(fmtFecha(p.fecha))} · ${badge}</div><p>${esc((p.texto||'').slice(0,130))}...</p><div class="card-foot"><span class="ver">Leer poema</span><button class="like${liked?' liked':''}" type="button" aria-label="Me encanta">${liked?'Me encanta (1)':'Me encanta'}</button>${(p.origen==='local'||p.origen==='nube')?'<button class="borrar" type="button">Borrar</button>':''}</div>`;
     const idxReal = p.origen==='local'? lista.findIndex(x=>(x.lid||x.titulo+x.fecha)===(p.lid||p.titulo+p.fecha)) : -1;
-    const open=()=>{ document.getElementById('vTitulo').textContent=p.titulo; document.getElementById('vFecha').textContent=fmtFecha(p.fecha); document.getElementById('vTexto').textContent=p.texto; document.getElementById('visor').style.display='block'; document.getElementById('visor').scrollIntoView({behavior:'smooth',block:'center'}); };
+    const open=()=>{ abrirPoemaObj(p); };
     d.onclick=(e)=>{
       if(e.target.classList.contains('like')){ toggleLike(key); return; }
       if(e.target.classList.contains('borrar')){
@@ -2791,11 +3112,7 @@ function abrirPoemaNuevo(){
     const p=ultimoPoema() || window.poemaNuevoActual; if(!p) return;
     document.getElementById('campanaPanel').style.display='none';
     mostrar('poemas');
-    document.getElementById('vTitulo').textContent=p.titulo;
-    document.getElementById('vFecha').textContent=fmtFecha(p.fecha);
-    document.getElementById('vTexto').textContent=p.texto;
-    document.getElementById('visor').style.display='block';
-    setTimeout(()=>{ document.getElementById('visor').scrollIntoView({behavior:'smooth',block:'center'}); },60);
+    abrirPoemaObj(p);
   }catch(e){}
 }
 // --- CUENTA REGRESIVA próximo evento fijo ---
@@ -2822,13 +3139,14 @@ setInterval(actualizarCuenta,30000);
 function abrir(i){
   const todos = todosPoemas();
   const p = todos[i]; if(!p) return;
-  document.getElementById('vTitulo').textContent = p.titulo;
-  document.getElementById('vFecha').textContent = fmtFecha(p.fecha);
-  document.getElementById('vTexto').textContent = p.texto;
-  document.getElementById('visor').style.display='block';
-  document.getElementById('visor').scrollIntoView({behavior:'smooth',block:'center'});
+  abrirPoemaObj(p);
 }
-function cerrar(){ document.getElementById('visor').style.display='none'; }
+function cerrar(){
+  const v = document.getElementById('visor');
+  if(v){ v.style.display='none'; v.classList.remove('zen'); }
+  const bz = document.getElementById('btnZenPoema'); if(bz) bz.textContent = 'Modo lectura';
+  document.body.style.overflow = '';
+}
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') cerrar(); });
 function agregar(){
   const t=document.getElementById('fTitulo').value.trim();
@@ -3793,7 +4111,9 @@ function abrirCarta(carta){
 
 function cerrarCarta(){
   const cv = document.getElementById('cartaVisor');
-  if(cv) cv.style.display = 'none';
+  if(cv){ cv.style.display = 'none'; cv.classList.remove('zen'); }
+  const bz = document.getElementById('btnZenCarta'); if(bz) bz.textContent = 'Modo lectura';
+  document.body.style.overflow = '';
 }
 document.addEventListener('keydown', e => { if(e.key==='Escape') cerrarCarta(); });
 
@@ -4211,13 +4531,7 @@ function seleccionarEstrella(idx){
         mostrar('poemas');
         const todos = todosPoemas();
         const p = todos.find(x => x.titulo === e.poemaTitulo) || todos[0];
-        if(p){
-          document.getElementById('vTitulo').textContent = p.titulo;
-          document.getElementById('vFecha').textContent = fmtFecha(p.fecha);
-          document.getElementById('vTexto').textContent = p.texto;
-          document.getElementById('visor').style.display = 'block';
-          setTimeout(() => document.getElementById('visor').scrollIntoView({behavior:'smooth', block:'center'}), 60);
-        }
+        if(p){ abrirPoemaObj(p); }
       }
     };
   }
@@ -4605,6 +4919,268 @@ function agregarLugar(){
   toast('msgLugar', 'Lugar añadido a nuestra guía.');
 }
 pintarLugares();
+
+// --- MODO LECTURA ZEN, NAVEGACION DE POEMAS, TAMANO DE LETRA Y MARGINALIA ---
+let poemaActualObj = null;
+let visorEscalaLetra = Number(store.get('visor-escala', 1)) || 1;
+
+function aplicarEscalaVisor(){
+  const sz = (1.35 * visorEscalaLetra).toFixed(2) + 'rem';
+  const vt = document.getElementById('vTexto');
+  const ct = document.getElementById('cvTexto');
+  if(vt) vt.style.fontSize = sz;
+  if(ct) ct.style.fontSize = sz;
+}
+aplicarEscalaVisor();
+
+function ajustarLetraVisor(delta){
+  visorEscalaLetra = Math.max(0.85, Math.min(1.45, +(visorEscalaLetra + delta * 0.1).toFixed(2)));
+  store.set('visor-escala', visorEscalaLetra);
+  aplicarEscalaVisor();
+}
+
+function toggleZen(visorId, btnId){
+  const el = document.getElementById(visorId);
+  const btn = document.getElementById(btnId);
+  if(!el) return;
+  const on = el.classList.toggle('zen');
+  document.body.style.overflow = on ? 'hidden' : '';
+  if(btn) btn.textContent = on ? 'Salir de lectura' : 'Modo lectura';
+}
+
+function abrirPoemaObj(p){
+  if(!p) return;
+  poemaActualObj = p;
+  document.getElementById('vTitulo').textContent = p.titulo;
+  document.getElementById('vFecha').textContent = fmtFecha(p.fecha);
+  document.getElementById('vTexto').textContent = p.texto;
+  aplicarEscalaVisor();
+  pintarMarginalia();
+  const v = document.getElementById('visor');
+  v.style.display = 'block';
+  if(!v.classList.contains('zen')){
+    setTimeout(() => v.scrollIntoView({behavior:'smooth', block:'start'}), 40);
+  } else {
+    v.scrollTop = 0;
+  }
+}
+
+function navegarPoema(delta){
+  const todos = todosPoemas().slice().sort((a,b) => ((b.fecha||'').localeCompare(a.fecha||'')));
+  if(!todos.length) return;
+  const curKey = poemaActualObj ? ((poemaActualObj.titulo||'') + '|' + (poemaActualObj.fecha||'')) : '';
+  let idx = todos.findIndex(x => ((x.titulo||'') + '|' + (x.fecha||'')) === curKey);
+  if(idx < 0) idx = 0;
+  const next = (idx + delta + todos.length) % todos.length;
+  abrirPoemaObj(todos[next]);
+}
+
+function pintarMarginalia(){
+  const cont = document.getElementById('marginaliaLista');
+  if(!cont || !poemaActualObj) return;
+  const key = (poemaActualObj.titulo||'') + '|' + (poemaActualObj.fecha||'');
+  const mapa = store.get('marginalia-poemas', {});
+  const notas = Array.isArray(mapa[key]) ? mapa[key] : [];
+  cont.innerHTML = '';
+  if(!notas.length){
+    cont.innerHTML = '<div style="font-size:var(--step-small);color:var(--muted)">Aún no hay notas al margen en este poema.</div>';
+    return;
+  }
+  notas.forEach((n, idx) => {
+    const div = document.createElement('div');
+    div.className = 'marginalia-nota';
+    div.innerHTML = '<div><div class="marginalia-nota-meta">' + esc(n.autor) + ' · ' + esc(fmtFecha(n.fecha)) + '</div><div class="marginalia-nota-txt">' + esc(n.texto) + '</div></div><button class="borrar" type="button">Borrar</button>';
+    div.querySelector('.borrar').onclick = () => {
+      notas.splice(idx, 1);
+      mapa[key] = notas;
+      store.set('marginalia-poemas', mapa);
+      pintarMarginalia();
+    };
+    cont.appendChild(div);
+  });
+}
+
+function agregarMarginalia(){
+  if(!poemaActualObj) return;
+  const autor = (document.getElementById('margAutor') || {}).value || 'Cindy';
+  const inp = document.getElementById('margTexto');
+  const txt = (inp ? inp.value : '').trim();
+  if(!txt) return;
+  const key = (poemaActualObj.titulo||'') + '|' + (poemaActualObj.fecha||'');
+  const mapa = store.get('marginalia-poemas', {});
+  if(!Array.isArray(mapa[key])) mapa[key] = [];
+  mapa[key].unshift({autor: autor, texto: txt, fecha: new Date().toISOString().slice(0, 10)});
+  store.set('marginalia-poemas', mapa);
+  if(inp) inp.value = '';
+  pintarMarginalia();
+}
+
+// --- POSTAL DESCARGABLE EN CANVAS (1080x1350 EDITORIAL) ---
+function descargarPostal(titulo, cuerpo, subtitulo){
+  try{
+    const cv = document.createElement('canvas');
+    cv.width = 1080;
+    cv.height = 1350;
+    const ctx = cv.getContext('2d');
+    const cs = getComputedStyle(document.body);
+    const bg = (cs.getPropertyValue('--field-1') || '#edd0c2').trim();
+    const ink = (cs.getPropertyValue('--field-1-ink') || '#2c1221').trim();
+    const muted = (cs.getPropertyValue('--field-1-muted') || '#6b4555').trim();
+
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 1080, 1350);
+
+    // Marco interior editorial sutil
+    ctx.strokeStyle = ink;
+    ctx.globalAlpha = 0.22;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(56, 56, 968, 1238);
+    ctx.globalAlpha = 1;
+
+    // Encabezado
+    ctx.fillStyle = muted;
+    ctx.font = '600 24px Georgia, serif';
+    ctx.fillText((subtitulo || 'NUESTRO RINCÓN').toUpperCase(), 104, 148);
+
+    // Titulo
+    ctx.fillStyle = ink;
+    ctx.font = '600 64px Georgia, serif';
+    const wrapText = (text, maxW) => {
+      const out = [];
+      String(text || '').split('\n').forEach(para => {
+        if(!para.trim()){ out.push(''); return; }
+        const words = para.split(' ');
+        let line = '';
+        words.forEach(w => {
+          const test = line ? line + ' ' + w : w;
+          if(ctx.measureText(test).width > maxW && line){ out.push(line); line = w; }
+          else line = test;
+        });
+        if(line) out.push(line);
+      });
+      return out;
+    };
+
+    const titleLines = wrapText(titulo, 872).slice(0, 3);
+    let y = 232;
+    titleLines.forEach(l => { ctx.fillText(l, 104, y); y += 74; });
+
+    // Cuerpo del poema o razon
+    y += 38;
+    ctx.font = 'italic 38px Georgia, serif';
+    const bodyLines = wrapText(cuerpo, 872).slice(0, 16);
+    bodyLines.forEach(l => {
+      if(y < 1140){
+        if(l) ctx.fillText(l, 104, y);
+        y += l ? 54 : 30;
+      }
+    });
+
+    // Colofon inferior
+    ctx.fillStyle = muted;
+    ctx.font = '500 26px Georgia, serif';
+    ctx.fillText('Cindy & Oscar · Nuestro Rincón', 104, 1228);
+
+    const a = document.createElement('a');
+    a.href = cv.toDataURL('image/png');
+    a.download = 'postal-cindy-oscar.png';
+    a.click();
+  }catch(e){}
+}
+
+function descargarPostalPoema(){
+  if(!poemaActualObj) return;
+  descargarPostal(poemaActualObj.titulo, poemaActualObj.texto, fmtFecha(poemaActualObj.fecha) || 'Poema');
+}
+function descargarPostalRazon(){
+  const txt = (document.getElementById('frascoTexto') || {}).textContent || '';
+  const num = (document.getElementById('frascoNum') || {}).textContent || 'Razón de amor';
+  if(!txt) return;
+  descargarPostal(num, txt, 'Frasco de razones');
+}
+
+// --- BLOQUE EDITORIAL AHORA MISMO (NOW) ---
+const AHORA_DEFAULT = {
+  escuchando: 'Amor Completo — Mon Laferte',
+  viendo: 'Cine francés y tardes de libro juntos',
+  antojo: 'Café caliente y caminata sin afán',
+  estado: 'Agradecidos por cada día desde el 18 sep'
+};
+function obtenerAhora(){
+  const g = store.get('ahora-mismo', null);
+  return (g && typeof g === 'object') ? {...AHORA_DEFAULT, ...g} : {...AHORA_DEFAULT};
+}
+function pintarAhora(){
+  const cont = document.getElementById('ahoraGrid');
+  if(!cont) return;
+  const d = obtenerAhora();
+  const items = [
+    {lbl: 'Escuchando juntos', val: d.escuchando},
+    {lbl: 'Viendo o leyendo', val: d.viendo},
+    {lbl: 'Próximo antojo', val: d.antojo},
+    {lbl: 'Estado de hoy', val: d.estado}
+  ];
+  cont.innerHTML = items.map(it =>
+    '<div class="ahora-item"><span class="ahora-lbl">' + esc(it.lbl) + '</span><span class="ahora-val">' + esc(it.val) + '</span></div>'
+  ).join('');
+}
+function toggleEditarAhora(){
+  const p = document.getElementById('ahoraEditPanel');
+  if(!p) return;
+  const ab = p.classList.toggle('abierto');
+  if(ab){
+    const d = obtenerAhora();
+    document.getElementById('ahEscuchando').value = d.escuchando;
+    document.getElementById('ahViendo').value = d.viendo;
+    document.getElementById('ahAntojo').value = d.antojo;
+    document.getElementById('ahEstado').value = d.estado;
+  }
+}
+function guardarAhora(){
+  const obj = {
+    escuchando: (document.getElementById('ahEscuchando').value || '').trim() || AHORA_DEFAULT.escuchando,
+    viendo: (document.getElementById('ahViendo').value || '').trim() || AHORA_DEFAULT.viendo,
+    antojo: (document.getElementById('ahAntojo').value || '').trim() || AHORA_DEFAULT.antojo,
+    estado: (document.getElementById('ahEstado').value || '').trim() || AHORA_DEFAULT.estado
+  };
+  store.set('ahora-mismo', obj);
+  pintarAhora();
+  toast('msgAhora', 'Actualizado para esta semana.');
+  const p = document.getElementById('ahoraEditPanel');
+  if(p) setTimeout(() => p.classList.remove('abierto'), 700);
+}
+pintarAhora();
+
+// --- BARRA DE PROGRESO DE LECTURA + INDICE DE CAPITULOS ACTIVO ---
+(function initProgresoYCapitulos(){
+  const bar = document.getElementById('scrollProgress');
+  let ticking = false;
+  function updateBar(){
+    ticking = false;
+    if(!bar) return;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const p = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+    bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+  }
+  window.addEventListener('scroll', () => {
+    if(!ticking){ ticking = true; requestAnimationFrame(updateBar); }
+  }, {passive: true});
+  updateBar();
+
+  const ids = ['arriba', 'capEstrellas', 'capAhora', 'capRecuerdos', 'capConversacion', 'capLugares', 'capArchivo'];
+  const links = document.querySelectorAll('.chapter-link');
+  if('IntersectionObserver' in window && links.length){
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if(en.isIntersecting){
+          const id = en.target.id;
+          links.forEach(a => a.classList.toggle('activo', a.getAttribute('data-chap') === id));
+        }
+      });
+    }, {rootMargin: '-25% 0px -60% 0px'});
+    ids.forEach(id => { const el = document.getElementById(id); if(el) obs.observe(el); });
+  }
+})();
 
 </script>
 </body>
