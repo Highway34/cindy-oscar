@@ -4,97 +4,103 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nuestro Rincón — Cindy y Oscar</title>
-<meta name="description" content="Nuestro rincón: poemas, eventos, cartas e ideas de Cindy y Oscar.">
-<meta name="theme-color" content="#1f0e19" id="metaThemeColor">
+<meta name="description" content="Nuestro rincón: poemas, fotografías, cartas, música y recuerdos de Cindy y Oscar.">
+<meta name="theme-color" content="#1b0c16" id="metaThemeColor">
 <meta property="og:title" content="Nuestro Rincón — Cindy y Oscar">
-<meta property="og:description" content="Poemas, cartas, música y recuerdos guardados juntos.">
+<meta property="og:description" content="Poemas, fotografías, cartas y recuerdos guardados juntos.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="foto-nosotros.jpg">
+<meta property="og:image" content="portada.jpg">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23351a2b'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' fill='%23edccbe' font-family='Georgia,serif' font-size='28' font-weight='600'>CO</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%232e1424'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' fill='%23edd0c2' font-family='Georgia,serif' font-size='28' font-weight='600'>CO</text></svg>">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=32').catch(()=>{});let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing)return;refreshing=true;location.reload();});});}</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=33').catch(()=>{});let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing)return;refreshing=true;location.reload();});});}</script>
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 
 :root{
-  /* Terciopelo (Aubergine & Blush — oscuro editorial) */
-  --bg:#1f0e19;
-  --surface:#2b1423;
-  --surface-2:#371b2d;
-  --ink:#f2dcd2;
-  --muted:#c4a193;
-  --accent:#edccbe;
-  --accent-ink:#1f0e19;
-  --field-1:#edccbe;
-  --field-1-ink:#351a2b;
-  --field-1-muted:#6c4857;
-  --papel:#f6eae3;
-  --papel-ink:#291220;
+  /* Terciopelo: berenjena profundo + papel rubor + vino editorial */
+  --bg:#1b0c16;
+  --surface:#271220;
+  --surface-2:#34192b;
+  --ink:#f5e4dc;
+  --muted:#c9a696;
+  --accent:#edd0c2;
+  --accent-ink:#1b0c16;
+  --vino:#7d213d;
+  --vino-ink:#faf0ea;
+  --field-1:#edd0c2;
+  --field-1-ink:#2c1221;
+  --field-1-muted:#6b4555;
+  --papel:#f7ece5;
+  --papel-ink:#28111f;
   --papel-muted:#6c4857;
   --estado-ok:#9ad1b5;
   --estado-ok-ink:#13261d;
-  --estado-alerta:#d46a7e;
-  --overlay:rgba(20,9,16,.96);
+  --estado-alerta:#d96c82;
+  --overlay:rgba(18,8,14,.96);
 
-  /* Tipografia — General Sans + Cormorant Garamond */
+  /* Dos tipografias: Cormorant Garamond (editorial/poesia) + General Sans (UI) */
   --font-ui:'General Sans',system-ui,-apple-system,sans-serif;
   --font-serif:'Cormorant Garamond',Georgia,serif;
   --step-small:clamp(0.8125rem,0.79rem + 0.1vw,0.875rem);
   --step-body:clamp(1rem,0.96rem + 0.2vw,1.125rem);
-  --step-lead:clamp(1.25rem,1.1rem + 0.65vw,1.625rem);
-  --step-head:clamp(1.85rem,1.25rem + 2.4vw,3.1rem);
-  --step-display:clamp(2.8rem,1.6rem + 5.6vw,6.2rem);
+  --step-lead:clamp(1.35rem,1.15rem + 0.8vw,1.8rem);
+  --step-head:clamp(2.1rem,1.4rem + 2.8vw,3.6rem);
+  --step-display:clamp(3.4rem,1.8rem + 6.8vw,7.4rem);
 
-  --gutter:clamp(1.25rem,3vw,3rem);
-  --max-w:1220px;
+  --gutter:clamp(1.25rem,3.4vw,3.5rem);
+  --max-w:1280px;
 }
 
-/* Pergamino (Blush & Aubergine — claro editorial) */
+/* Pergamino: papel rubor + berenjena profundo */
 body[data-tema="pergamino"]{
-  --bg:#edccbe;
-  --surface:#e3bfb0;
-  --surface-2:#d9b1a0;
-  --ink:#351a2b;
-  --muted:#6c4857;
-  --accent:#351a2b;
-  --accent-ink:#edccbe;
-  --field-1:#351a2b;
-  --field-1-ink:#edccbe;
-  --field-1-muted:#c4a193;
-  --papel:#f8efe9;
-  --papel-ink:#351a2b;
-  --papel-muted:#6c4857;
-  --estado-ok:#255c44;
-  --estado-ok-ink:#f6eae3;
+  --bg:#edd0c2;
+  --surface:#e3c1b1;
+  --surface-2:#d9b3a1;
+  --ink:#2c1221;
+  --muted:#6b4555;
+  --accent:#2c1221;
+  --accent-ink:#edd0c2;
+  --vino:#7d213d;
+  --vino-ink:#faf0ea;
+  --field-1:#2c1221;
+  --field-1-ink:#edd0c2;
+  --field-1-muted:#c9a696;
+  --papel:#faf2ec;
+  --papel-ink:#2c1221;
+  --papel-muted:#6b4555;
+  --estado-ok:#225941;
+  --estado-ok-ink:#f7ece5;
   --estado-alerta:#8f243d;
-  --overlay:rgba(53,26,43,.95);
+  --overlay:rgba(44,18,33,.95);
 }
 
-/* Estelar (Noche editorial) */
+/* Estelar: azul noche + piedra arena */
 body[data-tema="estelar"]{
-  --bg:#0d1321;
-  --surface:#162036;
-  --surface-2:#1f2c48;
-  --ink:#edf2f7;
+  --bg:#0c1220;
+  --surface:#151f35;
+  --surface-2:#1e2b47;
+  --ink:#eef3f8;
   --muted:#9fb0c8;
-  --accent:#e2d4b7;
-  --accent-ink:#0d1321;
-  --field-1:#e2d4b7;
-  --field-1-ink:#0d1321;
+  --accent:#e5d7bb;
+  --accent-ink:#0c1220;
+  --vino:#324a78;
+  --vino-ink:#eef3f8;
+  --field-1:#e5d7bb;
+  --field-1-ink:#0c1220;
   --field-1-muted:#4a5568;
-  --papel:#f3f0e8;
+  --papel:#f4f1e8;
   --papel-ink:#141c2e;
   --papel-muted:#536178;
   --estado-ok:#88cbb0;
@@ -110,7 +116,7 @@ body{
   font-family:var(--font-ui);
   font-size:var(--step-body);
   min-height:100svh;
-  line-height:1.55;
+  line-height:1.58;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
   overflow-x:hidden;
@@ -126,11 +132,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   outline-offset:3px;
 }
 
-/* CONTENEDOR PRINCIPAL */
 .wrap{
   max-width:var(--max-w);
   margin:0 auto;
-  padding:0 var(--gutter) 5rem;
+  padding:0 var(--gutter);
 }
 
 /* BARRA SUPERIOR EDITORIAL */
@@ -140,25 +145,28 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   justify-content:space-between;
   gap:1rem;
   flex-wrap:wrap;
-  padding:1.5rem 0 2.2rem;
+  padding:1.6rem 0 2rem;
 }
 .wordmark{
-  font-size:var(--step-small);
-  font-weight:700;
-  letter-spacing:-0.01em;
-  color:var(--ink);
   display:flex;
   align-items:baseline;
-  gap:.65rem;
+  gap:.75rem;
+  color:var(--ink);
+}
+.wordmark-name{
+  font-family:var(--font-serif);
+  font-size:1.55rem;
+  font-weight:600;
+  letter-spacing:-0.01em;
 }
 .wordmark-sub{
-  font-weight:400;
+  font-size:var(--step-small);
   color:var(--muted);
 }
 .topbar-right{
   display:flex;
   align-items:center;
-  gap:.75rem;
+  gap:.65rem;
   flex-wrap:wrap;
 }
 .tema-switch{
@@ -185,42 +193,41 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   font-weight:700;
 }
 
-/* BOTON DE NOVEDADES (CAMPANA) */
 #campana{
   position:relative;
-  background-color:var(--surface);
+  background-color:var(--vino);
   border:none;
-  color:var(--ink);
+  color:var(--vino-ink);
   font-family:var(--font-ui);
   font-size:var(--step-small);
-  font-weight:500;
-  padding:.5rem .95rem;
+  font-weight:600;
+  padding:.52rem 1rem;
   min-height:40px;
   cursor:pointer;
   display:inline-flex;
   align-items:center;
   gap:.45rem;
-  transition:background-color 180ms ease,color 180ms ease;
+  transition:opacity 180ms ease;
 }
-#campana:hover{background-color:var(--surface-2)}
+#campana:hover{opacity:.9}
 #campanaDot{
   width:8px;
   height:8px;
   border-radius:999px;
-  background-color:var(--estado-alerta);
+  background-color:var(--estado-ok);
   display:none;
 }
 #campana.hay-nuevo #campanaDot{display:inline-block}
 #campanaPanel{
   display:none;
   position:fixed;
-  top:72px;
+  top:76px;
   right:var(--gutter);
   z-index:45;
-  width:min(88vw,340px);
+  width:min(88vw,350px);
   background-color:var(--papel);
   color:var(--papel-ink);
-  padding:1.35rem 1.45rem;
+  padding:1.5rem 1.6rem;
   cursor:pointer;
   text-align:left;
   animation:subir 220ms cubic-bezier(.16,1,.3,1);
@@ -232,10 +239,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 }
 #campanaPanel .cp-titulo{
   font-family:var(--font-serif);
-  font-size:1.55rem;
+  font-size:1.7rem;
   font-weight:600;
   margin:.35rem 0 .2rem;
-  line-height:1.15;
+  line-height:1.12;
 }
 #campanaPanel .cp-fecha{
   font-size:var(--step-small);
@@ -243,7 +250,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 }
 #campanaPanel .cp-cta{
   display:inline-block;
-  margin-top:.85rem;
+  margin-top:.9rem;
   font-size:var(--step-small);
   font-weight:700;
   color:var(--papel-ink);
@@ -251,46 +258,50 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   text-underline-offset:4px;
 }
 
-/* HERO MASTHEAD — THE PRINTED ANNUAL */
+/* HERO EDITORIAL MONOGRAFICO */
 header.hero-editorial{
   display:grid;
   grid-template-columns:1fr;
   gap:2.5rem;
-  padding:1rem 0 4.5rem;
+  padding:.5rem 0 4.5rem;
   align-items:end;
 }
-@media(min-width:860px){
+@media(min-width:900px){
   header.hero-editorial{
     grid-template-columns:7fr 5fr;
-    gap:3.5rem;
-    padding:2rem 0 5.5rem;
+    gap:4rem;
+    padding:1.5rem 0 5.5rem;
   }
 }
 .hero-copy{
   display:flex;
   flex-direction:column;
   align-items:flex-start;
-  gap:1.5rem;
+  gap:1.6rem;
 }
 h1.hero-title{
-  font-family:var(--font-ui);
-  font-weight:700;
+  font-family:var(--font-serif);
+  font-weight:500;
   font-size:var(--step-display);
-  line-height:0.94;
-  letter-spacing:-0.04em;
+  line-height:0.9;
+  letter-spacing:-0.03em;
   color:var(--ink);
+}
+h1.hero-title .hero-amp{
+  font-style:italic;
+  font-weight:400;
+  color:var(--muted);
 }
 .line-mask{
   display:block;
   overflow:hidden;
+  padding-bottom:.06em;
 }
 .line-in{
   display:block;
-  animation:lineRise 780ms cubic-bezier(.16,1,.3,1) both;
+  animation:lineRise 820ms cubic-bezier(.16,1,.3,1) both;
 }
-.line-mask:nth-child(2) .line-in{
-  animation-delay:110ms;
-}
+.line-mask:nth-child(2) .line-in{animation-delay:110ms}
 @keyframes lineRise{
   from{transform:translateY(105%);opacity:0}
   to{transform:translateY(0);opacity:1}
@@ -302,7 +313,38 @@ h1.hero-title{
   line-height:1.35;
   color:var(--muted);
   max-width:34ch;
-  animation:subir 600ms cubic-bezier(.16,1,.3,1) 200ms both;
+  animation:subir 620ms cubic-bezier(.16,1,.3,1) 180ms both;
+}
+
+/* FILA DE DATOS IMPRESOS (VISIBLE EN PORTADA) */
+.facts-row{
+  width:100%;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:1.25rem;
+  background-color:var(--surface);
+  padding:1.5rem;
+  animation:subir 640ms cubic-bezier(.16,1,.3,1) 240ms both;
+}
+@media(min-width:600px){
+  .facts-row{grid-template-columns:repeat(4,1fr);gap:1.5rem;padding:1.65rem 1.85rem}
+}
+.fact-item{
+  display:flex;
+  flex-direction:column;
+  gap:.2rem;
+}
+.fact-num{
+  font-family:var(--font-serif);
+  font-size:clamp(1.85rem,1.4rem + 1.4vw,2.6rem);
+  font-weight:500;
+  line-height:1;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+.fact-lbl{
+  font-size:var(--step-small);
+  color:var(--muted);
 }
 
 /* TIEMPOS INTERACTIVOS */
@@ -312,7 +354,7 @@ h1.hero-title{
   flex-direction:column;
   align-items:flex-start;
   gap:.85rem;
-  animation:subir 600ms cubic-bezier(.16,1,.3,1) 280ms both;
+  animation:subir 660ms cubic-bezier(.16,1,.3,1) 300ms both;
 }
 .tiempos-botones{
   display:flex;
@@ -326,7 +368,7 @@ h1.hero-title{
   font-family:var(--font-ui);
   font-size:var(--step-small);
   font-weight:500;
-  padding:.65rem 1.15rem;
+  padding:.68rem 1.2rem;
   min-height:44px;
   cursor:pointer;
   transition:background-color 180ms ease,color 180ms ease,transform 120ms ease;
@@ -338,11 +380,10 @@ h1.hero-title{
   font-weight:700;
 }
 .tbtn:active{transform:scale(0.98)}
-
 .nube-info{
-  background-color:var(--surface);
+  background-color:var(--surface-2);
   color:var(--ink);
-  padding:1rem 1.25rem;
+  padding:1rem 1.3rem;
   font-size:var(--step-body);
   line-height:1.5;
   max-width:48ch;
@@ -350,38 +391,55 @@ h1.hero-title{
   animation:subir 200ms ease;
 }
 
-/* PORTADA FOTOGRAFICA LIMPIA */
+/* PORTADA FOTOGRAFICA EDITORIAL */
 .hero-media{
   display:flex;
   flex-direction:column;
-  gap:.9rem;
-  animation:subir 680ms cubic-bezier(.16,1,.3,1) 180ms both;
+  background-color:var(--surface);
+  animation:subir 720ms cubic-bezier(.16,1,.3,1) 160ms both;
 }
 .hero-portada-marco{
   width:100%;
-  aspect-ratio:4/3;
+  aspect-ratio:4/5;
   overflow:hidden;
-  background-color:var(--surface);
+  background-color:var(--surface-2);
   cursor:pointer;
+}
+@media(max-width:899px){
+  .hero-portada-marco{aspect-ratio:4/3}
 }
 .hero-portada-img{
   width:100%;
   height:100%;
   object-fit:cover;
+  object-position:50% 25%;
   display:block;
-  transition:transform 480ms cubic-bezier(.16,1,.3,1);
+  transition:transform 620ms cubic-bezier(.16,1,.3,1);
 }
 .hero-portada-marco:hover .hero-portada-img{
-  transform:scale(1.03);
+  transform:scale(1.035);
+}
+.hero-media-foot{
+  padding:1.15rem 1.35rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  flex-wrap:wrap;
+}
+.hero-media-cap{
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-size:1.18rem;
+  color:var(--ink);
 }
 .btn-abrir-album{
   display:inline-flex;
   align-items:center;
   justify-content:space-between;
-  gap:1rem;
-  width:100%;
-  padding:.9rem 1.25rem;
-  min-height:48px;
+  gap:.85rem;
+  padding:.75rem 1.25rem;
+  min-height:44px;
   background-color:var(--accent);
   color:var(--accent-ink);
   border:none;
@@ -392,22 +450,27 @@ h1.hero-title{
   transition:opacity 180ms ease,transform 120ms ease;
 }
 .btn-abrir-album:hover{opacity:.9}
-.btn-abrir-album:active{transform:scale(0.99)}
+.btn-abrir-album:active{transform:scale(0.98)}
 
-/* BANDA EPIGRAFE (CAMPO DE COLOR INVERTIDO) */
-.epigrafe-band{
+/* BANDA EPIGRAFE A ANCHO COMPLETO (CAMPO INVERTIDO) */
+.epigrafe-full{
   background-color:var(--field-1);
   color:var(--field-1-ink);
-  padding:clamp(2.5rem,5vw,4.5rem) clamp(1.5rem,4.5vw,4rem);
-  margin:0 0 4rem;
+  padding:clamp(3.2rem,6.5vw,5.5rem) 0;
+  margin-bottom:4.5rem;
+}
+.epigrafe-inner{
+  max-width:var(--max-w);
+  margin:0 auto;
+  padding:0 var(--gutter);
   display:grid;
   grid-template-columns:1fr;
-  gap:2rem;
+  gap:2.2rem;
 }
 @media(min-width:860px){
-  .epigrafe-band{
+  .epigrafe-inner{
     grid-template-columns:4fr 8fr;
-    gap:3rem;
+    gap:3.5rem;
     align-items:start;
   }
 }
@@ -418,30 +481,32 @@ h1.hero-title{
   align-items:flex-start;
 }
 .epigrafe-titulo{
-  font-size:var(--step-small);
-  font-weight:700;
+  font-family:var(--font-serif);
+  font-size:clamp(1.65rem,1.3rem + 1.2vw,2.35rem);
+  font-weight:600;
+  line-height:1.1;
   color:var(--field-1-ink);
 }
 .epigrafe-dedicatoria{
-  font-size:var(--step-small);
+  font-size:var(--step-body);
   color:var(--field-1-muted);
-  max-width:28ch;
-  line-height:1.5;
+  max-width:30ch;
+  line-height:1.55;
 }
 .epigrafe-verso{
   font-family:var(--font-serif);
   font-style:italic;
-  font-size:clamp(1.4rem,1.15rem + 1vw,2rem);
-  line-height:1.45;
+  font-size:clamp(1.55rem,1.2rem + 1.4vw,2.45rem);
+  line-height:1.38;
   color:var(--field-1-ink);
-  max-width:34ch;
+  max-width:30ch;
 }
 .btn-poema-orig{
   display:inline-flex;
   align-items:center;
   gap:.6rem;
-  padding:.75rem 1.35rem;
-  min-height:44px;
+  padding:.82rem 1.45rem;
+  min-height:46px;
   background-color:var(--field-1-ink);
   color:var(--field-1);
   text-decoration:none;
@@ -454,21 +519,115 @@ h1.hero-title{
 .btn-poema-orig:hover{opacity:.88}
 .btn-poema-orig:active{transform:scale(0.98)}
 
+/* MOSAICO FOTOGRAFICO EDITORIAL EN PORTADA */
+.galeria-portada{
+  margin-bottom:5rem;
+}
+.galeria-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:1.5rem;
+  flex-wrap:wrap;
+  margin-bottom:2rem;
+}
+.galeria-head h2{
+  font-family:var(--font-serif);
+  font-weight:500;
+  font-size:var(--step-head);
+  line-height:0.98;
+  letter-spacing:-0.02em;
+}
+.galeria-head p{
+  color:var(--muted);
+  max-width:38ch;
+  margin-top:.45rem;
+}
+.mosaico-editorial{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1rem;
+}
+@media(min-width:860px){
+  .mosaico-editorial{
+    grid-template-columns:repeat(12,1fr);
+    gap:1.25rem;
+  }
+  .mosaico-tile.tile-0{grid-column:span 6;grid-row:span 2}
+  .mosaico-tile.tile-1{grid-column:span 3}
+  .mosaico-tile.tile-2{grid-column:span 3}
+  .mosaico-tile.tile-3{grid-column:span 3}
+  .mosaico-tile.tile-4{grid-column:span 3}
+  .mosaico-tile.tile-5{grid-column:span 6}
+  .mosaico-tile.tile-6{grid-column:span 6}
+}
+.mosaico-tile{
+  background-color:var(--surface);
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  transition:background-color 180ms ease;
+}
+.mosaico-tile:hover{background-color:var(--surface-2)}
+.mosaico-photo{
+  width:100%;
+  aspect-ratio:4/3;
+  overflow:hidden;
+  background-color:var(--surface-2);
+  flex:1;
+}
+.mosaico-tile.tile-0 .mosaico-photo{
+  aspect-ratio:4/5;
+}
+@media(max-width:859px){
+  .mosaico-tile.tile-0{grid-column:span 2}
+  .mosaico-tile.tile-0 .mosaico-photo{aspect-ratio:4/3}
+}
+.mosaico-photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform 540ms cubic-bezier(.16,1,.3,1);
+}
+.mosaico-tile:hover .mosaico-photo img{transform:scale(1.04)}
+.mosaico-cap{
+  padding:.95rem 1.1rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:.75rem;
+  flex-wrap:wrap;
+}
+.mosaico-titulo{
+  font-family:var(--font-serif);
+  font-weight:600;
+  font-size:1.18rem;
+  line-height:1.15;
+  color:var(--ink);
+}
+.mosaico-fecha{
+  font-size:var(--step-small);
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+
 /* POEMA EFIMERO Y ANIVERSARIO */
 #efimero:not(:empty),#aniv:not(:empty){
-  margin-bottom:3rem;
+  margin-bottom:3.5rem;
 }
 .efi,.aniv{
-  background-color:var(--surface);
-  color:var(--ink);
-  padding:clamp(1.8rem,4vw,3rem);
+  background-color:var(--vino);
+  color:var(--vino-ink);
+  padding:clamp(2rem,4.5vw,3.4rem);
   position:relative;
 }
 .efi{cursor:pointer}
 .efi .aviso,.aniv .aviso{
   font-size:var(--step-small);
-  font-weight:700;
-  color:var(--muted);
+  font-weight:600;
+  opacity:.85;
   display:flex;
   align-items:center;
   gap:.75rem;
@@ -481,26 +640,31 @@ h1.hero-title{
   font-weight:700;
 }
 .efi h2,.aniv h2{
-  font-family:var(--font-ui);
-  font-weight:700;
+  font-family:var(--font-serif);
+  font-weight:500;
   font-size:var(--step-head);
-  line-height:1.05;
-  letter-spacing:-0.03em;
-  margin:.65rem 0 1rem;
+  line-height:1;
+  letter-spacing:-0.02em;
+  margin:.6rem 0 1rem;
 }
 .efi .texto,.aniv .msg{
   font-family:var(--font-serif);
   font-style:italic;
   font-size:var(--step-lead);
-  line-height:1.65;
+  line-height:1.6;
   white-space:pre-wrap;
-  max-width:52ch;
+  max-width:48ch;
 }
 .efi .acciones{
   margin-top:1.5rem;
   display:flex;
   gap:.75rem;
   flex-wrap:wrap;
+}
+.efi .pill{
+  background-color:var(--vino-ink);
+  color:var(--vino);
+  font-weight:700;
 }
 
 /* NAVEGACION DE SECCIONES (INDICE EDITORIAL) */
@@ -513,11 +677,11 @@ nav.tabs{
   padding:6px;
 }
 nav.tabs button{
-  flex:1 1 110px;
+  flex:1 1 115px;
   background:transparent;
   border:none;
   color:var(--muted);
-  padding:.85rem .9rem;
+  padding:.9rem .95rem;
   min-height:48px;
   cursor:pointer;
   font-family:var(--font-ui);
@@ -553,14 +717,14 @@ nav.tabs .n{
   background-color:var(--surface);
   border:none;
   color:var(--ink);
-  padding:.8rem 1.15rem;
+  padding:.82rem 1.2rem;
   font-family:var(--font-ui);
   font-size:var(--step-body);
   min-height:46px;
 }
 .toolbar input::placeholder{color:var(--muted)}
 
-/* BOTONES PLANOS (UNA SOLA FORMA EN TODA LA PAGINA) */
+/* BOTONES PLANOS */
 .btn{
   display:inline-flex;
   align-items:center;
@@ -569,7 +733,7 @@ nav.tabs .n{
   background-color:var(--accent);
   color:var(--accent-ink);
   border:none;
-  padding:.85rem 1.6rem;
+  padding:.85rem 1.65rem;
   min-height:46px;
   font-family:var(--font-ui);
   font-size:var(--step-small);
@@ -588,7 +752,7 @@ nav.tabs .n{
   background-color:var(--surface-2);
   color:var(--ink);
   border:none;
-  padding:.68rem 1.15rem;
+  padding:.68rem 1.2rem;
   min-height:44px;
   text-decoration:none;
   font-family:var(--font-ui);
@@ -623,34 +787,59 @@ nav.tabs .n{
   text-underline-offset:4px;
 }
 
-/* CUADRICULA EDITORIAL DE POEMAS */
+/* CUADRICULA DE POEMAS CON PORTADA DESTACADA */
 .grid{
   display:grid;
   grid-template-columns:1fr;
-  gap:1.25rem;
+  gap:1.35rem;
 }
-@media(min-width:720px){
-  .grid{grid-template-columns:1fr 1fr;gap:1.5rem}
+@media(min-width:740px){
+  .grid{grid-template-columns:1fr 1fr;gap:1.6rem}
 }
 .card{
   background-color:var(--surface);
-  padding:2rem 1.85rem;
+  padding:2.1rem 2rem;
   cursor:pointer;
   display:flex;
   flex-direction:column;
-  gap:.75rem;
+  gap:.8rem;
   transition:background-color 200ms ease,transform 200ms cubic-bezier(.16,1,.3,1);
 }
 .card:hover,.card:focus-within{
   background-color:var(--surface-2);
   transform:translateY(-2px);
 }
+.card.card-featured{
+  background-color:var(--vino);
+  color:var(--vino-ink);
+  padding:clamp(2.2rem,4.5vw,3.4rem);
+}
+@media(min-width:740px){
+  .card.card-featured{grid-column:1 / -1}
+}
+.card.card-featured:hover,.card.card-featured:focus-within{
+  background-color:var(--vino);
+  opacity:.96;
+}
+.card.card-featured h3{
+  font-size:clamp(2rem,1.4rem + 2.2vw,3rem);
+  color:var(--vino-ink);
+}
+.card.card-featured .fecha{color:var(--vino-ink);opacity:.8}
+.card.card-featured p{
+  font-size:clamp(1.3rem,1.1rem + 0.6vw,1.65rem);
+  color:var(--vino-ink);
+  max-width:48ch;
+  -webkit-line-clamp:4;
+}
+.card.card-featured .ver{color:var(--vino-ink)}
+.card.card-featured .like{background-color:var(--vino-ink);color:var(--vino)}
 .card h3{
-  font-family:var(--font-ui);
-  font-weight:700;
-  font-size:1.38rem;
-  line-height:1.15;
-  letter-spacing:-0.02em;
+  font-family:var(--font-serif);
+  font-weight:600;
+  font-size:clamp(1.55rem,1.35rem + 0.6vw,1.95rem);
+  line-height:1.08;
+  letter-spacing:-0.01em;
   color:var(--ink);
 }
 .card .fecha{
@@ -661,7 +850,7 @@ nav.tabs .n{
 .card p{
   font-family:var(--font-serif);
   font-style:italic;
-  font-size:1.22rem;
+  font-size:1.25rem;
   line-height:1.55;
   color:var(--ink);
   display:-webkit-box;
@@ -671,7 +860,7 @@ nav.tabs .n{
 }
 .card-foot{
   margin-top:auto;
-  padding-top:.75rem;
+  padding-top:.9rem;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -689,10 +878,11 @@ nav.tabs .n{
   display:inline-block;
   background-color:var(--estado-ok);
   color:var(--estado-ok-ink);
-  padding:.12rem .5rem;
+  padding:.14rem .55rem;
+  font-family:var(--font-ui);
   font-size:var(--step-small);
   font-weight:700;
-  margin-left:.5rem;
+  margin-left:.6rem;
   vertical-align:middle;
 }
 .like{
@@ -702,7 +892,7 @@ nav.tabs .n{
   background-color:var(--bg);
   color:var(--muted);
   border:none;
-  padding:.42rem .85rem;
+  padding:.42rem .9rem;
   min-height:36px;
   font-family:var(--font-ui);
   font-size:var(--step-small);
@@ -717,28 +907,28 @@ nav.tabs .n{
   font-weight:700;
 }
 
-/* VISOR DE POEMA Y CARTA (HOJA IMPRESA) */
+/* VISOR DE POEMA Y CARTA (HOJA DE LIBRO IMPRESO) */
 #visor,#cartaVisor{
   display:none;
   margin:2.5rem 0;
   background-color:var(--papel);
   color:var(--papel-ink);
-  padding:clamp(2.2rem,5vw,4.2rem) clamp(1.5rem,5vw,4rem);
+  padding:clamp(2.4rem,5.5vw,4.5rem) clamp(1.6rem,5.5vw,4.5rem);
   animation:subir 260ms cubic-bezier(.16,1,.3,1);
 }
 #visor h2,#cartaVisor h2{
-  font-family:var(--font-ui);
-  font-weight:700;
+  font-family:var(--font-serif);
+  font-weight:600;
   font-size:var(--step-head);
-  line-height:1.05;
-  letter-spacing:-0.03em;
+  line-height:1;
+  letter-spacing:-0.02em;
   color:var(--papel-ink);
   max-width:22ch;
 }
 #visor .fecha-v,#cartaVisor .fecha-v{
   font-size:var(--step-small);
   color:var(--papel-muted);
-  margin:.65rem 0 2rem;
+  margin:.75rem 0 2.2rem;
 }
 #cartaVisor .carta-para{
   font-size:var(--step-small);
@@ -748,26 +938,36 @@ nav.tabs .n{
 }
 #visor .texto,#cartaVisor .texto{
   font-family:var(--font-serif);
-  font-size:clamp(1.25rem,1.1rem + 0.45vw,1.5rem);
-  line-height:1.75;
+  font-size:clamp(1.3rem,1.15rem + 0.5vw,1.58rem);
+  line-height:1.78;
   white-space:pre-wrap;
-  max-width:56ch;
+  max-width:54ch;
   color:var(--papel-ink);
 }
+#visor .texto::first-letter,#cartaVisor .texto::first-letter{
+  font-family:var(--font-serif);
+  font-size:3.1em;
+  font-weight:600;
+  line-height:0.82;
+  float:left;
+  padding-right:.14em;
+  padding-top:.06em;
+  color:var(--vino);
+}
 #cartaVisor .carta-firma{
-  margin-top:2.2rem;
+  margin-top:2.4rem;
   font-family:var(--font-serif);
   font-style:italic;
   font-weight:600;
-  font-size:1.45rem;
+  font-size:1.55rem;
   color:var(--papel-ink);
 }
 #visor .cerrar,#cartaVisor .cerrar{
-  margin-top:2.2rem;
+  margin-top:2.4rem;
   background-color:var(--papel-ink);
   color:var(--papel);
   border:none;
-  padding:.8rem 1.8rem;
+  padding:.82rem 1.85rem;
   min-height:46px;
   cursor:pointer;
   font-family:var(--font-ui);
@@ -780,22 +980,21 @@ nav.tabs .n{
 /* FORMULARIOS EDITORIALES */
 .form{
   background-color:var(--surface);
-  padding:clamp(1.8rem,4vw,3rem);
+  padding:clamp(2rem,4.5vw,3.2rem);
   margin-top:3rem;
 }
 .form h2{
-  font-family:var(--font-ui);
-  font-weight:700;
-  font-size:clamp(1.45rem,1.2rem + 1vw,2rem);
-  line-height:1.1;
-  letter-spacing:-0.02em;
+  font-family:var(--font-serif);
+  font-weight:600;
+  font-size:clamp(1.75rem,1.35rem + 1.4vw,2.45rem);
+  line-height:1.05;
   color:var(--ink);
-  margin-bottom:.5rem;
+  margin-bottom:.55rem;
 }
 .form p{
   color:var(--muted);
   font-size:var(--step-body);
-  margin-bottom:1.5rem;
+  margin-bottom:1.6rem;
   max-width:54ch;
 }
 .form-grid-2{
@@ -816,7 +1015,7 @@ nav.tabs .n{
 .form-grid-2 .input-field{margin-bottom:0}
 .lbl{
   font-size:var(--step-small);
-  font-weight:700;
+  font-weight:600;
   color:var(--ink);
 }
 .form input,.form textarea,.form select{
@@ -824,14 +1023,13 @@ nav.tabs .n{
   background-color:var(--bg);
   border:none;
   color:var(--ink);
-  padding:.85rem 1rem;
+  padding:.88rem 1.05rem;
   font-family:var(--font-ui);
   font-size:var(--step-body);
   min-height:46px;
-  transition:background-color 180ms ease;
 }
 .form textarea{
-  min-height:130px;
+  min-height:132px;
   resize:vertical;
   line-height:1.6;
 }
@@ -845,8 +1043,8 @@ body[data-tema="pergamino"] .form input[type="time"]{color-scheme:light}
   font-size:var(--step-small);
   color:var(--muted);
   background-color:var(--bg);
-  padding:1rem 1.15rem;
-  margin-top:1.25rem;
+  padding:1rem 1.2rem;
+  margin-top:1.3rem;
   line-height:1.55;
 }
 .hint b{color:var(--ink)}
@@ -861,16 +1059,15 @@ body[data-tema="pergamino"] .form input[type="time"]{color-scheme:light}
 /* EVENTOS, IDEAS, MUSICA, PLANES */
 .ev,.idea,.mus{
   background-color:var(--surface);
-  padding:1.85rem;
-  margin-bottom:1.25rem;
+  padding:2rem;
+  margin-bottom:1.35rem;
   animation:subir 220ms ease;
 }
 .ev h3,.idea h3,.mus h3{
-  font-family:var(--font-ui);
-  font-weight:700;
-  font-size:1.35rem;
-  line-height:1.2;
-  letter-spacing:-0.02em;
+  font-family:var(--font-serif);
+  font-weight:600;
+  font-size:1.65rem;
+  line-height:1.12;
 }
 .ev .cuando,.idea .cuando,.mus .artista{
   font-size:var(--step-small);
@@ -883,17 +1080,17 @@ body[data-tema="pergamino"] .form input[type="time"]{color-scheme:light}
   color:var(--ink);
   font-size:var(--step-small);
   font-weight:700;
-  padding:.25rem .7rem;
+  padding:.25rem .75rem;
   margin:.45rem 0;
 }
 .idea .texto,.ev .desc,.mus .texto{
   font-family:var(--font-serif);
   font-style:italic;
-  font-size:1.28rem;
+  font-size:1.32rem;
   line-height:1.6;
   color:var(--ink);
   white-space:pre-wrap;
-  max-width:58ch;
+  max-width:56ch;
 }
 .mus iframe{
   width:100%;
@@ -903,15 +1100,15 @@ body[data-tema="pergamino"] .form input[type="time"]{color-scheme:light}
 }
 .acciones{
   display:flex;
-  gap:.6rem;
+  gap:.65rem;
   flex-wrap:wrap;
-  margin-top:1.15rem;
+  margin-top:1.2rem;
   align-items:center;
 }
 .empty{
   background-color:var(--surface);
   color:var(--muted);
-  padding:2.2rem 1.5rem;
+  padding:2.4rem 1.5rem;
   text-align:center;
   font-size:var(--step-body);
 }
@@ -920,15 +1117,14 @@ body[data-tema="pergamino"] .form input[type="time"]{color-scheme:light}
 .ruleta-card{
   background-color:var(--field-1);
   color:var(--field-1-ink);
-  padding:clamp(1.8rem,4vw,3rem);
+  padding:clamp(2rem,4.5vw,3.2rem);
   margin-bottom:2rem;
 }
 .ruleta-header h3{
-  font-family:var(--font-ui);
-  font-weight:700;
-  font-size:clamp(1.45rem,1.2rem + 1vw,2rem);
-  line-height:1.1;
-  letter-spacing:-0.02em;
+  font-family:var(--font-serif);
+  font-weight:600;
+  font-size:clamp(1.75rem,1.35rem + 1.4vw,2.45rem);
+  line-height:1.05;
 }
 .ruleta-header p{
   color:var(--field-1-muted);
@@ -938,11 +1134,11 @@ body[data-tema="pergamino"] .form input[type="time"]{color-scheme:light}
 .ruleta-display{
   background-color:var(--field-1-ink);
   color:var(--field-1);
-  padding:1.5rem 1.25rem;
+  padding:1.6rem 1.35rem;
   font-family:var(--font-serif);
   font-style:italic;
   font-size:var(--step-lead);
-  min-height:82px;
+  min-height:86px;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -988,7 +1184,7 @@ body[data-tema="pergamino"] .form input[type="time"]{color-scheme:light}
 }
 .plan{
   background-color:var(--surface);
-  padding:1.25rem 1.5rem;
+  padding:1.3rem 1.55rem;
   margin-bottom:.75rem;
   display:flex;
   gap:1rem;
@@ -1004,7 +1200,7 @@ body[data-tema="pergamino"] .form input[type="time"]{color-scheme:light}
   border:none;
   color:var(--ink);
   font-family:var(--font-ui);
-  font-size:.9rem;
+  font-size:.82rem;
   font-weight:700;
   cursor:pointer;
   display:flex;
@@ -1018,25 +1214,24 @@ body[data-tema="pergamino"] .form input[type="time"]{color-scheme:light}
 }
 .plan-body{flex:1;min-width:0}
 .plan-t{
-  font-family:var(--font-ui);
-  font-weight:500;
-  font-size:1.12rem;
-  line-height:1.35;
+  font-family:var(--font-serif);
+  font-weight:600;
+  font-size:1.32rem;
+  line-height:1.25;
 }
 
 /* FRASCO DE RAZONES Y CARTAS */
 .frasco-card{
   background-color:var(--field-1);
   color:var(--field-1-ink);
-  padding:clamp(2rem,4.5vw,3.5rem);
-  margin-bottom:3rem;
+  padding:clamp(2.2rem,5vw,3.8rem);
+  margin-bottom:3.2rem;
 }
 .frasco-card h2{
-  font-family:var(--font-ui);
-  font-weight:700;
+  font-family:var(--font-serif);
+  font-weight:600;
   font-size:var(--step-head);
-  line-height:1.05;
-  letter-spacing:-0.03em;
+  line-height:1;
   margin-bottom:.65rem;
   max-width:20ch;
 }
@@ -1048,8 +1243,8 @@ body[data-tema="pergamino"] .form input[type="time"]{color-scheme:light}
 .frasco-papelito{
   background-color:var(--papel);
   color:var(--papel-ink);
-  padding:2rem 1.75rem;
-  min-height:130px;
+  padding:2.2rem 1.9rem;
+  min-height:140px;
   display:flex;
   flex-direction:column;
   justify-content:center;
@@ -1070,7 +1265,7 @@ body[data-tema="pergamino"] .form input[type="time"]{color-scheme:light}
   color:var(--papel-ink);
 }
 .frasco-acciones{
-  margin-top:1.35rem;
+  margin-top:1.4rem;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -1087,36 +1282,30 @@ body[data-tema="pergamino"] .form input[type="time"]{color-scheme:light}
   font-variant-numeric:tabular-nums;
 }
 
-.cartas-intro{
-  margin:0 0 1.5rem;
-}
+.cartas-intro{margin:0 0 1.6rem}
 .cartas-intro h2{
-  font-family:var(--font-ui);
-  font-weight:700;
+  font-family:var(--font-serif);
+  font-weight:600;
   font-size:var(--step-head);
-  line-height:1.05;
-  letter-spacing:-0.03em;
+  line-height:1;
   margin-bottom:.5rem;
 }
-.cartas-intro p{
-  color:var(--muted);
-  max-width:54ch;
-}
+.cartas-intro p{color:var(--muted);max-width:54ch}
 .cartas-grid{
   display:grid;
   grid-template-columns:1fr;
-  gap:1.25rem;
+  gap:1.35rem;
 }
-@media(min-width:720px){
-  .cartas-grid{grid-template-columns:1fr 1fr;gap:1.5rem}
+@media(min-width:740px){
+  .cartas-grid{grid-template-columns:1fr 1fr;gap:1.6rem}
 }
 .carta-sobre{
   background-color:var(--surface);
-  padding:1.85rem;
+  padding:2rem;
   cursor:pointer;
   display:flex;
   flex-direction:column;
-  gap:.65rem;
+  gap:.7rem;
   transition:background-color 180ms ease,transform 180ms ease;
 }
 .carta-sobre:hover,.carta-sobre:focus-within{
@@ -1132,31 +1321,25 @@ body[data-tema="pergamino"] .form input[type="time"]{color-scheme:light}
 .carta-sello{
   font-size:var(--step-small);
   font-weight:700;
-  padding:.22rem .65rem;
+  padding:.24rem .7rem;
 }
-.carta-sello.sellada{
-  background-color:var(--accent);
-  color:var(--accent-ink);
-}
-.carta-sello.leida{
-  background-color:var(--estado-ok);
-  color:var(--estado-ok-ink);
-}
+.carta-sello.sellada{background-color:var(--vino);color:var(--vino-ink)}
+.carta-sello.leida{background-color:var(--estado-ok);color:var(--estado-ok-ink)}
 .carta-sobre h3{
-  font-family:var(--font-ui);
-  font-weight:700;
-  font-size:1.3rem;
-  line-height:1.2;
+  font-family:var(--font-serif);
+  font-weight:600;
+  font-size:1.55rem;
+  line-height:1.15;
 }
 .carta-cuando{
   font-family:var(--font-serif);
   font-style:italic;
-  font-size:1.12rem;
+  font-size:1.16rem;
   color:var(--muted);
 }
 .carta-sobre .abrir-cta{
   margin-top:auto;
-  padding-top:.5rem;
+  padding-top:.6rem;
   font-size:var(--step-small);
   font-weight:700;
   color:var(--ink);
@@ -1180,20 +1363,19 @@ body[data-tema="pergamino"] .form input[type="time"]{color-scheme:light}
   justify-content:space-between;
   align-items:center;
   gap:1rem;
-  padding:1.25rem var(--gutter);
+  padding:1.35rem var(--gutter);
   background-color:var(--surface);
   flex-shrink:0;
 }
 .modal-album-titulo{
-  font-family:var(--font-ui);
-  font-weight:700;
-  font-size:clamp(1.35rem,1.1rem + 1vw,1.9rem);
-  letter-spacing:-0.02em;
+  font-family:var(--font-serif);
+  font-weight:600;
+  font-size:clamp(1.6rem,1.25rem + 1.2vw,2.2rem);
 }
 .modal-album-sub{
   font-size:var(--step-small);
   color:var(--muted);
-  margin-top:.2rem;
+  margin-top:.15rem;
 }
 .modal-album-acciones{
   display:flex;
@@ -1204,7 +1386,7 @@ body[data-tema="pergamino"] .form input[type="time"]{color-scheme:light}
   background-color:var(--accent);
   color:var(--accent-ink);
   border:none;
-  padding:.65rem 1.15rem;
+  padding:.68rem 1.2rem;
   min-height:42px;
   font-family:var(--font-ui);
   font-size:var(--step-small);
@@ -1215,7 +1397,7 @@ body[data-tema="pergamino"] .form input[type="time"]{color-scheme:light}
   background-color:var(--bg);
   color:var(--ink);
   border:none;
-  padding:.65rem 1rem;
+  padding:.68rem 1.05rem;
   min-height:42px;
   font-family:var(--font-ui);
   font-size:var(--step-small);
@@ -1226,22 +1408,21 @@ body[data-tema="pergamino"] .form input[type="time"]{color-scheme:light}
   flex:1;
   overflow-y:auto;
   -webkit-overflow-scrolling:touch;
-  padding:2rem var(--gutter) 4rem;
+  padding:2.2rem var(--gutter) 4.5rem;
   max-width:var(--max-w);
   width:100%;
   margin:0 auto;
 }
 .album-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
-  gap:1.25rem;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:1.35rem;
 }
 @media(max-width:620px){
-  .album-grid{grid-template-columns:1fr 1fr;gap:.75rem}
+  .album-grid{grid-template-columns:1fr 1fr;gap:.8rem}
 }
 .album-polaroid{
   background-color:var(--surface);
-  padding:0;
   cursor:pointer;
   display:flex;
   flex-direction:column;
@@ -1259,21 +1440,21 @@ body[data-tema="pergamino"] .form input[type="time"]{color-scheme:light}
   height:100%;
   object-fit:cover;
   display:block;
-  transition:transform 360ms cubic-bezier(.16,1,.3,1);
+  transition:transform 420ms cubic-bezier(.16,1,.3,1);
 }
 .album-polaroid:hover .album-img-wrap img{transform:scale(1.04)}
 .album-meta{
-  padding:1rem;
+  padding:1.05rem 1.15rem;
   display:flex;
   flex-direction:column;
   gap:.25rem;
 }
 .handwritten-caption{
-  font-family:var(--font-ui);
-  font-weight:700;
-  font-size:1rem;
+  font-family:var(--font-serif);
+  font-weight:600;
+  font-size:1.2rem;
   color:var(--ink);
-  line-height:1.25;
+  line-height:1.18;
 }
 .album-subcaption{
   font-size:var(--step-small);
@@ -1287,8 +1468,9 @@ body[data-tema="pergamino"] .form input[type="time"]{color-scheme:light}
   text-align:center;
 }
 .album-add-text{
-  font-weight:700;
-  font-size:1rem;
+  font-family:var(--font-serif);
+  font-weight:600;
+  font-size:1.3rem;
   color:var(--ink);
 }
 .album-add-sub{
@@ -1313,7 +1495,7 @@ body[data-tema="pergamino"] .form input[type="time"]{color-scheme:light}
   display:flex;
   flex-direction:column;
   align-items:center;
-  max-width:min(94vw,860px);
+  max-width:min(94vw,880px);
   cursor:default;
 }
 #lightbox img{
@@ -1323,25 +1505,25 @@ body[data-tema="pergamino"] .form input[type="time"]{color-scheme:light}
   transition:opacity 180ms ease;
 }
 .lightbox-info{
-  margin-top:1.15rem;
+  margin-top:1.2rem;
   text-align:center;
-  color:#f2dcd2;
+  color:#f5e4dc;
   max-width:60ch;
 }
 .lightbox-title{
-  font-family:var(--font-ui);
-  font-weight:700;
-  font-size:1.3rem;
+  font-family:var(--font-serif);
+  font-weight:600;
+  font-size:1.6rem;
 }
 .lightbox-date{
   font-size:var(--step-small);
-  opacity:.75;
+  opacity:.78;
   margin-top:.2rem;
 }
 .lightbox-desc{
   font-family:var(--font-serif);
   font-style:italic;
-  font-size:1.22rem;
+  font-size:1.28rem;
   line-height:1.5;
   margin-top:.45rem;
 }
@@ -1352,9 +1534,9 @@ body[data-tema="pergamino"] .form input[type="time"]{color-scheme:light}
   border:none;
   min-width:44px;
   min-height:44px;
-  padding:0 .9rem;
+  padding:0 1rem;
   font-family:var(--font-ui);
-  font-size:1rem;
+  font-size:var(--step-small);
   font-weight:700;
   cursor:pointer;
   z-index:80;
@@ -1367,7 +1549,7 @@ body[data-tema="pergamino"] .form input[type="time"]{color-scheme:light}
 /* NUBE Y FOOTER */
 .nube-footer-box{
   margin-top:5rem;
-  padding:2rem 0;
+  padding:2.5rem 0 3.5rem;
 }
 .nube{
   display:inline-block;
@@ -1387,7 +1569,7 @@ details.nube-cfg summary{
 .nube-box{
   margin-top:1rem;
   background-color:var(--surface);
-  padding:1.25rem;
+  padding:1.35rem;
 }
 .nube-box textarea{
   width:100%;
@@ -1409,22 +1591,21 @@ details.nube-cfg summary{
 footer.site-footer{
   background-color:var(--field-1);
   color:var(--field-1-ink);
-  padding:clamp(2.5rem,6vw,4.5rem) var(--gutter);
-  margin-top:3rem;
+  padding:clamp(3.2rem,7vw,5.5rem) var(--gutter);
 }
 .footer-inner{
   max-width:var(--max-w);
   margin:0 auto;
   display:flex;
   flex-direction:column;
-  gap:2.5rem;
+  gap:2.8rem;
 }
 .footer-display{
-  font-family:var(--font-ui);
-  font-weight:700;
-  font-size:clamp(2.4rem,1.4rem + 5vw,5.4rem);
-  line-height:0.95;
-  letter-spacing:-0.04em;
+  font-family:var(--font-serif);
+  font-weight:500;
+  font-size:clamp(3rem,1.6rem + 6vw,6.8rem);
+  line-height:0.92;
+  letter-spacing:-0.03em;
 }
 .footer-meta{
   display:flex;
@@ -1447,10 +1628,10 @@ footer.site-footer{
   right:18px;
   bottom:18px;
   z-index:40;
-  background-color:var(--accent);
-  color:var(--accent-ink);
+  background-color:var(--vino);
+  color:var(--vino-ink);
   border:none;
-  padding:.7rem 1.15rem;
+  padding:.75rem 1.25rem;
   min-height:44px;
   font-family:var(--font-ui);
   font-size:var(--step-small);
@@ -1465,7 +1646,6 @@ footer.site-footer{
   color:var(--estado-ok-ink);
 }
 
-/* ANIMACIONES COMPONENTE */
 .fade{animation:subir 280ms cubic-bezier(.16,1,.3,1)}
 @keyframes subir{
   from{opacity:0;transform:translateY(10px)}
@@ -1474,7 +1654,7 @@ footer.site-footer{
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .line-in,.sub,.tiempos-wrap,.hero-media,.fade,#visor,#cartaVisor,#modalAlbum,.nube-info,.ev,.idea,.mus{
+  .line-in,.sub,.facts-row,.tiempos-wrap,.hero-media,.fade,#visor,#cartaVisor,#modalAlbum,.nube-info,.ev,.idea,.mus{
     animation:none !important;
   }
   *{transition-duration:0.01ms !important}
@@ -1485,344 +1665,381 @@ footer.site-footer{
 <div id="campanaPanel" role="button" tabindex="0" aria-label="Abrir poema nuevo" onclick="abrirPoemaNuevo()"></div>
 
 <div class="wrap" id="arriba">
-<div class="topbar" role="banner">
-  <div class="wordmark">
-    <span>Nuestro Rincón</span>
-    <span class="wordmark-sub">Desde el 18 sep 2026</span>
-  </div>
-  <div class="topbar-right">
-    <div class="tema-switch" role="group" aria-label="Selector de tema visual">
-      <button type="button" class="tema-btn activo" data-set-tema="terciopelo" onclick="cambiarTema('terciopelo')">Terciopelo</button>
-      <button type="button" class="tema-btn" data-set-tema="pergamino" onclick="cambiarTema('pergamino')">Pergamino</button>
-      <button type="button" class="tema-btn" data-set-tema="estelar" onclick="cambiarTema('estelar')">Estelar</button>
+  <div class="topbar" role="banner">
+    <div class="wordmark">
+      <span class="wordmark-name">Nuestro Rincón</span>
+      <span class="wordmark-sub">Bogotá · Desde el 18 sep 2026</span>
     </div>
-    <button id="campana" type="button" aria-label="Notificaciones de poemas" title="Último poema" onclick="toggleCampana()">
-      <span>Novedades</span><span id="campanaDot"></span>
-    </button>
-  </div>
-</div>
-
-<header class="hero-editorial">
-  <div class="hero-copy">
-    <h1 class="hero-title">
-      <span class="line-mask"><span class="line-in">Cindy y Oscar</span></span>
-    </h1>
-    <p class="sub">En cada universo y en cada constelación, siempre tú.</p>
-
-    <div class="tiempos-wrap">
-      <div class="tiempos-botones" role="group" aria-label="Contadores de nuestra historia">
-        <button class="tbtn" type="button" id="btnContador" onclick="toggleNube('contador',this)">Nosotros</button>
-        <button class="tbtn" type="button" id="btnProximo" onclick="toggleNube('cuentaRegresiva',this)">Próximo plan</button>
-        <button class="tbtn" type="button" id="btnMes" onclick="toggleNube('cuenta18',this)">Nuestro mes</button>
+    <div class="topbar-right">
+      <div class="tema-switch" role="group" aria-label="Selector de tema visual">
+        <button type="button" class="tema-btn activo" data-set-tema="terciopelo" onclick="cambiarTema('terciopelo')">Terciopelo</button>
+        <button type="button" class="tema-btn" data-set-tema="pergamino" onclick="cambiarTema('pergamino')">Pergamino</button>
+        <button type="button" class="tema-btn" data-set-tema="estelar" onclick="cambiarTema('estelar')">Estelar</button>
       </div>
-      <div id="nubeInfo" class="nube-info" style="display:none" role="status"></div>
-      <div style="display:none" aria-hidden="true">
-        <span class="contador" id="contador">desde el 18 sep</span>
-        <span class="cuenta" id="cuentaRegresiva"></span>
-        <span class="cuenta" id="cuenta18"></span>
-      </div>
+      <button id="campana" type="button" aria-label="Notificaciones de poemas" title="Último poema" onclick="toggleCampana()">
+        <span>Poema nuevo</span><span id="campanaDot"></span>
+      </button>
     </div>
   </div>
 
-  <div class="hero-media">
-    <div class="hero-portada-marco" onclick="abrirModalAlbum()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirModalAlbum();}" role="button" tabindex="0" title="Abrir álbum de recuerdos">
-      <img src="portada.jpg?v=1" alt="Cindy y Oscar juntos, foto de portada" class="hero-portada-img" fetchpriority="high" decoding="async">
-    </div>
-    <button class="btn-abrir-album" onclick="abrirModalAlbum()" type="button" aria-label="Abrir álbum de recuerdos">
-      <span>Abrir álbum de recuerdos (<span id="albumBadgeCount">4 fotos</span>)</span>
-      <span aria-hidden="true">-&gt;</span>
-    </button>
-  </div>
-</header>
+  <header class="hero-editorial">
+    <div class="hero-copy">
+      <h1 class="hero-title">
+        <span class="line-mask"><span class="line-in">Cindy <span class="hero-amp">&amp;</span></span></span>
+        <span class="line-mask"><span class="line-in">Oscar</span></span>
+      </h1>
+      <p class="sub">En cada universo y en cada constelación, siempre tú.</p>
 
-<!-- MODAL ALBUM DE FOTOS DEDICADO -->
-<div id="modalAlbum" class="modal-album" role="dialog" aria-modal="true" aria-label="Nuestro Álbum de Recuerdos" style="display:none" onclick="cerrarModalAlbumSiFondo(event)">
-  <div class="modal-album-header">
-    <div class="modal-album-titulos">
-      <h2 class="modal-album-titulo">Nuestro álbum de fotos</h2>
-      <p class="modal-album-sub">Toca cualquier foto para ampliarla con su recuerdo.</p>
-    </div>
-    <div class="modal-album-acciones">
-      <button class="modal-album-btn-add" onclick="abrirSelectorNuevaFoto()" type="button">Añadir foto</button>
-      <button class="modal-album-btn-cerrar" onclick="cerrarModalAlbum()" aria-label="Cerrar álbum" type="button">Cerrar</button>
-    </div>
-  </div>
-  <div class="modal-album-body">
-    <div class="album-grid" id="albumGrid"></div>
-  </div>
-  <input type="file" id="inputNuevaFoto" accept="image/*" style="display:none" onchange="subirFotoDirecta(this)">
-</div>
-
-<div id="lightbox" onclick="cerrarFoto()" role="dialog" aria-modal="true" aria-label="Visor de fotografía">
-  <button class="lightbox-close-btn" type="button" onclick="cerrarFoto()" aria-label="Cerrar visor">Cerrar</button>
-  <button class="lightbox-nav-btn lb-prev" type="button" onclick="cambiarFotoLightbox(-1);event.stopPropagation()" aria-label="Foto anterior" title="Foto anterior">Anterior</button>
-  <div class="lightbox-wrap" onclick="event.stopPropagation()">
-    <img id="lightboxImg" src="foto-17-10-2026.jpg" alt="Recuerdo ampliado">
-    <div class="lightbox-info">
-      <div class="lightbox-title" id="lbTitle"></div>
-      <div class="lightbox-date" id="lbDate"></div>
-      <div class="lightbox-desc" id="lbDesc"></div>
-    </div>
-  </div>
-  <button class="lightbox-nav-btn lb-next" type="button" onclick="cambiarFotoLightbox(1);event.stopPropagation()" aria-label="Foto siguiente" title="Foto siguiente">Siguiente</button>
-</div>
-
-<div id="efimero" aria-label="Poema efímero de hoy" role="status"></div>
-<div id="aniv" aria-label="Aniversario del 18" role="status"></div>
-
-<section class="epigrafe-band" aria-label="Bienvenida a nuestro rincón">
-  <div class="epigrafe-meta">
-    <div class="epigrafe-titulo">Umbral de la noche</div>
-    <p class="epigrafe-dedicatoria">Nuestro rincón secreto, donde cada verso vive por ti.</p>
-    <a class="btn-poema-orig" href="poema-jardin-nocturno.html">Abrir "El jardín nocturno"</a>
-  </div>
-  <blockquote class="epigrafe-verso">
-    Quédate.<br>
-    La noche es pequeña, cabe en tus manos.<br>
-    No digas nada. Mírame hasta que el silencio aprenda tu nombre.<br>
-    Esta casa es de papel y luna: si te vas, se apaga. Si te quedas, arde.
-  </blockquote>
-</section>
-
-<nav class="tabs" aria-label="Secciones">
-  <button id="tabPoemas" type="button" class="activo" onclick="mostrar('poemas')">Poemas <span class="n" id="nPoemas"></span></button>
-  <button id="tabEventos" type="button" onclick="mostrar('eventos')">Eventos <span class="n" id="nEv"></span></button>
-  <button id="tabIdeas" type="button" onclick="mostrar('ideas')">Ideas <span class="n" id="nIdeas"></span></button>
-  <button id="tabMusica" type="button" onclick="mostrar('musica')">Música <span class="n" id="nMus"></span></button>
-  <button id="tabPlanes" type="button" onclick="mostrar('planes')">Planes <span class="n" id="nPlanes"></span></button>
-  <button id="tabCartas" type="button" onclick="mostrar('cartas')">Cartas <span class="n" id="nCartas"></span></button>
-</nav>
-
-<section id="secPoemas" aria-label="Poemas">
-  <div class="toolbar">
-    <input id="buscarPoema" placeholder="Buscar en nuestros poemas, ej. luna" oninput="pintar()" aria-label="Buscar poema">
-    <button class="pill" type="button" onclick="poemaSorpresa()" title="Abrir un poema al azar">Poema al azar</button>
-    <button class="pill" type="button" onclick="exportarRespaldo()" title="Descargar respaldo JSON">Respaldo JSON</button>
-  </div>
-  <div class="grid" id="lista"></div>
-
-  <div id="visor" role="dialog" aria-modal="false" aria-labelledby="vTitulo">
-    <h2 id="vTitulo"></h2>
-    <div class="fecha-v" id="vFecha"></div>
-    <div class="texto" id="vTexto"></div>
-    <button class="cerrar" type="button" onclick="cerrar()">Cerrar poema</button>
-  </div>
-
-  <div class="form">
-    <h2>Escribir un nuevo poema</h2>
-    <p>Escríbelo aquí. Con la nube activada se guarda para los dos; si no, queda en este dispositivo.</p>
-    <div class="form-grid-2">
-      <div class="input-field">
-        <label class="lbl" for="fTitulo">Título</label>
-        <input id="fTitulo" placeholder="Ej. Luna de septiembre" autocomplete="off">
-      </div>
-      <div class="input-field">
-        <label class="lbl" for="fFecha">Fecha</label>
-        <input id="fFecha" type="date">
-      </div>
-    </div>
-    <div class="input-field">
-      <label class="lbl" for="fTexto">Poema</label>
-      <textarea id="fTexto" placeholder="Escribe tu poema aquí..."></textarea>
-    </div>
-    <button class="btn" type="button" onclick="agregar()">Guardar para ella</button>
-    <div id="msg" class="msg" aria-live="polite"></div>
-  </div>
-</section>
-
-<section id="secEventos" style="display:none" aria-label="Eventos">
-  <div id="listaEv"></div>
-  <div class="form">
-    <h2>Agendar cita o evento</h2>
-    <p>Crea citas, aniversarios o salidas. Se guardan aquí y puedes enviarlos a Google Calendar.</p>
-    <div class="form-grid-2">
-      <div class="input-field">
-        <label class="lbl" for="eTitulo">Título</label>
-        <input id="eTitulo" placeholder="Ej. Cena de aniversario" autocomplete="off">
-      </div>
-      <div class="input-field">
-        <label class="lbl" for="eFecha">Fecha</label>
-        <input id="eFecha" type="date">
-      </div>
-    </div>
-    <div class="form-grid-2">
-      <div class="input-field">
-        <label class="lbl" for="eHoraI">Inicia</label>
-        <input id="eHoraI" type="time" value="19:00">
-      </div>
-      <div class="input-field">
-        <label class="lbl" for="eHoraF">Termina</label>
-        <input id="eHoraF" type="time" value="21:00">
-      </div>
-    </div>
-    <div class="input-field">
-      <label class="lbl" for="eLugar">Lugar (opcional)</label>
-      <input id="eLugar" placeholder="Ej. Mirador, cine, casa" autocomplete="off">
-    </div>
-    <div class="input-field">
-      <label class="lbl" for="eDesc">Detalles (opcional)</label>
-      <textarea id="eDesc" placeholder="Ej. Llevo flores, playlist y tu chocolate favorito" style="min-height:86px"></textarea>
-    </div>
-    <button class="btn" type="button" onclick="agregarEvento()">Guardar evento</button>
-    <div id="msgE" class="msg" aria-live="polite"></div>
-    <div class="hint"><b>Dos tipos:</b> <b>En la página</b> lo vemos los dos siempre. <b>Solo en este dispositivo</b> es tu borrador. Para compartirlo usa <b>WhatsApp</b> o <b>Google Calendar</b>.</div>
-  </div>
-</section>
-
-<section id="secIdeas" style="display:none" aria-label="Ideas y mensajes">
-  <div id="listaIdeas"></div>
-  <div class="form">
-    <h2>Dejar una idea o mensaje</h2>
-    <p>Este es tu espacio. Deja una idea para una cita, una sugerencia para el blog o un mensaje bonito.</p>
-    <div class="form-grid-2">
-      <div class="input-field">
-        <label class="lbl" for="sNombre">Tu nombre</label>
-        <input id="sNombre" placeholder="Tu nombre (opcional)" autocomplete="off">
-      </div>
-      <div class="input-field">
-        <label class="lbl" for="sTipo">Tipo</label>
-        <select id="sTipo">
-          <option value="Mensaje bonito">Mensaje bonito</option>
-          <option value="Idea para cita">Idea para cita</option>
-          <option value="Sugerencia">Sugerencia</option>
-          <option value="Plan a futuro">Plan a futuro</option>
-        </select>
-      </div>
-    </div>
-    <div class="input-field">
-      <label class="lbl" for="sTexto">Tu mensaje</label>
-      <textarea id="sTexto" placeholder="Escribe aquí con el corazón..."></textarea>
-    </div>
-    <button class="btn" type="button" onclick="agregarIdea()">Guardar mensaje</button>
-    <div id="msgS" class="msg" aria-live="polite"></div>
-    <div class="hint">Si quieres que quede <b>fijo en la página para los dos</b>, mándamelo por <b>WhatsApp</b> y yo lo publico.</div>
-  </div>
-</section>
-
-<section id="secMusica" style="display:none" aria-label="Nuestra música">
-  <div id="listaMus"></div>
-  <div class="form">
-    <h2>Dedicar una canción de Spotify</h2>
-    <p>Pega el enlace de Spotify, por ejemplo https://open.spotify.com/track/...</p>
-    <div class="form-grid-2">
-      <div class="input-field">
-        <label class="lbl" for="mLink">Enlace de Spotify</label>
-        <input id="mLink" placeholder="Pega aquí el enlace" autocomplete="off" inputmode="url">
-      </div>
-      <div class="input-field">
-        <label class="lbl" for="mNota">Dedicatoria (opcional)</label>
-        <input id="mNota" placeholder="Ej. Nuestra canción de los viernes" autocomplete="off">
-      </div>
-    </div>
-    <button class="btn" type="button" onclick="agregarMusica()">Guardar canción</button>
-    <div id="msgM" class="msg" aria-live="polite"></div>
-  </div>
-</section>
-
-<section id="secPlanes" style="display:none" aria-label="Planes a futuro">
-  <div class="ruleta-card">
-    <div class="ruleta-header">
-      <h3>Ruleta de citas: ¿qué hacemos hoy?</h3>
-      <p>Deja que el azar elija uno de los planes pendientes de nuestra lista.</p>
-    </div>
-    <div class="ruleta-display" id="ruletaDisplay">Toca el botón para girar la ruleta</div>
-    <div class="ruleta-acciones">
-      <button class="btn" type="button" id="btnGirarRuleta" onclick="girarRuleta()">Girar ruleta</button>
-      <button class="pill" type="button" id="btnAgendarRuleta" style="display:none" onclick="agendarPlanRuleta()">Agendar esta cita</button>
-    </div>
-  </div>
-
-  <div class="form" style="margin-top:0;margin-bottom:1.5rem">
-    <h2>Nuestros planes y sueños</h2>
-    <p>Marca cada plan cuando lo cumplamos o pásalo directo a eventos cuando tenga fecha.</p>
-    <div class="plan-bar" aria-hidden="true"><i id="planBarFill"></i></div>
-    <div class="plan-prog" id="planProg"></div>
-    <label class="lbl" for="pNuevo">Agregar otro plan</label>
-    <div class="row2" style="margin-top:.4rem">
-      <div style="flex:3 1 220px"><input id="pNuevo" placeholder="Ej. Picnic viendo el atardecer" autocomplete="off"></div>
-      <div style="flex:1 1 130px;display:flex"><button class="btn" type="button" style="width:100%" onclick="agregarPlan()">Añadir plan</button></div>
-    </div>
-    <div id="msgP" class="msg" aria-live="polite"></div>
-  </div>
-  <div id="listaPlanes"></div>
-</section>
-
-<section id="secCartas" style="display:none" aria-label="Cartas para ti">
-  <div class="frasco-card">
-    <h2>Frasco de razones por las que te amo</h2>
-    <p>Para los días en que quieras recordar por qué eres mi persona favorita. Saca un papelito cuando quieras.</p>
-    <div id="frascoDisplay" class="frasco-papelito">
-      <span class="frasco-num" id="frascoNum">Razón de amor</span>
-      <div class="frasco-texto" id="frascoTexto">Toca el botón para sacar un papelito del frasco.</div>
-    </div>
-    <div class="frasco-acciones">
-      <button class="btn" type="button" onclick="sacarRazon()">Sacar un papelito</button>
-      <div class="frasco-contador" id="frascoContador">50 razones guardadas para ti</div>
-    </div>
-  </div>
-
-  <div class="cartas-intro">
-    <h2>Cartas: Abrir cuando...</h2>
-    <p>Sobres guardados para momentos exactos. Abre cada uno cuando llegue su día.</p>
-  </div>
-  <div class="cartas-grid" id="listaCartas"></div>
-
-  <div id="cartaVisor" role="dialog" aria-modal="false" aria-labelledby="cvTitulo">
-    <div class="carta-para">Para: Cindy</div>
-    <h2 id="cvTitulo"></h2>
-    <div class="fecha-v" id="cvCuando"></div>
-    <div class="texto" id="cvTexto"></div>
-    <div class="carta-firma">Con todo mi amor,<br>Oscar</div>
-    <button class="cerrar" type="button" onclick="cerrarCarta()">Doblar y guardar carta</button>
-  </div>
-
-  <div class="form">
-    <h2>Escribir una nueva carta</h2>
-    <p>Crea un sobre nuevo para una ocasión especial.</p>
-    <div class="form-grid-2">
-      <div class="input-field">
-        <label class="lbl" for="cTitulo">Ocasión o título</label>
-        <input id="cTitulo" placeholder="Ej. Abrir cuando cumplamos 6 meses" autocomplete="off">
-      </div>
-      <div class="input-field">
-        <label class="lbl" for="cEmoji">Etiqueta breve (opcional)</label>
-        <input id="cEmoji" placeholder="Ej. Carta especial" value="Carta">
-      </div>
-    </div>
-    <div class="input-field">
-      <label class="lbl" for="cTexto">Contenido de la carta</label>
-      <textarea id="cTexto" placeholder="Escribe aquí con todo tu corazón..."></textarea>
-    </div>
-    <button class="btn" type="button" onclick="agregarCarta()">Sellar y guardar sobre</button>
-    <div id="msgC" class="msg" aria-live="polite"></div>
-  </div>
-</section>
-
-<div class="nube-footer-box">
-  <span class="nube" id="nubeEstado">Guardado en esta página y en este dispositivo</span>
-  <div class="nube-wrap">
-    <details class="nube-cfg" id="nubeCfg">
-      <summary>Configurar sincronización en la nube</summary>
-      <div class="nube-box">
-        <div style="color:var(--muted);margin-bottom:.65rem">Pega una vez en cada celular la configuración de Firebase para sincronizar poemas, eventos e ideas entre los dos.</div>
-        <textarea id="fCfg" placeholder='Pega aquí tu firebaseConfig JSON, ej: {"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
-        <div class="row">
-          <button class="pill" type="button" onclick="guardarCfg()">Activar nube</button>
-          <button class="pill" type="button" onclick="probarNube()">Probar conexión</button>
-          <button class="pill" type="button" onclick="borrarCfg()">Desactivar</button>
+      <div class="facts-row" aria-label="Resumen de nuestra historia">
+        <div class="fact-item">
+          <span class="fact-num" id="factMeses">2</span>
+          <span class="fact-lbl">Meses juntos</span>
         </div>
-        <div id="msgNube" class="msg"></div>
+        <div class="fact-item">
+          <span class="fact-num" id="factDias">80</span>
+          <span class="fact-lbl">Días juntos</span>
+        </div>
+        <div class="fact-item">
+          <span class="fact-num" id="factPoemas">8</span>
+          <span class="fact-lbl">Poemas guardados</span>
+        </div>
+        <div class="fact-item">
+          <span class="fact-num" id="factFotos">10</span>
+          <span class="fact-lbl">Fotografías</span>
+        </div>
       </div>
-    </details>
-  </div>
+
+      <div class="tiempos-wrap">
+        <div class="tiempos-botones" role="group" aria-label="Detalles de tiempos">
+          <button class="tbtn" type="button" id="btnContador" onclick="toggleNube('contador',this)">Minutos juntos</button>
+          <button class="tbtn" type="button" id="btnProximo" onclick="toggleNube('cuentaRegresiva',this)">Próximo plan</button>
+          <button class="tbtn" type="button" id="btnMes" onclick="toggleNube('cuenta18',this)">Próximo 18</button>
+        </div>
+        <div id="nubeInfo" class="nube-info" style="display:none" role="status"></div>
+        <div style="display:none" aria-hidden="true">
+          <span class="contador" id="contador">desde el 18 sep</span>
+          <span class="cuenta" id="cuentaRegresiva"></span>
+          <span class="cuenta" id="cuenta18"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-media">
+      <div class="hero-portada-marco" onclick="abrirModalAlbum()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirModalAlbum();}" role="button" tabindex="0" title="Abrir álbum de recuerdos">
+        <img src="portada.jpg?v=1" alt="Cindy y Oscar juntos, foto de portada" class="hero-portada-img" fetchpriority="high" decoding="async">
+      </div>
+      <div class="hero-media-foot">
+        <span class="hero-media-cap">Nuestra portada · Octubre 2026</span>
+        <button class="btn-abrir-album" onclick="abrirModalAlbum()" type="button" aria-label="Abrir álbum de recuerdos">
+          <span>Álbum (<span id="albumBadgeCount">10 fotos</span>)</span>
+        </button>
+      </div>
+    </div>
+  </header>
 </div>
+
+<section class="epigrafe-full" aria-label="Bienvenida a nuestro rincón">
+  <div class="epigrafe-inner">
+    <div class="epigrafe-meta">
+      <h2 class="epigrafe-titulo">Umbral de la noche</h2>
+      <p class="epigrafe-dedicatoria">Nuestro cuaderno secreto, donde cada verso y cada tarde juntos permanecen.</p>
+      <a class="btn-poema-orig" href="poema-jardin-nocturno.html">Abrir "El jardín nocturno"</a>
+    </div>
+    <blockquote class="epigrafe-verso">
+      Quédate.<br>
+      La noche es pequeña, cabe en tus manos.<br>
+      No digas nada. Mírame hasta que el silencio aprenda tu nombre.<br>
+      Esta casa es de papel y luna: si te vas, se apaga. Si te quedas, arde.
+    </blockquote>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="galeria-portada" aria-label="Galería de recuerdos">
+    <div class="galeria-head">
+      <div>
+        <h2>Recuerdos recientes</h2>
+        <p>Tarde de cerámica, calles de La Candelaria, caminatas y noches de cine. Toca cualquier fotografía para verla en grande.</p>
+      </div>
+      <button class="btn" type="button" onclick="abrirModalAlbum()">Ver álbum completo</button>
+    </div>
+    <div class="mosaico-editorial" id="mosaicoPortada"></div>
+  </section>
+
+  <!-- MODAL ALBUM DE FOTOS DEDICADO -->
+  <div id="modalAlbum" class="modal-album" role="dialog" aria-modal="true" aria-label="Nuestro Álbum de Recuerdos" style="display:none" onclick="cerrarModalAlbumSiFondo(event)">
+    <div class="modal-album-header">
+      <div class="modal-album-titulos">
+        <h2 class="modal-album-titulo">Nuestro álbum de fotos</h2>
+        <p class="modal-album-sub">Toca cualquier foto para ampliarla con su recuerdo.</p>
+      </div>
+      <div class="modal-album-acciones">
+        <button class="modal-album-btn-add" onclick="abrirSelectorNuevaFoto()" type="button">Añadir foto</button>
+        <button class="modal-album-btn-cerrar" onclick="cerrarModalAlbum()" aria-label="Cerrar álbum" type="button">Cerrar</button>
+      </div>
+    </div>
+    <div class="modal-album-body">
+      <div class="album-grid" id="albumGrid"></div>
+    </div>
+    <input type="file" id="inputNuevaFoto" accept="image/*" style="display:none" onchange="subirFotoDirecta(this)">
+  </div>
+
+  <div id="lightbox" onclick="cerrarFoto()" role="dialog" aria-modal="true" aria-label="Visor de fotografía">
+    <button class="lightbox-close-btn" type="button" onclick="cerrarFoto()" aria-label="Cerrar visor">Cerrar</button>
+    <button class="lightbox-nav-btn lb-prev" type="button" onclick="cambiarFotoLightbox(-1);event.stopPropagation()" aria-label="Foto anterior" title="Foto anterior">Anterior</button>
+    <div class="lightbox-wrap" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="foto-14-11-2026.jpg" alt="Recuerdo ampliado">
+      <div class="lightbox-info">
+        <div class="lightbox-title" id="lbTitle"></div>
+        <div class="lightbox-date" id="lbDate"></div>
+        <div class="lightbox-desc" id="lbDesc"></div>
+      </div>
+    </div>
+    <button class="lightbox-nav-btn lb-next" type="button" onclick="cambiarFotoLightbox(1);event.stopPropagation()" aria-label="Foto siguiente" title="Foto siguiente">Siguiente</button>
+  </div>
+
+  <div id="efimero" aria-label="Poema efímero de hoy" role="status"></div>
+  <div id="aniv" aria-label="Aniversario del 18" role="status"></div>
+
+  <nav class="tabs" aria-label="Secciones">
+    <button id="tabPoemas" type="button" class="activo" onclick="mostrar('poemas')">Poemas <span class="n" id="nPoemas"></span></button>
+    <button id="tabEventos" type="button" onclick="mostrar('eventos')">Eventos <span class="n" id="nEv"></span></button>
+    <button id="tabIdeas" type="button" onclick="mostrar('ideas')">Ideas <span class="n" id="nIdeas"></span></button>
+    <button id="tabMusica" type="button" onclick="mostrar('musica')">Música <span class="n" id="nMus"></span></button>
+    <button id="tabPlanes" type="button" onclick="mostrar('planes')">Planes <span class="n" id="nPlanes"></span></button>
+    <button id="tabCartas" type="button" onclick="mostrar('cartas')">Cartas <span class="n" id="nCartas"></span></button>
+  </nav>
+
+  <section id="secPoemas" aria-label="Poemas">
+    <div class="toolbar">
+      <input id="buscarPoema" placeholder="Buscar en nuestros poemas, ej. luna o cerámica" oninput="pintar()" aria-label="Buscar poema">
+      <button class="pill" type="button" onclick="poemaSorpresa()" title="Abrir un poema al azar">Poema al azar</button>
+      <button class="pill" type="button" onclick="exportarRespaldo()" title="Descargar respaldo JSON">Respaldo JSON</button>
+    </div>
+    <div class="grid" id="lista"></div>
+
+    <div id="visor" role="dialog" aria-modal="false" aria-labelledby="vTitulo">
+      <h2 id="vTitulo"></h2>
+      <div class="fecha-v" id="vFecha"></div>
+      <div class="texto" id="vTexto"></div>
+      <button class="cerrar" type="button" onclick="cerrar()">Cerrar poema</button>
+    </div>
+
+    <div class="form">
+      <h2>Escribir un nuevo poema</h2>
+      <p>Escríbelo aquí. Con la nube activada se guarda para los dos; si no, queda en este dispositivo.</p>
+      <div class="form-grid-2">
+        <div class="input-field">
+          <label class="lbl" for="fTitulo">Título</label>
+          <input id="fTitulo" placeholder="Ej. Luna de diciembre" autocomplete="off">
+        </div>
+        <div class="input-field">
+          <label class="lbl" for="fFecha">Fecha</label>
+          <input id="fFecha" type="date">
+        </div>
+      </div>
+      <div class="input-field">
+        <label class="lbl" for="fTexto">Poema</label>
+        <textarea id="fTexto" placeholder="Escribe tu poema aquí..."></textarea>
+      </div>
+      <button class="btn" type="button" onclick="agregar()">Guardar para ella</button>
+      <div id="msg" class="msg" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="secEventos" style="display:none" aria-label="Eventos">
+    <div id="listaEv"></div>
+    <div class="form">
+      <h2>Agendar cita o evento</h2>
+      <p>Crea citas, aniversarios o salidas. Se guardan aquí y puedes enviarlos a Google Calendar.</p>
+      <div class="form-grid-2">
+        <div class="input-field">
+          <label class="lbl" for="eTitulo">Título</label>
+          <input id="eTitulo" placeholder="Ej. Cena de aniversario" autocomplete="off">
+        </div>
+        <div class="input-field">
+          <label class="lbl" for="eFecha">Fecha</label>
+          <input id="eFecha" type="date">
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div class="input-field">
+          <label class="lbl" for="eHoraI">Inicia</label>
+          <input id="eHoraI" type="time" value="19:00">
+        </div>
+        <div class="input-field">
+          <label class="lbl" for="eHoraF">Termina</label>
+          <input id="eHoraF" type="time" value="21:00">
+        </div>
+      </div>
+      <div class="input-field">
+        <label class="lbl" for="eLugar">Lugar (opcional)</label>
+        <input id="eLugar" placeholder="Ej. Mirador, cine, casa" autocomplete="off">
+      </div>
+      <div class="input-field">
+        <label class="lbl" for="eDesc">Detalles (opcional)</label>
+        <textarea id="eDesc" placeholder="Ej. Llevo flores, playlist y tu chocolate favorito" style="min-height:86px"></textarea>
+      </div>
+      <button class="btn" type="button" onclick="agregarEvento()">Guardar evento</button>
+      <div id="msgE" class="msg" aria-live="polite"></div>
+      <div class="hint"><b>Dos tipos:</b> <b>En la página</b> lo vemos los dos siempre. <b>Solo en este dispositivo</b> es tu borrador. Para compartirlo usa <b>WhatsApp</b> o <b>Google Calendar</b>.</div>
+    </div>
+  </section>
+
+  <section id="secIdeas" style="display:none" aria-label="Ideas y mensajes">
+    <div id="listaIdeas"></div>
+    <div class="form">
+      <h2>Dejar una idea o mensaje</h2>
+      <p>Este es tu espacio. Deja una idea para una cita, una sugerencia para el blog o un mensaje bonito.</p>
+      <div class="form-grid-2">
+        <div class="input-field">
+          <label class="lbl" for="sNombre">Tu nombre</label>
+          <input id="sNombre" placeholder="Tu nombre (opcional)" autocomplete="off">
+        </div>
+        <div class="input-field">
+          <label class="lbl" for="sTipo">Tipo</label>
+          <select id="sTipo">
+            <option value="Mensaje bonito">Mensaje bonito</option>
+            <option value="Idea para cita">Idea para cita</option>
+            <option value="Sugerencia">Sugerencia</option>
+            <option value="Plan a futuro">Plan a futuro</option>
+          </select>
+        </div>
+      </div>
+      <div class="input-field">
+        <label class="lbl" for="sTexto">Tu mensaje</label>
+        <textarea id="sTexto" placeholder="Escribe aquí con el corazón..."></textarea>
+      </div>
+      <button class="btn" type="button" onclick="agregarIdea()">Guardar mensaje</button>
+      <div id="msgS" class="msg" aria-live="polite"></div>
+      <div class="hint">Si quieres que quede <b>fijo en la página para los dos</b>, mándamelo por <b>WhatsApp</b> y yo lo publico.</div>
+    </div>
+  </section>
+
+  <section id="secMusica" style="display:none" aria-label="Nuestra música">
+    <div id="listaMus"></div>
+    <div class="form">
+      <h2>Dedicar una canción de Spotify</h2>
+      <p>Pega el enlace de Spotify, por ejemplo https://open.spotify.com/track/...</p>
+      <div class="form-grid-2">
+        <div class="input-field">
+          <label class="lbl" for="mLink">Enlace de Spotify</label>
+          <input id="mLink" placeholder="Pega aquí el enlace" autocomplete="off" inputmode="url">
+        </div>
+        <div class="input-field">
+          <label class="lbl" for="mNota">Dedicatoria (opcional)</label>
+          <input id="mNota" placeholder="Ej. Nuestra canción de los viernes" autocomplete="off">
+        </div>
+      </div>
+      <button class="btn" type="button" onclick="agregarMusica()">Guardar canción</button>
+      <div id="msgM" class="msg" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="secPlanes" style="display:none" aria-label="Planes a futuro">
+    <div class="ruleta-card">
+      <div class="ruleta-header">
+        <h3>Ruleta de citas: ¿qué hacemos hoy?</h3>
+        <p>Deja que el azar elija uno de los planes pendientes de nuestra lista.</p>
+      </div>
+      <div class="ruleta-display" id="ruletaDisplay">Toca el botón para girar la ruleta</div>
+      <div class="ruleta-acciones">
+        <button class="btn" type="button" id="btnGirarRuleta" onclick="girarRuleta()">Girar ruleta</button>
+        <button class="pill" type="button" id="btnAgendarRuleta" style="display:none" onclick="agendarPlanRuleta()">Agendar esta cita</button>
+      </div>
+    </div>
+
+    <div class="form" style="margin-top:0;margin-bottom:1.5rem">
+      <h2>Nuestros planes y sueños</h2>
+      <p>Marca cada plan cuando lo cumplamos o pásalo directo a eventos cuando tenga fecha.</p>
+      <div class="plan-bar" aria-hidden="true"><i id="planBarFill"></i></div>
+      <div class="plan-prog" id="planProg"></div>
+      <label class="lbl" for="pNuevo">Agregar otro plan</label>
+      <div class="row2" style="margin-top:.4rem">
+        <div style="flex:3 1 220px"><input id="pNuevo" placeholder="Ej. Picnic viendo el atardecer" autocomplete="off"></div>
+        <div style="flex:1 1 130px;display:flex"><button class="btn" type="button" style="width:100%" onclick="agregarPlan()">Añadir plan</button></div>
+      </div>
+      <div id="msgP" class="msg" aria-live="polite"></div>
+    </div>
+    <div id="listaPlanes"></div>
+  </section>
+
+  <section id="secCartas" style="display:none" aria-label="Cartas para ti">
+    <div class="frasco-card">
+      <h2>Frasco de razones por las que te amo</h2>
+      <p>Para los días en que quieras recordar por qué eres mi persona favorita. Saca un papelito cuando quieras.</p>
+      <div id="frascoDisplay" class="frasco-papelito">
+        <span class="frasco-num" id="frascoNum">Razón de amor</span>
+        <div class="frasco-texto" id="frascoTexto">Toca el botón para sacar un papelito del frasco.</div>
+      </div>
+      <div class="frasco-acciones">
+        <button class="btn" type="button" onclick="sacarRazon()">Sacar un papelito</button>
+        <div class="frasco-contador" id="frascoContador">50 razones guardadas para ti</div>
+      </div>
+    </div>
+
+    <div class="cartas-intro">
+      <h2>Cartas: Abrir cuando...</h2>
+      <p>Sobres guardados para momentos exactos. Abre cada uno cuando llegue su día.</p>
+    </div>
+    <div class="cartas-grid" id="listaCartas"></div>
+
+    <div id="cartaVisor" role="dialog" aria-modal="false" aria-labelledby="cvTitulo">
+      <div class="carta-para">Para: Cindy</div>
+      <h2 id="cvTitulo"></h2>
+      <div class="fecha-v" id="cvCuando"></div>
+      <div class="texto" id="cvTexto"></div>
+      <div class="carta-firma">Con todo mi amor,<br>Oscar</div>
+      <button class="cerrar" type="button" onclick="cerrarCarta()">Doblar y guardar carta</button>
+    </div>
+
+    <div class="form">
+      <h2>Escribir una nueva carta</h2>
+      <p>Crea un sobre nuevo para una ocasión especial.</p>
+      <div class="form-grid-2">
+        <div class="input-field">
+          <label class="lbl" for="cTitulo">Ocasión o título</label>
+          <input id="cTitulo" placeholder="Ej. Abrir cuando cumplamos 6 meses" autocomplete="off">
+        </div>
+        <div class="input-field">
+          <label class="lbl" for="cEmoji">Etiqueta breve (opcional)</label>
+          <input id="cEmoji" placeholder="Ej. Carta especial" value="Carta">
+        </div>
+      </div>
+      <div class="input-field">
+        <label class="lbl" for="cTexto">Contenido de la carta</label>
+        <textarea id="cTexto" placeholder="Escribe aquí con todo tu corazón..."></textarea>
+      </div>
+      <button class="btn" type="button" onclick="agregarCarta()">Sellar y guardar sobre</button>
+      <div id="msgC" class="msg" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <div class="nube-footer-box">
+    <span class="nube" id="nubeEstado">Guardado en esta página y en este dispositivo</span>
+    <div class="nube-wrap">
+      <details class="nube-cfg" id="nubeCfg">
+        <summary>Configurar sincronización en la nube</summary>
+        <div class="nube-box">
+          <div style="color:var(--muted);margin-bottom:.65rem">Pega una vez en cada celular la configuración de Firebase para sincronizar poemas, eventos e ideas entre los dos.</div>
+          <textarea id="fCfg" placeholder='Pega aquí tu firebaseConfig JSON, ej: {"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
+          <div class="row">
+            <button class="pill" type="button" onclick="guardarCfg()">Activar nube</button>
+            <button class="pill" type="button" onclick="probarNube()">Probar conexión</button>
+            <button class="pill" type="button" onclick="borrarCfg()">Desactivar</button>
+          </div>
+          <div id="msgNube" class="msg"></div>
+        </div>
+      </details>
+    </div>
+  </div>
 </div>
 
 <footer class="site-footer">
   <div class="footer-inner">
-    <div class="footer-display">Cindy y Oscar</div>
+    <div class="footer-display">Cindy &amp; Oscar</div>
     <div class="footer-meta">
-      <span>Nuestro rincón editorial, desde el 18 de septiembre de 2026</span>
+      <span>Nuestro cuaderno editorial · Bogotá · Desde el 18 de septiembre de 2026</span>
       <a href="#arriba">Volver arriba</a>
     </div>
   </div>
@@ -1833,6 +2050,7 @@ footer.site-footer{
 
 <script>
 const DEFAULT = [
+{titulo:"Mapa de nuestras manos", fecha:"2026-12-07", texto:"Si alguien me pidiera explicar qué es el amor,\nno buscaría palabras solemnes ni discursos largos:\nle mostraría nuestras manos manchadas de pintura\nuna tarde de cerámica y café compartido.\n\nLe hablaría de caminar bajo paraguas de colores\nmientras cae el azul sobre La Candelaria,\nde subir la montaña buscando el aire limpio\nsolo para encontrarte riendo al volver la mirada.\n\nContigo aprendí que los días grandes\nse arman con gestos diminutos:\nun beso robado al salir del cine,\ntu hombro tibio contra el mío en el silencio,\nla certeza tranquila de saber que al final del ruido\nsiempre eres tú mi lugar para volver.\n\nNo necesito prometerte galaxias lejanas;\nprefiero prometerte lo que ya hacemos tan bien:\nseguir coleccionando tardes simples,\nfotografías que nos delaten la alegría\ny toda la vida por delante para mirarte así.", fijo:true},
 {titulo:"Bienvenida a nuestro blog", fecha:"2026-09-22", texto:"Quédate.\nLa noche es pequeña,\ncabe en tus manos.\n\nNo digas nada.\nMírame hasta que el silencio\naprenda tu nombre.\n\nEsta casa es de papel y luna:\nsi te vas, se apaga.\nSi te quedas, arde.", fijo:true},
 {titulo:"El jardín nocturno", fecha:"2026-09-18", texto:"Quizás el tiempo sea un jardín que se bifurca en tu mirada,\numbral de un laberinto donde me pierdo para encontrarte…\n\n(Poema completo en la página original → toca arriba “Abrir el poema original”)\n\nAmor, ¿si deshojamos juntos la eternidad?", fijo:true},
 {titulo:"Sí, somos novios", fecha:"2026-09-22", texto:"Me dijiste que sí.\nY el laberinto se volvió jardín,\nel insomnio se volvió calma,\ny la noche se volvió nuestra.\n\nEsto apenas empieza.", fijo:true},
@@ -1946,10 +2164,10 @@ function pintar(){
   }catch(e){}
   if(q) todos = todos.filter(p=>((p.titulo||'')+' '+(p.texto||'')).toLowerCase().includes(q));
   if(q &&!todos.length){ c.innerHTML='<div class="empty">No encontré ese poema, amor <br>Prueba con “luna”, “jardín” o “sí”.</div>'; }
-  todos.forEach((p)=>{
+  todos.forEach((p, idx)=>{
     const key=(p.titulo||'')+'|'+(p.fecha||'');
     const liked=!!likes[key];
-    const d=document.createElement('div'); d.className='card'; d.tabIndex=0;
+    const d=document.createElement('div'); d.className='card' + (!q && idx===0 ? ' card-featured' : ''); d.tabIndex=0;
     d.setAttribute('role','button'); d.setAttribute('aria-label','Leer '+p.titulo);
     let esNuevo=false;
     try{ esNuevo = p.fecha? esNuevoFecha(p.fecha) : false; }catch(e){}
@@ -1971,7 +2189,7 @@ function pintar(){
     d.onkeydown=(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } };
     c.appendChild(d);
   });
-  const np=document.getElementById('nPoemas'); if(np) np.textContent=`(${todos.length})`;
+  const np=document.getElementById('nPoemas'); if(np) np.textContent=`(${todos.length})`; const fp=document.getElementById('factPoemas'); if(fp) fp.textContent=String(todos.length);
 }
 // --- CONTADOR desde 18 sep: meses · días · minutos ---
 function actualizarContador(){
@@ -1986,7 +2204,7 @@ function actualizarContador(){
     meses=Math.max(0,meses);
     const ref=new Date(inicio); ref.setMonth(inicio.getMonth()+meses);
     let dias=Math.floor((ahora-ref)/86400000); if(dias<0) dias=0;
-    const el=document.getElementById('contador'); if(!el) return;
+    const fm=document.getElementById('factMeses'); if(fm) fm.textContent=String(meses); const fd=document.getElementById('factDias'); if(fd) fd.textContent=String(diasTotal); const el=document.getElementById('contador'); if(!el) return;
     el.textContent=`desde el 18 sep ${meses} ${meses===1?'mes':'meses'} · ${dias} ${dias===1?'día':'días'} · ${minTotal.toLocaleString('es')} min`;
   }catch(e){}
 }
@@ -2096,40 +2314,94 @@ const FOTO_PORTADA = {
 
 const FOTOS_ALBUM_BASE = [
   {
+    id: "f_ceramica",
+    src: "foto-14-11-2026.jpg?v=1",
+    titulo: "Tarde de pintura en cerámica",
+    fecha: "2026-11-14",
+    lugar: "Taller de cerámica, Bogotá",
+    caption: "Pintando juntos · 14 nov 2026",
+    desc: "Delantales verdes, café tibio, manos con pintura y un sueño cumplido de nuestra lista.",
+    pos: "50% 25%"
+  },
+  {
+    id: "f_colores",
+    src: "foto-07-11-2026.jpg?v=1",
+    titulo: "Tarde de colores",
+    fecha: "2026-11-07",
+    lugar: "Bogotá",
+    caption: "Sábado de risas · 7 nov 2026",
+    desc: "Sonrisas cómplices frente a los colores de la ciudad en una tarde que se nos fue volando.",
+    pos: "50% 22%"
+  },
+  {
+    id: "f_paraguas",
+    src: "foto-30-10-2026.jpg?v=1",
+    titulo: "Bajo los paraguas",
+    fecha: "2026-10-30",
+    lugar: "La Candelaria, Bogotá",
+    caption: "Callejón de colores · 30 oct 2026",
+    desc: "Caminando juntos bajo el techo de paraguas mientras caía la tarde sobre el centro histórico.",
+    pos: "50% 22%"
+  },
+  {
+    id: "f_candelaria",
+    src: "foto-30-10-2026-noche.jpg?v=1",
+    titulo: "Atardecer en La Candelaria",
+    fecha: "2026-10-30",
+    lugar: "Calles coloniales, Bogotá",
+    caption: "Hora azul · 30 oct 2026",
+    desc: "El cielo azul profundo, los faroles encendiéndose y nuestras manos buscando calor en la caminata.",
+    pos: "50% 45%"
+  },
+  {
+    id: "f_cima",
+    src: "foto-17-10-2026-cima.jpg?v=1",
+    titulo: "Rumbo a la cima",
+    fecha: "2026-10-17",
+    lugar: "Cerro de Guadalupe, Bogotá",
+    caption: "Cielo despejado · 17 oct 2026",
+    desc: "Sol de montaña, aire limpio y esa energía tuya que convierte cualquier subida en alegría.",
+    pos: "50% 28%"
+  },
+  {
+    id: "f_cine",
+    src: "foto-25-09-2026.jpg?v=1",
+    titulo: "Beso en la noche",
+    fecha: "2026-09-25",
+    lugar: "Noche de cine",
+    caption: "Después de la función · 25 sep 2026",
+    desc: "Un beso robado al salir del cine que resume mejor que mil palabras lo felices que somos.",
+    pos: "50% 25%"
+  },
+  {
     id: "f1",
     src: "foto-17-10-2026.jpg?v=3",
     titulo: "Caminata Cerro de Guadalupe",
     fecha: "2026-10-17",
     lugar: "Cerro de Guadalupe, Bogotá",
-    caption: "nosotros 17 · 10 · 2026",
+    caption: "Entre los pinos · 17 oct 2026",
     desc: "Subir de la mano entre los pinos a contemplar la ciudad y abrazarte fuerte.",
-    sello: " MI CIELO",
-    washi: "washi-3",
     pos: "50% 25%"
   },
   {
     id: "f2",
     src: "foto-nosotros.jpg?v=9",
-    titulo: "Nuestro Inicio",
+    titulo: "Nuestro inicio",
     fecha: "2026-09-18",
     lugar: "Bajo la noche estrellada",
-    caption: "nosotros 18 · 09 · 2026",
+    caption: "El comienzo · 18 sep 2026",
     desc: "El día en que comenzó oficialmente nuestro universo juntos. Para siempre.",
-    sello: " JUNTOS",
-    washi: "washi-2",
-    pos: "center 20%"
+    pos: "50% 20%"
   },
   {
     id: "f3",
     src: "foto-04-09-2026.jpg?v=3",
-    titulo: "Noche de Luces",
+    titulo: "Noche de luces",
     fecha: "2026-09-04",
     lugar: "Luces de la ciudad",
-    caption: "nosotros 04 · 09 · 2026",
+    caption: "Miradas cómplices · 4 sep 2026",
     desc: "Nuestra noche mágica de risas, miradas cómplices y colores brillantes.",
-    sello: " SIEMPRE",
-    washi: "washi-1",
-    pos: "center 25%"
+    pos: "50% 25%"
   }
 ];
 
@@ -2217,6 +2489,31 @@ function abrirModalAlbum(){
   m.style.display = 'flex';
   document.body.style.overflow = 'hidden';
   pintarAlbumMosaico();
+function pintarMosaicoPortada(){
+  const cont = document.getElementById('mosaicoPortada');
+  if(!cont) return;
+  const todas = coleccionCompletaConPortada();
+  // Mostrar las 7 fotos más memorables (omitir portada que ya está en el hero)
+  const destacadas = FOTOS_ALBUM_BASE.slice(0, 7);
+  cont.innerHTML = '';
+  destacadas.forEach((f, idx) => {
+    const tile = document.createElement('figure');
+    tile.className = 'mosaico-tile tile-' + idx;
+    tile.setAttribute('role', 'button');
+    tile.setAttribute('tabindex', '0');
+    tile.setAttribute('aria-label', 'Ver foto: ' + f.titulo);
+    const posStyle = f.pos ? 'style="object-position:' + f.pos + '"' : '';
+    tile.innerHTML = '<div class="mosaico-photo"><img src="' + f.src + '" alt="' + esc(f.titulo) + '" ' + posStyle + ' loading="lazy" decoding="async"></div>' +
+      '<figcaption class="mosaico-cap"><span class="mosaico-titulo">' + esc(f.titulo) + '</span><span class="mosaico-fecha">' + esc(fmtFecha(f.fecha)) + '</span></figcaption>';
+    const realIdx = todas.findIndex(x => x.id === f.id);
+    const open = () => verFotoPorIndice(realIdx >= 0 ? realIdx : 0, todas);
+    tile.onclick = open;
+    tile.onkeydown = (e) => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } };
+    cont.appendChild(tile);
+  });
+}
+pintarMosaicoPortada();
+
 }
 
 function cerrarModalAlbum(){

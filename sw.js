@@ -1,5 +1,5 @@
 /* SW mínimo para permitir Instalar / Añadir a inicio */
-const CACHE = 'rincon-v32'; // v32: rediseño editorial anti-slop y optimización de rendimiento
+const CACHE = 'rincon-v33'; // v33: galería editorial en portada, 6 fotos nuevas de condy y poema Mapa de nuestras manos
 self.addEventListener('install', e => {
   self.skipWaiting();
 });
