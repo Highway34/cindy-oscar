@@ -16,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%232e1424'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' fill='%23edd0c2' font-family='Georgia,serif' font-size='28' font-weight='600'>CO</text></svg>">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=33').catch(()=>{});let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing)return;refreshing=true;location.reload();});});}</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=34').catch(()=>{});let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing)return;refreshing=true;location.reload();});});}</script>
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
@@ -1646,6 +1646,177 @@ footer.site-footer{
   color:var(--estado-ok-ink);
 }
 
+/* FONDO DE CONSTELACIONES EN MOVIMIENTO (SUTIL Y LIGERO) */
+#cieloConstelaciones{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+}
+.wrap,.epigrafe-full,footer.site-footer{
+  position:relative;
+  z-index:1;
+}
+
+/* MAPA INTERACTIVO DE NUESTRAS ESTRELLAS */
+.constelacion-sec{
+  background-color:var(--surface);
+  padding:clamp(2rem,4.5vw,3.4rem);
+  margin-bottom:5rem;
+}
+.constelacion-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:1.25rem;
+  flex-wrap:wrap;
+  margin-bottom:2rem;
+}
+.constelacion-head h2{
+  font-family:var(--font-serif);
+  font-weight:500;
+  font-size:var(--step-head);
+  line-height:0.98;
+  letter-spacing:-0.02em;
+}
+.constelacion-head p{
+  color:var(--muted);
+  max-width:44ch;
+  margin-top:.4rem;
+}
+.constelacion-layout{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:1.5rem;
+  align-items:stretch;
+}
+@media(min-width:860px){
+  .constelacion-layout{
+    grid-template-columns:7fr 5fr;
+    gap:2rem;
+  }
+}
+.constelacion-mapa{
+  background-color:var(--bg);
+  padding:1.25rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:290px;
+}
+.constelacion-mapa svg{
+  width:100%;
+  height:auto;
+  max-height:360px;
+  display:block;
+}
+.star-node{
+  cursor:pointer;
+}
+.star-node:focus-visible{
+  outline:none;
+}
+.star-node .star-halo{
+  fill:var(--accent);
+  opacity:0;
+  transition:opacity 220ms ease;
+}
+.star-node:hover .star-halo,.star-node.activa .star-halo{
+  opacity:.24;
+}
+.star-node .star-core{
+  fill:var(--muted);
+  transition:fill 200ms ease,r 200ms ease;
+}
+.star-node:hover .star-core,.star-node.activa .star-core{
+  fill:var(--accent);
+}
+.star-node .star-lbl{
+  fill:var(--muted);
+  font-family:var(--font-ui);
+  font-size:12px;
+  font-weight:500;
+  transition:fill 200ms ease;
+}
+.star-node:hover .star-lbl,.star-node.activa .star-lbl{
+  fill:var(--ink);
+  font-weight:700;
+}
+.constelacion-detalle{
+  background-color:var(--bg);
+  padding:clamp(1.6rem,3.5vw,2.4rem);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:1.25rem;
+}
+.estrella-fecha{
+  font-size:var(--step-small);
+  font-weight:700;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.estrella-titulo{
+  font-family:var(--font-serif);
+  font-weight:600;
+  font-size:clamp(1.7rem,1.3rem + 1.2vw,2.35rem);
+  line-height:1.05;
+  color:var(--ink);
+  margin:.45rem 0 .75rem;
+}
+.estrella-nota{
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-size:1.3rem;
+  line-height:1.55;
+  color:var(--ink);
+}
+.estrella-nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.75rem;
+  flex-wrap:wrap;
+  margin-top:auto;
+}
+
+/* FILTROS Y ETIQUETA GRATIS EN PLANES */
+.plan-filtros{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.5rem;
+  margin-bottom:1.25rem;
+}
+.plan-filtro-btn{
+  background-color:var(--surface);
+  color:var(--muted);
+  border:none;
+  padding:.6rem 1.1rem;
+  min-height:42px;
+  font-family:var(--font-ui);
+  font-size:var(--step-small);
+  font-weight:500;
+  cursor:pointer;
+  transition:background-color 180ms ease,color 180ms ease;
+}
+.plan-filtro-btn:hover{color:var(--ink);background-color:var(--surface-2)}
+.plan-filtro-btn.activo{
+  background-color:var(--accent);
+  color:var(--accent-ink);
+  font-weight:700;
+}
+.plan-tag-gratis{
+  display:inline-block;
+  background-color:var(--estado-ok);
+  color:var(--estado-ok-ink);
+  font-family:var(--font-ui);
+  font-size:var(--step-small);
+  font-weight:700;
+  padding:.1rem .5rem;
+  margin-left:.55rem;
+  vertical-align:middle;
+}
+
 .fade{animation:subir 280ms cubic-bezier(.16,1,.3,1)}
 @keyframes subir{
   from{opacity:0;transform:translateY(10px)}
@@ -1662,6 +1833,7 @@ footer.site-footer{
 </style>
 </head>
 <body>
+<canvas id="cieloConstelaciones" aria-hidden="true"></canvas>
 <div id="campanaPanel" role="button" tabindex="0" aria-label="Abrir poema nuevo" onclick="abrirPoemaNuevo()"></div>
 
 <div class="wrap" id="arriba">
@@ -1755,6 +1927,31 @@ footer.site-footer{
 </section>
 
 <div class="wrap">
+  <section class="constelacion-sec" aria-label="Constelación de nuestra historia">
+    <div class="constelacion-head">
+      <div>
+        <h2>Mapa de nuestras estrellas</h2>
+        <p>Cada estrella guarda una fecha nuestra. Toca cualquiera para revivir ese recuerdo.</p>
+      </div>
+    </div>
+    <div class="constelacion-layout">
+      <div class="constelacion-mapa">
+        <svg id="mapaEstrellasSvg" viewBox="0 0 640 340" role="img" aria-label="Constelación interactiva de Cindy y Oscar"></svg>
+      </div>
+      <div class="constelacion-detalle" id="estrellaDetalle" aria-live="polite">
+        <div>
+          <div class="estrella-fecha" id="estFecha"></div>
+          <h3 class="estrella-titulo" id="estTitulo"></h3>
+          <p class="estrella-nota" id="estNota"></p>
+        </div>
+        <div class="estrella-nav">
+          <button class="btn" type="button" id="estAccion">Ver recuerdo</button>
+          <button class="pill" type="button" onclick="siguienteEstrella()">Siguiente estrella</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="galeria-portada" aria-label="Galería de recuerdos">
     <div class="galeria-head">
       <div>
@@ -1960,6 +2157,11 @@ footer.site-footer{
         <div style="flex:1 1 130px;display:flex"><button class="btn" type="button" style="width:100%" onclick="agregarPlan()">Añadir plan</button></div>
       </div>
       <div id="msgP" class="msg" aria-live="polite"></div>
+    </div>
+    <div class="plan-filtros" role="group" aria-label="Filtrar planes">
+      <button class="plan-filtro-btn activo" type="button" data-fplan="todos" onclick="setFiltroPlanes('todos')">Todos</button>
+      <button class="plan-filtro-btn" type="button" data-fplan="gratis" onclick="setFiltroPlanes('gratis')">Planes gratis</button>
+      <button class="plan-filtro-btn" type="button" data-fplan="pendientes" onclick="setFiltroPlanes('pendientes')">Por cumplir</button>
     </div>
     <div id="listaPlanes"></div>
   </section>
@@ -2912,26 +3114,57 @@ function agregarMusica(){
   linkEl.value=''; notaEl.value='';
 }
 
-// --- PLANES A FUTURO (chuleables + mandar a eventos) ---
+// --- PLANES A FUTURO (chuleables + planes gratuitos + mandar a eventos) ---
 const PLANES_FIJOS = [
-{t:"Pintura cerámica"},{t:"Monserrate"},
-{t:"Caminata Cerro de Guadalupe"},
+{t:"Pintura cerámica"},
+{t:"Atardecer en un mirador con termo de café", gratis:true},
+{t:"Domingo de museos gratis: Botero y Museo Nacional", gratis:true},
+{t:"Tarde de lectura juntos en la Biblioteca Virgilio Barco", gratis:true},
+{t:"Caminata fotográfica por La Candelaria sin afán", gratis:true},
+{t:"Picnic en el Parque Simón Bolívar con cartas a mano", gratis:true},
+{t:"Noche de cine en casa bajo cobijas y palomitas", gratis:true},
+{t:"Cocinar juntos nuestra cena favorita con música", gratis:true},
+{t:"Tarde de dibujo o acuarela sin saber pintar", gratis:true},
+{t:"Caminar por el Parque de los Novios al atardecer", gratis:true},
+{t:"Mirar las estrellas y buscar constelaciones en silencio", gratis:true},
+{t:"Escribir una cápsula del tiempo para abrir en un año", gratis:true},
+{t:"Tarde de juegos de mesa, preguntas profundas y café", gratis:true},
+{t:"Escuchar un álbum completo de principio a fin sin celular", gratis:true},
+{t:"Caminar por la Séptima viendo artistas callejeros", gratis:true},
+{t:"Monserrate"},
+{t:"Caminata Cerro de Guadalupe", gratis:true},
 {t:"Cena en restaurante italiano"},
-{t:"Pueblear"},{t:"Ir a la biblioteca"},
-{t:"Salitre Mágico"},{t:"Cinemateca, muchas veces"},
-{t:"Cenas, muchas veces"},{t:"Planetario"},
-{t:"Teatro"},{t:"Stand up comedy"},
-{t:"Bolos"},{t:"Ping pong"},
-{t:"Karts"},{t:"Comida china"},
-{t:"Globos en México"},{t:"Clase de cerámica"},
-{t:"Catar vinos"},{t:"Museos"},
+{t:"Pueblear"},
+{t:"Ir a la biblioteca", gratis:true},
+{t:"Salitre Mágico"},
+{t:"Cinemateca, muchas veces"},
+{t:"Cenas, muchas veces"},
+{t:"Planetario"},
+{t:"Teatro"},
+{t:"Stand up comedy"},
+{t:"Bolos"},
+{t:"Ping pong"},
+{t:"Karts"},
+{t:"Comida china"},
+{t:"Globos en México"},
+{t:"Clase de cerámica"},
+{t:"Catar vinos"},
+{t:"Museos", gratis:true},
 {t:"Casarnos"}
 ];
+let filtroPlanesActual = 'todos';
+function setFiltroPlanes(f){
+  filtroPlanesActual = f;
+  document.querySelectorAll('.plan-filtro-btn').forEach(b => {
+    b.classList.toggle('activo', b.getAttribute('data-fplan') === f);
+  });
+  pintarPlanes();
+}
 function planesChecks(){ const g=store.get('planes-checks',{}); return (g&&typeof g==='object')?g:{}; }
 function planesCustom(){ const g=store.get('planes-custom',[]); return Array.isArray(g)?g:[]; }
 function todosPlanes(){
-  const cust=planesCustom().map((t,i)=>({t:t,key:'C'+i,custom:i}));
-  const fijos=PLANES_FIJOS.map((p,i)=>({t:p.t,key:'F'+i}));
+  const cust=planesCustom().map((t,i)=>({t:t,key:'C'+i,custom:i,gratis:false}));
+  const fijos=PLANES_FIJOS.map((p,i)=>({t:p.t,key:'F'+i,gratis:!!p.gratis}));
   return [...fijos,...cust];
 }
 function pintarPlanes(){
@@ -2939,20 +3172,29 @@ function pintarPlanes(){
   const checks=planesChecks();
   const todos=todosPlanes();
   const hechos=todos.filter(p=>checks[p.key]).length;
+  const visibles = todos.filter(p => {
+    if(filtroPlanesActual==='gratis') return p.gratis;
+    if(filtroPlanesActual==='pendientes') return !checks[p.key];
+    return true;
+  });
   c.innerHTML='';
-  todos.forEach((p)=>{
+  if(!visibles.length){
+    c.innerHTML='<div class="empty">No hay planes en este filtro todavía.</div>';
+  }
+  visibles.forEach((p)=>{
     const hecho=!!checks[p.key];
     const d=document.createElement('div'); d.className='plan'+(hecho?' hecho':'');
-    d.innerHTML='<button class="plan-check" type="button" aria-label="Marcar plan" aria-pressed="'+hecho+'">'+(hecho?'OK':'')+'</button><div class="plan-body"><div class="plan-t">'+esc(p.t)+'</div><div class="acciones"><button class="pill" type="button">Añadir a eventos</button>'+(p.custom!==undefined?'<button class="borrar" type="button">Borrar</button>':'')+'</div></div>';
+    const tagGratis = p.gratis ? '<span class="plan-tag-gratis">Gratis</span>' : '';
+    d.innerHTML='<button class="plan-check" type="button" aria-label="Marcar plan" aria-pressed="'+hecho+'">'+(hecho?'OK':'')+'</button><div class="plan-body"><div class="plan-t">'+esc(p.t)+tagGratis+'</div><div class="acciones"><button class="pill" type="button">Añadir a eventos</button>'+(p.custom!==undefined?'<button class="borrar" type="button">Borrar</button>':'')+'</div></div>';
     const btns=d.querySelectorAll('button');
     btns[0].onclick=()=>togglePlan(p.key);
     btns[1].onclick=()=>planAEvento(p.t);
-    if(p.custom!==undefined&&btns[2]){ btns[2].onclick=()=>{ if(!confirm('¿Borrar “'+p.t+'”? ')) return; const arr=planesCustom(); arr.splice(p.custom,1); store.set('planes-custom',arr); pintarPlanes(); }; }
+    if(p.custom!==undefined&&btns[2]){ btns[2].onclick=()=>{ if(!confirm('¿Borrar “'+p.t+'”?')) return; const arr=planesCustom(); arr.splice(p.custom,1); store.set('planes-custom',arr); pintarPlanes(); }; }
     c.appendChild(d);
   });
   const pct=todos.length?Math.round(hechos/todos.length*100):0;
   const bar=document.getElementById('planBarFill'); if(bar) bar.style.width=pct+'%';
-  const prog=document.getElementById('planProg'); if(prog) prog.textContent=todos.length?(' '+hechos+' de '+todos.length+' cumplidos ('+pct+'%)'):'Aún no hay planes, amor ';
+  const prog=document.getElementById('planProg'); if(prog) prog.textContent=todos.length?(hechos+' de '+todos.length+' cumplidos ('+pct+'%)'):'Aún no hay planes';
   const np=document.getElementById('nPlanes'); if(np) np.textContent='('+hechos+'/'+todos.length+')';
 }
 function togglePlan(key){
@@ -2961,16 +3203,16 @@ function togglePlan(key){
 }
 function agregarPlan(){
   const el=document.getElementById('pNuevo'); const t=(el.value||'').trim();
-  if(!t){ toast('msgP','Escríbelo primero, amor '); return; }
+  if(!t){ toast('msgP','Escríbelo primero, amor'); return; }
   const arr=planesCustom(); arr.push(t); store.set('planes-custom',arr);
-  el.value=''; pintarPlanes(); toast('msgP','Plan guardado a cumplirlo juntos');
+  el.value=''; pintarPlanes(); toast('msgP','Plan guardado para cumplirlo juntos');
 }
 function planAEvento(titulo){
   mostrar('eventos');
   setTimeout(()=>{
-    const et=document.getElementById('eTitulo'); if(et) et.value=titulo.replace(/^[^\s]+\s/,'');
-    const ed=document.getElementById('eDesc'); if(ed&&!ed.value) ed.value='De nuestra lista de planes a futuro '+titulo;
-    toast('msgE',' Listo para agendar “'+titulo+'” - elige fecha y guarda');
+    const et=document.getElementById('eTitulo'); if(et) et.value=titulo;
+    const ed=document.getElementById('eDesc'); if(ed&&!ed.value) ed.value='De nuestra lista de planes a futuro: '+titulo;
+    toast('msgE','Listo para agendar “'+titulo+'”. Elige fecha y guarda.');
     const form=document.querySelector('#secEventos .form'); if(form) form.scrollIntoView({behavior:'smooth',block:'start'});
     if(et) et.focus({preventScroll:true});
   },80);
@@ -2987,7 +3229,8 @@ function girarRuleta(){
   if(!display) return;
   const checks = planesChecks();
   const todos = todosPlanes();
-  let pool = todos.filter(p =>!checks[p.key]);
+  let pool = todos.filter(p => !checks[p.key] && (filtroPlanesActual !== 'gratis' || p.gratis));
+  if(!pool.length) pool = todos.filter(p => filtroPlanesActual !== 'gratis' || p.gratis);
   if(!pool.length) pool = todos;
   if(!pool.length) pool = [{t:"Tomar un café y mirarnos a los ojos"}, {t:"Caminata bajo las estrellas"}, {t:"Ir por un helado juntos"}];
   ruletaGirando = true;
@@ -2995,7 +3238,7 @@ function girarRuleta(){
   if(btn) btn.disabled = true;
   if(btnAg) btnAg.style.display = 'none';
   let iter = 0;
-  const maxIter = 22;
+  const maxIter = 20;
   const interval = setInterval(()=>{
     const rand = pool[Math.floor(Math.random()*pool.length)];
     display.textContent = rand.t;
@@ -3005,18 +3248,10 @@ function girarRuleta(){
       const ganador = pool[Math.floor(Math.random()*pool.length)];
       planGanadorActual = ganador.t;
       display.className = 'ruleta-display ganador';
-      display.textContent = ' ¡El destino eligió: “' + ganador.t + '”! ';
+      display.textContent = 'El destino eligió: “' + ganador.t + '”';
       ruletaGirando = false;
-      if(btn){ btn.disabled = false; btn.textContent = '↺ Girar de nuevo '; }
+      if(btn){ btn.disabled = false; btn.textContent = 'Girar de nuevo'; }
       if(btnAg){ btnAg.style.display = 'inline-flex'; }
-      try{
-        const rect = display.getBoundingClientRect();
-        for(let i=0; i<6; i++){
-          setTimeout(()=>{
-            if(window.spawnSparkle) spawnSparkle(rect.left + Math.random()*rect.width, rect.top + Math.random()*rect.height);
-          }, i*100);
-        }
-      }catch(e){}
     }
   }, 75);
 }
@@ -3601,6 +3836,231 @@ function setFondoMus(play){
   }
   document.addEventListener('click', arrancarFondo, {once: true});
   document.addEventListener('touchstart', arrancarFondo, {once: true, passive: true});
+})();
+
+// --- MAPA INTERACTIVO DE NUESTRAS ESTRELLAS ---
+const ESTRELLAS_HISTORIA = [
+  {x:72, y:248, fecha:"4 sep 2026", titulo:"Noche de luces", nota:"Cuando las risas y las miradas cómplices empezaron a anunciar lo que venía.", fotoId:"f3", cta:"Ver fotografía"},
+  {x:164, y:168, fecha:"18 sep 2026", titulo:"Dijiste que sí", nota:"El día en que el laberinto se volvió jardín y comenzó oficialmente nuestra historia.", fotoId:"f2", cta:"Ver fotografía"},
+  {x:258, y:214, fecha:"25 sep 2026", titulo:"Cine francés y un beso", nota:"Salir de la función con un beso robado y el corazón latiendo más despacio contigo.", fotoId:"f_cine", cta:"Ver fotografía"},
+  {x:356, y:102, fecha:"17 oct 2026", titulo:"Cerro de Guadalupe", nota:"Subir de la mano entre los pinos, el sol de montaña y abrazarte viendo Bogotá entera.", fotoId:"f_cima", cta:"Ver fotografía"},
+  {x:450, y:178, fecha:"30 oct 2026", titulo:"Paraguas en La Candelaria", nota:"Caminar bajo el callejón de colores mientras caía la hora azul sobre la ciudad.", fotoId:"f_paraguas", cta:"Ver fotografía"},
+  {x:532, y:122, fecha:"14 nov 2026", titulo:"Tarde de cerámica", nota:"Delantales verdes, café compartido, manos manchadas de pintura y un sueño cumplido.", fotoId:"f_ceramica", cta:"Ver fotografía"},
+  {x:586, y:236, fecha:"7 dic 2026", titulo:"Mapa de nuestras manos", nota:"Un poema nuevo guardado hoy para recordar que lo más grande siempre es lo simple contigo.", poemaTitulo:"Mapa de nuestras manos", cta:"Leer poema"}
+];
+let estrellaActiva = ESTRELLAS_HISTORIA.length - 1;
+
+function seleccionarEstrella(idx){
+  estrellaActiva = ((idx % ESTRELLAS_HISTORIA.length) + ESTRELLAS_HISTORIA.length) % ESTRELLAS_HISTORIA.length;
+  const e = ESTRELLAS_HISTORIA[estrellaActiva];
+  const fEl = document.getElementById('estFecha');
+  const tEl = document.getElementById('estTitulo');
+  const nEl = document.getElementById('estNota');
+  const aEl = document.getElementById('estAccion');
+  if(fEl) fEl.textContent = e.fecha;
+  if(tEl) tEl.textContent = e.titulo;
+  if(nEl) nEl.textContent = e.nota;
+  if(aEl){
+    aEl.textContent = e.cta;
+    aEl.onclick = () => {
+      if(e.fotoId){
+        const todas = coleccionCompletaConPortada();
+        const pos = todas.findIndex(x => x.id === e.fotoId);
+        if(pos >= 0) verFotoPorIndice(pos, todas);
+      } else if(e.poemaTitulo){
+        mostrar('poemas');
+        const todos = todosPoemas();
+        const p = todos.find(x => x.titulo === e.poemaTitulo) || todos[0];
+        if(p){
+          document.getElementById('vTitulo').textContent = p.titulo;
+          document.getElementById('vFecha').textContent = fmtFecha(p.fecha);
+          document.getElementById('vTexto').textContent = p.texto;
+          document.getElementById('visor').style.display = 'block';
+          setTimeout(() => document.getElementById('visor').scrollIntoView({behavior:'smooth', block:'center'}), 60);
+        }
+      }
+    };
+  }
+  document.querySelectorAll('#mapaEstrellasSvg .star-node').forEach((node, i) => {
+    node.classList.toggle('activa', i === estrellaActiva);
+  });
+}
+
+function siguienteEstrella(){
+  seleccionarEstrella(estrellaActiva + 1);
+}
+
+(function initMapaEstrellas(){
+  const svg = document.getElementById('mapaEstrellasSvg');
+  if(!svg) return;
+  const ns = 'http://www.w3.org/2000/svg';
+  // Líneas de constelación
+  for(let i = 0; i < ESTRELLAS_HISTORIA.length - 1; i++){
+    const a = ESTRELLAS_HISTORIA[i], b = ESTRELLAS_HISTORIA[i + 1];
+    const line = document.createElementNS(ns, 'line');
+    line.setAttribute('x1', a.x); line.setAttribute('y1', a.y);
+    line.setAttribute('x2', b.x); line.setAttribute('y2', b.y);
+    line.setAttribute('stroke', 'currentColor');
+    line.setAttribute('stroke-opacity', '0.26');
+    line.setAttribute('stroke-width', '1.2');
+    line.setAttribute('stroke-dasharray', '4 5');
+    svg.appendChild(line);
+  }
+  // Nodos de estrellas interactivos
+  ESTRELLAS_HISTORIA.forEach((e, i) => {
+    const g = document.createElementNS(ns, 'g');
+    g.setAttribute('class', 'star-node' + (i === estrellaActiva ? ' activa' : ''));
+    g.setAttribute('tabindex', '0');
+    g.setAttribute('role', 'button');
+    g.setAttribute('aria-label', e.fecha + ': ' + e.titulo);
+
+    const halo = document.createElementNS(ns, 'circle');
+    halo.setAttribute('class', 'star-halo');
+    halo.setAttribute('cx', e.x); halo.setAttribute('cy', e.y); halo.setAttribute('r', '18');
+
+    const core = document.createElementNS(ns, 'circle');
+    core.setAttribute('class', 'star-core');
+    core.setAttribute('cx', e.x); core.setAttribute('cy', e.y); core.setAttribute('r', '5.5');
+
+    const lbl = document.createElementNS(ns, 'text');
+    lbl.setAttribute('class', 'star-lbl');
+    lbl.setAttribute('x', e.x);
+    lbl.setAttribute('y', e.y > 200 ? e.y + 24 : e.y - 16);
+    lbl.setAttribute('text-anchor', 'middle');
+    lbl.textContent = e.fecha;
+
+    g.appendChild(halo);
+    g.appendChild(core);
+    g.appendChild(lbl);
+    g.addEventListener('click', () => seleccionarEstrella(i));
+    g.addEventListener('keydown', (ev) => {
+      if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); seleccionarEstrella(i); }
+    });
+    svg.appendChild(g);
+  });
+  seleccionarEstrella(estrellaActiva);
+})();
+
+// --- FONDO SUTIL DE CONSTELACIONES EN MOVIMIENTO (LIGERO, 30FPS) ---
+(function initCieloConstelaciones(){
+  const cv = document.getElementById('cieloConstelaciones');
+  if(!cv) return;
+  const ctx = cv.getContext('2d');
+  if(!ctx) return;
+
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, dpr = 1, stars = [], rafId = null, lastTs = 0;
+  const pointer = {x: -9999, y: -9999, active: false};
+
+  function setup(){
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    cv.width = Math.floor(W * dpr);
+    cv.height = Math.floor(H * dpr);
+    cv.style.width = W + 'px';
+    cv.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const count = W < 640 ? 26 : 44;
+    stars = Array.from({length: count}, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.16,
+      vy: (Math.random() - 0.5) * 0.14,
+      r: Math.random() * 1.3 + 0.65,
+      baseA: Math.random() * 0.32 + 0.18,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.0008 + Math.random() * 0.0012
+    }));
+  }
+
+  function drawFrame(ts){
+    ctx.clearRect(0, 0, W, H);
+    const tema = document.body.getAttribute('data-tema');
+    const isLight = tema === 'pergamino';
+    const isStar = tema === 'estelar';
+    const rgb = isLight ? '53, 26, 43' : (isStar ? '229, 215, 187' : '237, 208, 194');
+    const linkMax = W < 640 ? 95 : 130;
+    const lineMult = isLight ? 0.07 : 0.11;
+
+    for(let i = 0; i < stars.length; i++){
+      const s = stars[i];
+      if(!reduceMotion){
+        s.x += s.vx; s.y += s.vy;
+        if(s.x < 0){ s.x = 0; s.vx *= -1; } else if(s.x > W){ s.x = W; s.vx *= -1; }
+        if(s.y < 0){ s.y = 0; s.vy *= -1; } else if(s.y > H){ s.y = H; s.vy *= -1; }
+      }
+      const alpha = Math.max(0.08, s.baseA + 0.16 * Math.sin(ts * s.speed + s.phase));
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(' + rgb + ',' + alpha.toFixed(3) + ')';
+      ctx.fill();
+
+      for(let j = i + 1; j < stars.length; j++){
+        const s2 = stars[j];
+        const dx = s.x - s2.x, dy = s.y - s2.y;
+        const d2 = dx * dx + dy * dy;
+        if(d2 < linkMax * linkMax){
+          const dist = Math.sqrt(d2);
+          const la = (1 - dist / linkMax) * lineMult;
+          ctx.beginPath();
+          ctx.moveTo(s.x, s.y);
+          ctx.lineTo(s2.x, s2.y);
+          ctx.strokeStyle = 'rgba(' + rgb + ',' + la.toFixed(3) + ')';
+          ctx.lineWidth = 0.6;
+          ctx.stroke();
+        }
+      }
+
+      if(pointer.active){
+        const mdx = s.x - pointer.x, mdy = s.y - pointer.y;
+        const md2 = mdx * mdx + mdy * mdy;
+        if(md2 < 140 * 140){
+          const mdist = Math.sqrt(md2);
+          const ma = (1 - mdist / 140) * (isLight ? 0.12 : 0.22);
+          ctx.beginPath();
+          ctx.moveTo(s.x, s.y);
+          ctx.lineTo(pointer.x, pointer.y);
+          ctx.strokeStyle = 'rgba(' + rgb + ',' + ma.toFixed(3) + ')';
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  function loop(ts){
+    if(document.hidden){ rafId = null; return; }
+    if(ts - lastTs >= 33){
+      lastTs = ts;
+      drawFrame(ts);
+    }
+    rafId = requestAnimationFrame(loop);
+  }
+
+  setup();
+  if(reduceMotion){
+    drawFrame(0);
+  } else {
+    rafId = requestAnimationFrame(loop);
+    document.addEventListener('visibilitychange', () => {
+      if(!document.hidden && !rafId) rafId = requestAnimationFrame(loop);
+    });
+  }
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { setup(); if(reduceMotion) drawFrame(0); }, 180);
+  }, {passive: true});
+
+  window.addEventListener('pointermove', (e) => {
+    pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true;
+  }, {passive: true});
+  window.addEventListener('pointerleave', () => {
+    pointer.active = false;
+  }, {passive: true});
 })();
 
 </script>

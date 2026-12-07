@@ -1,5 +1,5 @@
 /* SW mínimo para permitir Instalar / Añadir a inicio */
-const CACHE = 'rincon-v33'; // v33: galería editorial en portada, 6 fotos nuevas de condy y poema Mapa de nuestras manos
+const CACHE = 'rincon-v34'; // v34: constelaciones sutiles en movimiento, mapa interactivo de estrellas y planes gratis
 self.addEventListener('install', e => {
   self.skipWaiting();
 });
