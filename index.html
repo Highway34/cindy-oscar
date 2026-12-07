@@ -16,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%232e1424'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' fill='%23edd0c2' font-family='Georgia,serif' font-size='28' font-weight='600'>CA</text></svg>">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=37').catch(()=>{});let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing)return;refreshing=true;location.reload();});});}</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=38').catch(()=>{});let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing)return;refreshing=true;location.reload();});});}</script>
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
@@ -2339,6 +2339,133 @@ footer.site-footer{
   to{opacity:1;transform:translateY(0)}
 }
 
+/* NAVEGACION PRINCIPAL DE 4 VISTAS */
+.main-nav{
+  position:sticky;
+  top:0;
+  z-index:35;
+  background-color:var(--bg);
+  padding:.75rem var(--gutter);
+  margin-bottom:1.5rem;
+}
+.main-nav-inner{
+  max-width:var(--max-w);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:4px;
+  background-color:var(--surface);
+  padding:5px;
+}
+.main-nav-btn{
+  background:transparent;
+  border:none;
+  color:var(--muted);
+  font-family:var(--font-ui);
+  font-size:var(--step-small);
+  font-weight:600;
+  padding:.75rem .5rem;
+  min-height:44px;
+  cursor:pointer;
+  transition:background-color 180ms ease,color 180ms ease;
+}
+.main-nav-btn:hover{color:var(--ink);background-color:var(--surface-2)}
+.main-nav-btn.activo{
+  background-color:var(--accent);
+  color:var(--accent-ink);
+  font-weight:700;
+}
+
+/* ENCABEZADO DE VISTA Y SUB-TABS */
+.vista-panel{
+  position:relative;
+  z-index:1;
+}
+.vista-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:1.25rem;
+  flex-wrap:wrap;
+  margin:1.25rem 0 2.25rem;
+}
+.vista-header h2{
+  font-family:var(--font-serif);
+  font-weight:500;
+  font-size:var(--step-head);
+  line-height:0.98;
+  letter-spacing:-0.02em;
+}
+.sub-tabs{
+  display:inline-flex;
+  flex-wrap:wrap;
+  gap:4px;
+  background-color:var(--surface);
+  padding:4px;
+}
+.sub-tab{
+  background:transparent;
+  border:none;
+  color:var(--muted);
+  font-family:var(--font-ui);
+  font-size:var(--step-small);
+  font-weight:500;
+  padding:.62rem 1.05rem;
+  min-height:42px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:baseline;
+  gap:.35rem;
+  transition:background-color 180ms ease,color 180ms ease;
+}
+.sub-tab:hover{color:var(--ink);background-color:var(--surface-2)}
+.sub-tab.activo{
+  background-color:var(--vino);
+  color:var(--vino-ink);
+  font-weight:700;
+}
+.sub-tab .n{
+  font-variant-numeric:tabular-nums;
+  opacity:.8;
+}
+
+/* BOTONES INTERACTIVOS EN FILA DE DATOS DEL HERO */
+.fact-btn{
+  background:transparent;
+  border:none;
+  text-align:left;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  gap:.2rem;
+  padding:.35rem .45rem;
+  transition:background-color 160ms ease;
+}
+.fact-btn:hover,.fact-btn.activo{
+  background-color:var(--surface-2);
+}
+
+/* FORMULARIOS COLAPSABLES */
+details.form-toggle{
+  margin-top:2.2rem;
+}
+details.form-toggle summary{
+  display:inline-flex;
+  align-items:center;
+  background-color:var(--accent);
+  color:var(--accent-ink);
+  padding:.82rem 1.5rem;
+  min-height:46px;
+  font-family:var(--font-ui);
+  font-size:var(--step-small);
+  font-weight:700;
+  cursor:pointer;
+  list-style:none;
+  transition:opacity 180ms ease;
+}
+details.form-toggle summary:hover{opacity:.9}
+details.form-toggle summary::-webkit-details-marker{display:none}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .line-in,.sub,.facts-row,.tiempos-wrap,.hero-media,.fade,#visor,#cartaVisor,#modalAlbum,.nube-info,.ev,.idea,.mus{
@@ -2370,40 +2497,47 @@ footer.site-footer{
       </button>
     </div>
   </div>
+</div>
 
-  <header class="hero-editorial">
-    <div class="hero-copy">
-      <h1 class="hero-title">
-        <span class="line-mask"><span class="line-in">Cindy <span class="hero-amp">&amp;</span></span></span>
-        <span class="line-mask"><span class="line-in">Antonio</span></span>
-      </h1>
-      <p class="sub">En cada universo y en cada constelación, siempre tú.</p>
+<nav class="main-nav" aria-label="Navegación principal">
+  <div class="main-nav-inner">
+    <button id="navInicio" class="main-nav-btn activo" type="button" onclick="mostrar('inicio')">Inicio</button>
+    <button id="navLecturas" class="main-nav-btn" type="button" onclick="mostrar('poemas')">Lecturas</button>
+    <button id="navNosotros" class="main-nav-btn" type="button" onclick="mostrar('nosotros')">Nosotros</button>
+    <button id="navSalidas" class="main-nav-btn" type="button" onclick="mostrar('planes')">Salidas</button>
+  </div>
+</nav>
 
-      <div class="facts-row" aria-label="Resumen de nuestra historia">
-        <div class="fact-item">
-          <span class="fact-num" id="factMeses">2</span>
-          <span class="fact-lbl">Meses juntos</span>
-        </div>
-        <div class="fact-item">
-          <span class="fact-num" id="factDias">80</span>
-          <span class="fact-lbl">Días juntos</span>
-        </div>
-        <div class="fact-item">
-          <span class="fact-num" id="factPoemas">8</span>
-          <span class="fact-lbl">Poemas guardados</span>
-        </div>
-        <div class="fact-item">
-          <span class="fact-num" id="factFotos">10</span>
-          <span class="fact-lbl">Fotografías</span>
-        </div>
-      </div>
+<!-- VISTA 1: INICIO -->
+<div id="vistaInicio" class="vista-panel">
+  <div class="wrap">
+    <header class="hero-editorial">
+      <div class="hero-copy">
+        <h1 class="hero-title">
+          <span class="line-mask"><span class="line-in">Cindy <span class="hero-amp">&amp;</span></span></span>
+          <span class="line-mask"><span class="line-in">Antonio</span></span>
+        </h1>
+        <p class="sub">En cada universo y en cada constelación, siempre tú.</p>
 
-      <div class="tiempos-wrap">
-        <div class="tiempos-botones" role="group" aria-label="Detalles de tiempos">
-          <button class="tbtn" type="button" id="btnContador" onclick="toggleNube('contador',this)">Minutos juntos</button>
-          <button class="tbtn" type="button" id="btnProximo" onclick="toggleNube('cuentaRegresiva',this)">Próximo plan</button>
-          <button class="tbtn" type="button" id="btnMes" onclick="toggleNube('cuenta18',this)">Próximo 18</button>
+        <div class="facts-row" aria-label="Resumen interactivo de nuestra historia">
+          <button class="fact-btn" type="button" id="btnContador" onclick="toggleNube('contador',this)">
+            <span class="fact-num" id="factMeses">2</span>
+            <span class="fact-lbl">Meses juntos</span>
+          </button>
+          <button class="fact-btn" type="button" id="btnMes" onclick="toggleNube('cuenta18',this)">
+            <span class="fact-num" id="factDias">80</span>
+            <span class="fact-lbl">Días · Próximo 18</span>
+          </button>
+          <button class="fact-btn" type="button" onclick="mostrar('poemas')">
+            <span class="fact-num" id="factPoemas">8</span>
+            <span class="fact-lbl">Poemas</span>
+          </button>
+          <button class="fact-btn" type="button" id="btnProximo" onclick="toggleNube('cuentaRegresiva',this)">
+            <span class="fact-num" id="factFotos">10</span>
+            <span class="fact-lbl">Fotos · Próximo plan</span>
+          </button>
         </div>
+
         <div id="nubeInfo" class="nube-info" style="display:none" role="status"></div>
         <div style="display:none" aria-hidden="true">
           <span class="contador" id="contador">desde el 18 sep</span>
@@ -2411,477 +2545,520 @@ footer.site-footer{
           <span class="cuenta" id="cuenta18"></span>
         </div>
       </div>
-    </div>
 
-    <div class="hero-media">
-      <div class="hero-portada-marco" onclick="abrirModalAlbum()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirModalAlbum();}" role="button" tabindex="0" title="Abrir álbum de recuerdos">
-        <img src="portada.jpg?v=1" alt="Cindy y Antonio juntos, foto de portada" class="hero-portada-img" fetchpriority="high" decoding="async">
+      <div class="hero-media">
+        <div class="hero-portada-marco" onclick="abrirModalAlbum()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirModalAlbum();}" role="button" tabindex="0" title="Abrir álbum de recuerdos">
+          <img src="portada.jpg?v=1" alt="Cindy y Antonio juntos, foto de portada" class="hero-portada-img" fetchpriority="high" decoding="async">
+        </div>
+        <div class="hero-media-foot">
+          <span class="hero-media-cap">Nuestra portada · Octubre 2026</span>
+          <button class="btn-abrir-album" onclick="abrirModalAlbum()" type="button" aria-label="Abrir álbum de recuerdos">
+            <span>Álbum (<span id="albumBadgeCount">10 fotos</span>)</span>
+          </button>
+        </div>
       </div>
-      <div class="hero-media-foot">
-        <span class="hero-media-cap">Nuestra portada · Octubre 2026</span>
-        <button class="btn-abrir-album" onclick="abrirModalAlbum()" type="button" aria-label="Abrir álbum de recuerdos">
-          <span>Álbum (<span id="albumBadgeCount">10 fotos</span>)</span>
-        </button>
+    </header>
+  </div>
+
+  <section class="epigrafe-full" aria-label="Bienvenida a nuestro rincón">
+    <div class="epigrafe-inner">
+      <div class="epigrafe-meta">
+        <h2 class="epigrafe-titulo">Umbral de la noche</h2>
+        <p class="epigrafe-dedicatoria">Nuestro cuaderno secreto, donde cada verso y cada tarde juntos permanecen.</p>
+        <a class="btn-poema-orig" href="poema-jardin-nocturno.html">Abrir "El jardín nocturno"</a>
       </div>
+      <blockquote class="epigrafe-verso">
+        Quédate.<br>
+        La noche es pequeña, cabe en tus manos.<br>
+        No digas nada. Mírame hasta que el silencio aprenda tu nombre.<br>
+        Esta casa es de papel y luna: si te vas, se apaga. Si te quedas, arde.
+      </blockquote>
     </div>
-  </header>
+  </section>
+
+  <div class="wrap">
+    <div id="efimero" aria-label="Poema efímero de hoy" role="status"></div>
+    <div id="aniv" aria-label="Aniversario del 18" role="status"></div>
+
+    <section class="constelacion-sec" id="capEstrellas" aria-label="Constelación de nuestra historia">
+      <div class="constelacion-head">
+        <div>
+          <h2>Mapa de nuestras estrellas</h2>
+          <p>Cada estrella guarda una fecha nuestra. Toca cualquiera para revivir ese recuerdo.</p>
+        </div>
+      </div>
+      <div class="constelacion-layout">
+        <div class="constelacion-mapa">
+          <svg id="mapaEstrellasSvg" viewBox="0 0 640 340" role="img" aria-label="Constelación interactiva de Cindy y Antonio"></svg>
+        </div>
+        <div class="constelacion-detalle" id="estrellaDetalle" aria-live="polite">
+          <div>
+            <div class="estrella-fecha" id="estFecha"></div>
+            <h3 class="estrella-titulo" id="estTitulo"></h3>
+            <p class="estrella-nota" id="estNota"></p>
+          </div>
+          <div class="estrella-nav">
+            <button class="btn" type="button" id="estAccion">Ver recuerdo</button>
+            <button class="pill" type="button" onclick="siguienteEstrella()">Siguiente estrella</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ahora-sec" id="capAhora" aria-label="Lo que compartimos esta semana">
+      <div class="ahora-head">
+        <div>
+          <h2>Ahora mismo</h2>
+          <p>Una foto breve de esta semana: lo que escuchamos, lo que tenemos en mente y cómo estamos hoy.</p>
+        </div>
+        <button class="pill" type="button" onclick="toggleEditarAhora()">Actualizar ahora</button>
+      </div>
+      <div class="ahora-grid" id="ahoraGrid"></div>
+      <div class="ahora-edit-panel" id="ahoraEditPanel">
+        <div class="ahora-edit-grid">
+          <div class="input-field" style="margin-bottom:0">
+            <label class="lbl" for="ahEscuchando">Escuchando juntos</label>
+            <input id="ahEscuchando" autocomplete="off">
+          </div>
+          <div class="input-field" style="margin-bottom:0">
+            <label class="lbl" for="ahViendo">Viendo o leyendo</label>
+            <input id="ahViendo" autocomplete="off">
+          </div>
+          <div class="input-field" style="margin-bottom:0">
+            <label class="lbl" for="ahAntojo">Próximo antojo o plan</label>
+            <input id="ahAntojo" autocomplete="off">
+          </div>
+          <div class="input-field" style="margin-bottom:0">
+            <label class="lbl" for="ahEstado">Estado de hoy</label>
+            <input id="ahEstado" autocomplete="off">
+          </div>
+        </div>
+        <button class="btn" type="button" onclick="guardarAhora()">Guardar cambios</button>
+        <div id="msgAhora" class="msg" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="galeria-portada" id="capRecuerdos" aria-label="Galería de recuerdos">
+      <div class="galeria-head">
+        <div>
+          <h2>Recuerdos recientes</h2>
+          <p>Tarde de cerámica, calles de La Candelaria, caminatas y noches de cine. Toca cualquier fotografía para verla en grande.</p>
+        </div>
+        <button class="btn" type="button" onclick="abrirModalAlbum()">Ver álbum completo</button>
+      </div>
+      <div class="mosaico-editorial" id="mosaicoPortada"></div>
+    </section>
+  </div>
 </div>
 
-<section class="epigrafe-full" aria-label="Bienvenida a nuestro rincón">
-  <div class="epigrafe-inner">
-    <div class="epigrafe-meta">
-      <h2 class="epigrafe-titulo">Umbral de la noche</h2>
-      <p class="epigrafe-dedicatoria">Nuestro cuaderno secreto, donde cada verso y cada tarde juntos permanecen.</p>
-      <a class="btn-poema-orig" href="poema-jardin-nocturno.html">Abrir "El jardín nocturno"</a>
-    </div>
-    <blockquote class="epigrafe-verso">
-      Quédate.<br>
-      La noche es pequeña, cabe en tus manos.<br>
-      No digas nada. Mírame hasta que el silencio aprenda tu nombre.<br>
-      Esta casa es de papel y luna: si te vas, se apaga. Si te quedas, arde.
-    </blockquote>
-  </div>
-</section>
-
-<nav class="chapter-nav" aria-label="Índice de capítulos">
-  <div class="chapter-nav-inner">
-    <a class="chapter-link activo" href="#arriba" data-chap="arriba">Portada</a>
-    <a class="chapter-link" href="#capEstrellas" data-chap="capEstrellas">Estrellas</a>
-    <a class="chapter-link" href="#capAhora" data-chap="capAhora">Ahora</a>
-    <a class="chapter-link" href="#capRecuerdos" data-chap="capRecuerdos">Recuerdos</a>
-    <a class="chapter-link" href="#capConversacion" data-chap="capConversacion">Conversación</a>
-    <a class="chapter-link" href="#capLugares" data-chap="capLugares">Lugares</a>
-    <a class="chapter-link" href="#capArchivo" data-chap="capArchivo">Archivo</a>
-  </div>
-</nav>
-
-<div class="wrap">
-  <section class="constelacion-sec" id="capEstrellas" aria-label="Constelación de nuestra historia">
-    <div class="constelacion-head">
-      <div>
-        <h2>Mapa de nuestras estrellas</h2>
-        <p>Cada estrella guarda una fecha nuestra. Toca cualquiera para revivir ese recuerdo.</p>
+<!-- VISTA 2: LECTURAS (POEMAS + CARTAS Y FRASCO) -->
+<div id="vistaLecturas" class="vista-panel" style="display:none">
+  <div class="wrap">
+    <div class="vista-header">
+      <h2>Lecturas</h2>
+      <div class="sub-tabs" role="tablist" aria-label="Subsecciones de Lecturas">
+        <button id="tabPoemas" class="sub-tab activo" type="button" onclick="mostrar('poemas')">Poemas <span class="n" id="nPoemas"></span></button>
+        <button id="tabCartas" class="sub-tab" type="button" onclick="mostrar('cartas')">Cartas y Frasco <span class="n" id="nCartas"></span></button>
       </div>
     </div>
-    <div class="constelacion-layout">
-      <div class="constelacion-mapa">
-        <svg id="mapaEstrellasSvg" viewBox="0 0 640 340" role="img" aria-label="Constelación interactiva de Cindy y Antonio"></svg>
-      </div>
-      <div class="constelacion-detalle" id="estrellaDetalle" aria-live="polite">
-        <div>
-          <div class="estrella-fecha" id="estFecha"></div>
-          <h3 class="estrella-titulo" id="estTitulo"></h3>
-          <p class="estrella-nota" id="estNota"></p>
-        </div>
-        <div class="estrella-nav">
-          <button class="btn" type="button" id="estAccion">Ver recuerdo</button>
-          <button class="pill" type="button" onclick="siguienteEstrella()">Siguiente estrella</button>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="ahora-sec" id="capAhora" aria-label="Lo que compartimos esta semana">
-    <div class="ahora-head">
-      <div>
-        <h2>Ahora mismo</h2>
-        <p>Una foto breve de esta semana: lo que escuchamos, lo que tenemos en mente y cómo estamos hoy.</p>
+    <section id="secPoemas" aria-label="Poemas">
+      <div class="toolbar">
+        <input id="buscarPoema" placeholder="Buscar en nuestros poemas, ej. luna o cerámica" oninput="pintar()" aria-label="Buscar poema">
+        <button class="pill" type="button" onclick="poemaSorpresa()" title="Abrir un poema al azar">Poema al azar</button>
+        <button class="pill" type="button" onclick="exportarRespaldo()" title="Descargar respaldo JSON">Respaldo JSON</button>
       </div>
-      <button class="pill" type="button" onclick="toggleEditarAhora()">Actualizar ahora</button>
-    </div>
-    <div class="ahora-grid" id="ahoraGrid"></div>
-    <div class="ahora-edit-panel" id="ahoraEditPanel">
-      <div class="ahora-edit-grid">
-        <div class="input-field" style="margin-bottom:0">
-          <label class="lbl" for="ahEscuchando">Escuchando juntos</label>
-          <input id="ahEscuchando" autocomplete="off">
-        </div>
-        <div class="input-field" style="margin-bottom:0">
-          <label class="lbl" for="ahViendo">Viendo o leyendo</label>
-          <input id="ahViendo" autocomplete="off">
-        </div>
-        <div class="input-field" style="margin-bottom:0">
-          <label class="lbl" for="ahAntojo">Próximo antojo o plan</label>
-          <input id="ahAntojo" autocomplete="off">
-        </div>
-        <div class="input-field" style="margin-bottom:0">
-          <label class="lbl" for="ahEstado">Estado de hoy</label>
-          <input id="ahEstado" autocomplete="off">
-        </div>
-      </div>
-      <button class="btn" type="button" onclick="guardarAhora()">Guardar cambios</button>
-      <div id="msgAhora" class="msg" aria-live="polite"></div>
-    </div>
-  </section>
 
-  <section class="galeria-portada" id="capRecuerdos" aria-label="Galería de recuerdos">
-    <div class="galeria-head">
-      <div>
-        <h2>Recuerdos recientes</h2>
-        <p>Tarde de cerámica, calles de La Candelaria, caminatas y noches de cine. Toca cualquier fotografía para verla en grande.</p>
-      </div>
-      <button class="btn" type="button" onclick="abrirModalAlbum()">Ver álbum completo</button>
-    </div>
-    <div class="mosaico-editorial" id="mosaicoPortada"></div>
-  </section>
-
-  <section class="interactivos-grid" id="capConversacion" aria-label="Espacios interactivos para los dos">
-    <article class="pregunta-card">
-      <h2 class="pregunta-head-title">Conversación de hoy</h2>
-      <div class="pregunta-texto" id="preguntaTexto"></div>
-      <div class="pregunta-form">
-        <select id="preguntaAutor" aria-label="Quién responde">
-          <option value="Cindy">Responde Cindy</option>
-          <option value="Antonio">Responde Antonio</option>
-        </select>
-        <textarea id="preguntaResp" placeholder="Escribe una respuesta breve para guardarla juntos..."></textarea>
-      </div>
-      <div class="pregunta-acciones">
-        <button class="btn" type="button" onclick="guardarRespuestaDia()">Guardar respuesta</button>
-        <button class="pill" type="button" onclick="otraPreguntaDia()">Otra pregunta</button>
-        <button class="pill" type="button" onclick="compartirPreguntaWa()">Enviar por WhatsApp</button>
-      </div>
-      <div id="msgPreg" class="msg" aria-live="polite" style="color:var(--vino-ink)"></div>
-      <div class="pregunta-hist" id="preguntaHist"></div>
-    </article>
-
-    <article class="capsula-card">
-      <h2>Cápsula del primer año</h2>
-      <p style="color:var(--muted)">Para abrir el 18 de septiembre de 2027.</p>
-      <div class="capsula-cuenta" id="capsulaCuenta">Cargando cuenta regresiva...</div>
-      <div class="capsula-lista" id="capsulaLista"></div>
-      <div class="capsula-form">
-        <select id="capAutor" aria-label="Quién sella la nota">
-          <option value="Antonio">Sella Antonio</option>
-          <option value="Cindy">Sella Cindy</option>
-        </select>
-        <textarea id="capTexto" placeholder="Escribe una promesa o deseo para nuestro primer año juntos..."></textarea>
-        <button class="btn" type="button" onclick="sellarCapsula()">Sellar en la cápsula</button>
-        <div id="msgCap" class="msg" aria-live="polite"></div>
-      </div>
-    </article>
-  </section>
-
-  <section class="lugares-sec" id="capLugares" aria-label="Nuestros lugares en Bogotá">
-    <div class="lugares-head">
-      <div>
-        <h2>Nuestros lugares en Bogotá</h2>
-        <p>Sitios donde ya dejamos recuerdos y rincones pendientes por descubrir juntos. Toca el estado para marcar un lugar como visitado.</p>
-      </div>
-      <div class="plan-filtros" style="margin-bottom:0" role="group" aria-label="Filtrar lugares">
-        <button class="plan-filtro-btn activo" type="button" data-flugar="todos" onclick="setFiltroLugares('todos')">Todos</button>
-        <button class="plan-filtro-btn" type="button" data-flugar="visitado" onclick="setFiltroLugares('visitado')">Ya fuimos</button>
-        <button class="plan-filtro-btn" type="button" data-flugar="pendiente" onclick="setFiltroLugares('pendiente')">Por visitar</button>
-      </div>
-    </div>
-    <div class="lugares-grid" id="lugaresGrid"></div>
-    <details class="lugar-add-details">
-      <summary>Añadir un nuevo lugar nuestro</summary>
-      <div class="lugar-add-form">
-        <input id="lNombre" placeholder="Nombre del lugar (ej. Parque de los Novios)" autocomplete="off">
-        <input id="lZona" placeholder="Zona o barrio (ej. Chapinero, Centro)" autocomplete="off">
-        <textarea id="lNota" class="full" placeholder="Recuerdo o plan que queremos hacer ahí..." style="min-height:74px"></textarea>
-        <div class="full">
-          <button class="btn" type="button" onclick="agregarLugar()">Guardar lugar</button>
-          <div id="msgLugar" class="msg" aria-live="polite"></div>
-        </div>
-      </div>
-    </details>
-  </section>
-
-  <!-- MODAL ALBUM DE FOTOS DEDICADO -->
-  <div id="modalAlbum" class="modal-album" role="dialog" aria-modal="true" aria-label="Nuestro Álbum de Recuerdos" style="display:none" onclick="cerrarModalAlbumSiFondo(event)">
-    <div class="modal-album-header">
-      <div class="modal-album-titulos">
-        <h2 class="modal-album-titulo">Nuestro álbum de fotos</h2>
-        <p class="modal-album-sub">Toca cualquier foto para ampliarla con su recuerdo.</p>
-      </div>
-      <div class="modal-album-acciones">
-        <button class="modal-album-btn-add" onclick="abrirSelectorNuevaFoto()" type="button">Añadir foto</button>
-        <button class="modal-album-btn-cerrar" onclick="cerrarModalAlbum()" aria-label="Cerrar álbum" type="button">Cerrar</button>
-      </div>
-    </div>
-    <div class="modal-album-body">
-      <div class="album-grid" id="albumGrid"></div>
-    </div>
-    <input type="file" id="inputNuevaFoto" accept="image/*" style="display:none" onchange="subirFotoDirecta(this)">
-  </div>
-
-  <div id="lightbox" onclick="cerrarFoto()" role="dialog" aria-modal="true" aria-label="Visor de fotografía">
-    <button class="lightbox-close-btn" type="button" onclick="cerrarFoto()" aria-label="Cerrar visor">Cerrar</button>
-    <button class="lightbox-nav-btn lb-prev" type="button" onclick="cambiarFotoLightbox(-1);event.stopPropagation()" aria-label="Foto anterior" title="Foto anterior">Anterior</button>
-    <div class="lightbox-wrap" onclick="event.stopPropagation()">
-      <img id="lightboxImg" src="foto-14-11-2026.jpg" alt="Recuerdo ampliado">
-      <div class="lightbox-info">
-        <div class="lightbox-title" id="lbTitle"></div>
-        <div class="lightbox-date" id="lbDate"></div>
-        <div class="lightbox-desc" id="lbDesc"></div>
-      </div>
-    </div>
-    <button class="lightbox-nav-btn lb-next" type="button" onclick="cambiarFotoLightbox(1);event.stopPropagation()" aria-label="Foto siguiente" title="Foto siguiente">Siguiente</button>
-  </div>
-
-  <div id="efimero" aria-label="Poema efímero de hoy" role="status"></div>
-  <div id="aniv" aria-label="Aniversario del 18" role="status"></div>
-
-  <nav class="tabs" id="capArchivo" aria-label="Secciones">
-    <button id="tabPoemas" type="button" class="activo" onclick="mostrar('poemas')">Poemas <span class="n" id="nPoemas"></span></button>
-    <button id="tabEventos" type="button" onclick="mostrar('eventos')">Eventos <span class="n" id="nEv"></span></button>
-    <button id="tabIdeas" type="button" onclick="mostrar('ideas')">Ideas <span class="n" id="nIdeas"></span></button>
-    <button id="tabMusica" type="button" onclick="mostrar('musica')">Música <span class="n" id="nMus"></span></button>
-    <button id="tabPlanes" type="button" onclick="mostrar('planes')">Planes <span class="n" id="nPlanes"></span></button>
-    <button id="tabCartas" type="button" onclick="mostrar('cartas')">Cartas <span class="n" id="nCartas"></span></button>
-  </nav>
-
-  <section id="secPoemas" aria-label="Poemas">
-    <div class="toolbar">
-      <input id="buscarPoema" placeholder="Buscar en nuestros poemas, ej. luna o cerámica" oninput="pintar()" aria-label="Buscar poema">
-      <button class="pill" type="button" onclick="poemaSorpresa()" title="Abrir un poema al azar">Poema al azar</button>
-      <button class="pill" type="button" onclick="exportarRespaldo()" title="Descargar respaldo JSON">Respaldo JSON</button>
-    </div>
-    <div class="grid" id="lista"></div>
-
-    <div id="visor" role="dialog" aria-modal="false" aria-labelledby="vTitulo">
-      <div class="visor-inner">
-        <div class="visor-bar">
-          <div class="visor-tools">
-            <button class="vbtn sec" type="button" onclick="navegarPoema(-1)">Anterior</button>
-            <button class="vbtn sec" type="button" onclick="navegarPoema(1)">Siguiente</button>
+      <div id="visor" role="dialog" aria-modal="false" aria-labelledby="vTitulo">
+        <div class="visor-inner">
+          <div class="visor-bar">
+            <div class="visor-tools">
+              <button class="vbtn sec" type="button" onclick="navegarPoema(-1)">Anterior</button>
+              <button class="vbtn sec" type="button" onclick="navegarPoema(1)">Siguiente</button>
+            </div>
+            <div class="visor-tools">
+              <button class="vbtn sec" type="button" onclick="ajustarLetraVisor(-1)" aria-label="Reducir tamaño de letra">A-</button>
+              <button class="vbtn sec" type="button" onclick="ajustarLetraVisor(1)" aria-label="Aumentar tamaño de letra">A+</button>
+              <button class="vbtn" type="button" id="btnZenPoema" onclick="toggleZen('visor','btnZenPoema')">Modo lectura</button>
+              <button class="vbtn" type="button" onclick="descargarPostalPoema()">Guardar postal</button>
+            </div>
           </div>
-          <div class="visor-tools">
-            <button class="vbtn sec" type="button" onclick="ajustarLetraVisor(-1)" aria-label="Reducir tamaño de letra">A-</button>
-            <button class="vbtn sec" type="button" onclick="ajustarLetraVisor(1)" aria-label="Aumentar tamaño de letra">A+</button>
-            <button class="vbtn" type="button" id="btnZenPoema" onclick="toggleZen('visor','btnZenPoema')">Modo lectura</button>
-            <button class="vbtn" type="button" onclick="descargarPostalPoema()">Guardar postal</button>
+          <h2 id="vTitulo"></h2>
+          <div class="fecha-v" id="vFecha"></div>
+          <div class="texto" id="vTexto"></div>
+          <div class="marginalia-box" id="visorMarginalia">
+            <h3>Notas al margen</h3>
+            <p class="marginalia-sub">Subraya un verso o deja una nota pequeña junto a este poema.</p>
+            <div class="marginalia-lista" id="marginaliaLista"></div>
+            <div class="marginalia-form">
+              <select id="margAutor" aria-label="Quién anota">
+                <option value="Cindy">Cindy</option>
+                <option value="Antonio">Antonio</option>
+              </select>
+              <input id="margTexto" placeholder="Ej. Mi verso favorito es el último..." autocomplete="off">
+              <button class="btn" type="button" onclick="agregarMarginalia()">Anotar</button>
+            </div>
           </div>
+          <button class="cerrar" type="button" onclick="cerrar()">Cerrar poema</button>
         </div>
-        <h2 id="vTitulo"></h2>
-        <div class="fecha-v" id="vFecha"></div>
-        <div class="texto" id="vTexto"></div>
-        <div class="marginalia-box" id="visorMarginalia">
-          <h3>Notas al margen</h3>
-          <p class="marginalia-sub">Subraya un verso o deja una nota pequeña junto a este poema.</p>
-          <div class="marginalia-lista" id="marginaliaLista"></div>
-          <div class="marginalia-form">
-            <select id="margAutor" aria-label="Quién anota">
-              <option value="Cindy">Cindy</option>
-              <option value="Antonio">Antonio</option>
+      </div>
+
+      <div class="grid" id="lista"></div>
+
+      <details class="form-toggle">
+        <summary>Escribir un nuevo poema</summary>
+        <div class="form" style="margin-top:1rem">
+          <h2>Escribir un nuevo poema</h2>
+          <p>Escríbelo aquí. Con la nube activada se guarda para los dos; si no, queda en este dispositivo.</p>
+          <div class="form-grid-2">
+            <div class="input-field">
+              <label class="lbl" for="fTitulo">Título</label>
+              <input id="fTitulo" placeholder="Ej. Luna de diciembre" autocomplete="off">
+            </div>
+            <div class="input-field">
+              <label class="lbl" for="fFecha">Fecha</label>
+              <input id="fFecha" type="date">
+            </div>
+          </div>
+          <div class="input-field">
+            <label class="lbl" for="fTexto">Poema</label>
+            <textarea id="fTexto" placeholder="Escribe tu poema aquí..."></textarea>
+          </div>
+          <button class="btn" type="button" onclick="agregar()">Guardar para ella</button>
+          <div id="msg" class="msg" aria-live="polite"></div>
+        </div>
+      </details>
+    </section>
+
+    <section id="secCartas" style="display:none" aria-label="Cartas para ti">
+      <div class="frasco-card">
+        <h2>Frasco de razones por las que te amo</h2>
+        <p>Para los días en que quieras recordar por qué eres mi persona favorita. Saca un papelito cuando quieras.</p>
+        <div id="frascoDisplay" class="frasco-papelito">
+          <span class="frasco-num" id="frascoNum">Razón de amor</span>
+          <div class="frasco-texto" id="frascoTexto">Toca el botón para sacar un papelito del frasco.</div>
+        </div>
+        <div class="frasco-acciones">
+          <div style="display:flex;gap:.65rem;flex-wrap:wrap">
+            <button class="btn" type="button" onclick="sacarRazon()">Sacar un papelito</button>
+            <button class="pill" type="button" style="background-color:var(--papel);color:var(--papel-ink);font-weight:700" onclick="descargarPostalRazon()">Guardar postal</button>
+          </div>
+          <div class="frasco-contador" id="frascoContador">50 razones guardadas para ti</div>
+        </div>
+      </div>
+
+      <div id="cartaVisor" role="dialog" aria-modal="false" aria-labelledby="cvTitulo">
+        <div class="visor-inner">
+          <div class="visor-bar">
+            <div class="carta-para" style="margin-bottom:0">Para: Cindy</div>
+            <div class="visor-tools">
+              <button class="vbtn sec" type="button" onclick="ajustarLetraVisor(-1)" aria-label="Reducir tamaño de letra">A-</button>
+              <button class="vbtn sec" type="button" onclick="ajustarLetraVisor(1)" aria-label="Aumentar tamaño de letra">A+</button>
+              <button class="vbtn" type="button" id="btnZenCarta" onclick="toggleZen('cartaVisor','btnZenCarta')">Modo lectura</button>
+            </div>
+          </div>
+          <h2 id="cvTitulo"></h2>
+          <div class="fecha-v" id="cvCuando"></div>
+          <div class="texto" id="cvTexto"></div>
+          <div class="carta-firma">Con todo mi amor,<br>Antonio</div>
+          <button class="cerrar" type="button" onclick="cerrarCarta()">Doblar y guardar carta</button>
+        </div>
+      </div>
+
+      <div class="cartas-intro">
+        <h2>Cartas: Abrir cuando...</h2>
+        <p>Sobres guardados para momentos exactos. Abre cada uno cuando llegue su día.</p>
+      </div>
+      <div class="cartas-grid" id="listaCartas"></div>
+
+      <details class="form-toggle">
+        <summary>Escribir una nueva carta</summary>
+        <div class="form" style="margin-top:1rem">
+          <h2>Escribir una nueva carta</h2>
+          <p>Crea un sobre nuevo para una ocasión especial.</p>
+          <div class="form-grid-2">
+            <div class="input-field">
+              <label class="lbl" for="cTitulo">Ocasión o título</label>
+              <input id="cTitulo" placeholder="Ej. Abrir cuando cumplamos 6 meses" autocomplete="off">
+            </div>
+            <div class="input-field">
+              <label class="lbl" for="cEmoji">Etiqueta breve (opcional)</label>
+              <input id="cEmoji" placeholder="Ej. Carta especial" value="Carta">
+            </div>
+          </div>
+          <div class="input-field">
+            <label class="lbl" for="cTexto">Contenido de la carta</label>
+            <textarea id="cTexto" placeholder="Escribe aquí con todo tu corazón..."></textarea>
+          </div>
+          <button class="btn" type="button" onclick="agregarCarta()">Sellar y guardar sobre</button>
+          <div id="msgC" class="msg" aria-live="polite"></div>
+        </div>
+      </details>
+    </section>
+  </div>
+</div>
+
+<!-- VISTA 3: NOSOTROS (CONVERSACION + CAPSULA + IDEAS + MUSICA) -->
+<div id="vistaNosotros" class="vista-panel" style="display:none">
+  <div class="wrap">
+    <div class="vista-header">
+      <h2>Nosotros</h2>
+      <div class="sub-tabs" role="tablist" aria-label="Subsecciones de Nosotros">
+        <button id="tabNosotros" class="sub-tab activo" type="button" onclick="mostrar('nosotros')">Hoy y Cápsula</button>
+        <button id="tabIdeas" class="sub-tab" type="button" onclick="mostrar('ideas')">Ideas <span class="n" id="nIdeas"></span></button>
+        <button id="tabMusica" class="sub-tab" type="button" onclick="mostrar('musica')">Música <span class="n" id="nMus"></span></button>
+      </div>
+    </div>
+
+    <section id="secNosotros" aria-label="Conversación del día y cápsula del tiempo">
+      <div class="interactivos-grid" id="capConversacion" style="margin-bottom:0">
+        <article class="pregunta-card">
+          <h2 class="pregunta-head-title">Conversación de hoy</h2>
+          <div class="pregunta-texto" id="preguntaTexto"></div>
+          <div class="pregunta-form">
+            <select id="preguntaAutor" aria-label="Quién responde">
+              <option value="Cindy">Responde Cindy</option>
+              <option value="Antonio">Responde Antonio</option>
             </select>
-            <input id="margTexto" placeholder="Ej. Mi verso favorito es el último..." autocomplete="off">
-            <button class="btn" type="button" onclick="agregarMarginalia()">Anotar</button>
+            <textarea id="preguntaResp" placeholder="Escribe una respuesta breve para guardarla juntos..."></textarea>
           </div>
+          <div class="pregunta-acciones">
+            <button class="btn" type="button" onclick="guardarRespuestaDia()">Guardar respuesta</button>
+            <button class="pill" type="button" onclick="otraPreguntaDia()">Otra pregunta</button>
+            <button class="pill" type="button" onclick="compartirPreguntaWa()">Enviar por WhatsApp</button>
+          </div>
+          <div id="msgPreg" class="msg" aria-live="polite" style="color:var(--vino-ink)"></div>
+          <div class="pregunta-hist" id="preguntaHist"></div>
+        </article>
+
+        <article class="capsula-card">
+          <h2>Cápsula del primer año</h2>
+          <p style="color:var(--muted)">Para abrir el 18 de septiembre de 2027.</p>
+          <div class="capsula-cuenta" id="capsulaCuenta">Cargando cuenta regresiva...</div>
+          <div class="capsula-lista" id="capsulaLista"></div>
+          <div class="capsula-form">
+            <select id="capAutor" aria-label="Quién sella la nota">
+              <option value="Antonio">Sella Antonio</option>
+              <option value="Cindy">Sella Cindy</option>
+            </select>
+            <textarea id="capTexto" placeholder="Escribe una promesa o deseo para nuestro primer año juntos..."></textarea>
+            <button class="btn" type="button" onclick="sellarCapsula()">Sellar en la cápsula</button>
+            <div id="msgCap" class="msg" aria-live="polite"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="secIdeas" style="display:none" aria-label="Ideas y mensajes">
+      <div id="listaIdeas"></div>
+      <details class="form-toggle">
+        <summary>Dejar una idea o mensaje</summary>
+        <div class="form" style="margin-top:1rem">
+          <h2>Dejar una idea o mensaje</h2>
+          <p>Este es tu espacio. Deja una idea para una cita, una sugerencia para el blog o un mensaje bonito.</p>
+          <div class="form-grid-2">
+            <div class="input-field">
+              <label class="lbl" for="sNombre">Tu nombre</label>
+              <input id="sNombre" placeholder="Tu nombre (opcional)" autocomplete="off">
+            </div>
+            <div class="input-field">
+              <label class="lbl" for="sTipo">Tipo</label>
+              <select id="sTipo">
+                <option value="Mensaje bonito">Mensaje bonito</option>
+                <option value="Idea para cita">Idea para cita</option>
+                <option value="Sugerencia">Sugerencia</option>
+                <option value="Plan a futuro">Plan a futuro</option>
+              </select>
+            </div>
+          </div>
+          <div class="input-field">
+            <label class="lbl" for="sTexto">Tu mensaje</label>
+            <textarea id="sTexto" placeholder="Escribe aquí con el corazón..."></textarea>
+          </div>
+          <button class="btn" type="button" onclick="agregarIdea()">Guardar mensaje</button>
+          <div id="msgS" class="msg" aria-live="polite"></div>
+          <div class="hint">Si quieres que quede <b>fijo en la página para los dos</b>, mándamelo por <b>WhatsApp</b> y yo lo publico.</div>
         </div>
-        <button class="cerrar" type="button" onclick="cerrar()">Cerrar poema</button>
+      </details>
+    </section>
+
+    <section id="secMusica" style="display:none" aria-label="Nuestra música">
+      <div id="listaMus"></div>
+      <details class="form-toggle">
+        <summary>Dedicar una canción de Spotify</summary>
+        <div class="form" style="margin-top:1rem">
+          <h2>Dedicar una canción de Spotify</h2>
+          <p>Pega el enlace de Spotify, por ejemplo https://open.spotify.com/track/...</p>
+          <div class="form-grid-2">
+            <div class="input-field">
+              <label class="lbl" for="mLink">Enlace de Spotify</label>
+              <input id="mLink" placeholder="Pega aquí el enlace" autocomplete="off" inputmode="url">
+            </div>
+            <div class="input-field">
+              <label class="lbl" for="mNota">Dedicatoria (opcional)</label>
+              <input id="mNota" placeholder="Ej. Nuestra canción de los viernes" autocomplete="off">
+            </div>
+          </div>
+          <button class="btn" type="button" onclick="agregarMusica()">Guardar canción</button>
+          <div id="msgM" class="msg" aria-live="polite"></div>
+        </div>
+      </details>
+    </section>
+  </div>
+</div>
+
+<!-- VISTA 4: SALIDAS (PLANES + EVENTOS + LUGARES EN BOGOTA) -->
+<div id="vistaSalidas" class="vista-panel" style="display:none">
+  <div class="wrap">
+    <div class="vista-header">
+      <h2>Salidas</h2>
+      <div class="sub-tabs" role="tablist" aria-label="Subsecciones de Salidas">
+        <button id="tabPlanes" class="sub-tab activo" type="button" onclick="mostrar('planes')">Planes y Ruleta <span class="n" id="nPlanes"></span></button>
+        <button id="tabEventos" class="sub-tab" type="button" onclick="mostrar('eventos')">Eventos <span class="n" id="nEv"></span></button>
+        <button id="tabLugares" class="sub-tab" type="button" onclick="mostrar('lugares')">Lugares en Bogotá</button>
       </div>
     </div>
 
-    <div class="form">
-      <h2>Escribir un nuevo poema</h2>
-      <p>Escríbelo aquí. Con la nube activada se guarda para los dos; si no, queda en este dispositivo.</p>
-      <div class="form-grid-2">
-        <div class="input-field">
-          <label class="lbl" for="fTitulo">Título</label>
-          <input id="fTitulo" placeholder="Ej. Luna de diciembre" autocomplete="off">
+    <section id="secPlanes" aria-label="Planes a futuro">
+      <div class="ruleta-card">
+        <div class="ruleta-header">
+          <h3>Ruleta de citas: ¿qué hacemos hoy?</h3>
+          <p>Deja que el azar elija uno de los planes pendientes de nuestra lista.</p>
         </div>
-        <div class="input-field">
-          <label class="lbl" for="fFecha">Fecha</label>
-          <input id="fFecha" type="date">
+        <div class="ruleta-display" id="ruletaDisplay">Toca el botón para girar la ruleta</div>
+        <div class="ruleta-acciones">
+          <button class="btn" type="button" id="btnGirarRuleta" onclick="girarRuleta()">Girar ruleta</button>
+          <button class="pill" type="button" id="btnAgendarRuleta" style="display:none" onclick="agendarPlanRuleta()">Agendar esta cita</button>
         </div>
       </div>
-      <div class="input-field">
-        <label class="lbl" for="fTexto">Poema</label>
-        <textarea id="fTexto" placeholder="Escribe tu poema aquí..."></textarea>
-      </div>
-      <button class="btn" type="button" onclick="agregar()">Guardar para ella</button>
-      <div id="msg" class="msg" aria-live="polite"></div>
-    </div>
-  </section>
 
-  <section id="secEventos" style="display:none" aria-label="Eventos">
-    <div id="listaEv"></div>
-    <div class="form">
-      <h2>Agendar cita o evento</h2>
-      <p>Crea citas, aniversarios o salidas. Se guardan aquí y puedes enviarlos a Google Calendar.</p>
-      <div class="form-grid-2">
-        <div class="input-field">
-          <label class="lbl" for="eTitulo">Título</label>
-          <input id="eTitulo" placeholder="Ej. Cena de aniversario" autocomplete="off">
-        </div>
-        <div class="input-field">
-          <label class="lbl" for="eFecha">Fecha</label>
-          <input id="eFecha" type="date">
-        </div>
-      </div>
-      <div class="form-grid-2">
-        <div class="input-field">
-          <label class="lbl" for="eHoraI">Inicia</label>
-          <input id="eHoraI" type="time" value="19:00">
-        </div>
-        <div class="input-field">
-          <label class="lbl" for="eHoraF">Termina</label>
-          <input id="eHoraF" type="time" value="21:00">
-        </div>
-      </div>
-      <div class="input-field">
-        <label class="lbl" for="eLugar">Lugar (opcional)</label>
-        <input id="eLugar" placeholder="Ej. Mirador, cine, casa" autocomplete="off">
-      </div>
-      <div class="input-field">
-        <label class="lbl" for="eDesc">Detalles (opcional)</label>
-        <textarea id="eDesc" placeholder="Ej. Llevo flores, playlist y tu chocolate favorito" style="min-height:86px"></textarea>
-      </div>
-      <button class="btn" type="button" onclick="agregarEvento()">Guardar evento</button>
-      <div id="msgE" class="msg" aria-live="polite"></div>
-      <div class="hint"><b>Dos tipos:</b> <b>En la página</b> lo vemos los dos siempre. <b>Solo en este dispositivo</b> es tu borrador. Para compartirlo usa <b>WhatsApp</b> o <b>Google Calendar</b>.</div>
-    </div>
-  </section>
-
-  <section id="secIdeas" style="display:none" aria-label="Ideas y mensajes">
-    <div id="listaIdeas"></div>
-    <div class="form">
-      <h2>Dejar una idea o mensaje</h2>
-      <p>Este es tu espacio. Deja una idea para una cita, una sugerencia para el blog o un mensaje bonito.</p>
-      <div class="form-grid-2">
-        <div class="input-field">
-          <label class="lbl" for="sNombre">Tu nombre</label>
-          <input id="sNombre" placeholder="Tu nombre (opcional)" autocomplete="off">
-        </div>
-        <div class="input-field">
-          <label class="lbl" for="sTipo">Tipo</label>
-          <select id="sTipo">
-            <option value="Mensaje bonito">Mensaje bonito</option>
-            <option value="Idea para cita">Idea para cita</option>
-            <option value="Sugerencia">Sugerencia</option>
-            <option value="Plan a futuro">Plan a futuro</option>
-          </select>
-        </div>
-      </div>
-      <div class="input-field">
-        <label class="lbl" for="sTexto">Tu mensaje</label>
-        <textarea id="sTexto" placeholder="Escribe aquí con el corazón..."></textarea>
-      </div>
-      <button class="btn" type="button" onclick="agregarIdea()">Guardar mensaje</button>
-      <div id="msgS" class="msg" aria-live="polite"></div>
-      <div class="hint">Si quieres que quede <b>fijo en la página para los dos</b>, mándamelo por <b>WhatsApp</b> y yo lo publico.</div>
-    </div>
-  </section>
-
-  <section id="secMusica" style="display:none" aria-label="Nuestra música">
-    <div id="listaMus"></div>
-    <div class="form">
-      <h2>Dedicar una canción de Spotify</h2>
-      <p>Pega el enlace de Spotify, por ejemplo https://open.spotify.com/track/...</p>
-      <div class="form-grid-2">
-        <div class="input-field">
-          <label class="lbl" for="mLink">Enlace de Spotify</label>
-          <input id="mLink" placeholder="Pega aquí el enlace" autocomplete="off" inputmode="url">
-        </div>
-        <div class="input-field">
-          <label class="lbl" for="mNota">Dedicatoria (opcional)</label>
-          <input id="mNota" placeholder="Ej. Nuestra canción de los viernes" autocomplete="off">
-        </div>
-      </div>
-      <button class="btn" type="button" onclick="agregarMusica()">Guardar canción</button>
-      <div id="msgM" class="msg" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <section id="secPlanes" style="display:none" aria-label="Planes a futuro">
-    <div class="ruleta-card">
-      <div class="ruleta-header">
-        <h3>Ruleta de citas: ¿qué hacemos hoy?</h3>
-        <p>Deja que el azar elija uno de los planes pendientes de nuestra lista.</p>
-      </div>
-      <div class="ruleta-display" id="ruletaDisplay">Toca el botón para girar la ruleta</div>
-      <div class="ruleta-acciones">
-        <button class="btn" type="button" id="btnGirarRuleta" onclick="girarRuleta()">Girar ruleta</button>
-        <button class="pill" type="button" id="btnAgendarRuleta" style="display:none" onclick="agendarPlanRuleta()">Agendar esta cita</button>
-      </div>
-    </div>
-
-    <div class="form" style="margin-top:0;margin-bottom:1.5rem">
-      <h2>Nuestros planes y sueños</h2>
-      <p>Marca cada plan cuando lo cumplamos o pásalo directo a eventos cuando tenga fecha.</p>
       <div class="plan-bar" aria-hidden="true"><i id="planBarFill"></i></div>
       <div class="plan-prog" id="planProg"></div>
-      <label class="lbl" for="pNuevo">Agregar otro plan</label>
-      <div class="row2" style="margin-top:.4rem">
-        <div style="flex:3 1 220px"><input id="pNuevo" placeholder="Ej. Picnic viendo el atardecer" autocomplete="off"></div>
-        <div style="flex:1 1 130px;display:flex"><button class="btn" type="button" style="width:100%" onclick="agregarPlan()">Añadir plan</button></div>
-      </div>
-      <div id="msgP" class="msg" aria-live="polite"></div>
-    </div>
-    <div class="plan-filtros" role="group" aria-label="Filtrar planes">
-      <button class="plan-filtro-btn activo" type="button" data-fplan="todos" onclick="setFiltroPlanes('todos')">Todos</button>
-      <button class="plan-filtro-btn" type="button" data-fplan="gratis" onclick="setFiltroPlanes('gratis')">Planes gratis</button>
-      <button class="plan-filtro-btn" type="button" data-fplan="pendientes" onclick="setFiltroPlanes('pendientes')">Por cumplir</button>
-    </div>
-    <div id="listaPlanes"></div>
-  </section>
 
-  <section id="secCartas" style="display:none" aria-label="Cartas para ti">
-    <div class="frasco-card">
-      <h2>Frasco de razones por las que te amo</h2>
-      <p>Para los días en que quieras recordar por qué eres mi persona favorita. Saca un papelito cuando quieras.</p>
-      <div id="frascoDisplay" class="frasco-papelito">
-        <span class="frasco-num" id="frascoNum">Razón de amor</span>
-        <div class="frasco-texto" id="frascoTexto">Toca el botón para sacar un papelito del frasco.</div>
+      <div class="plan-filtros" role="group" aria-label="Filtrar planes">
+        <button class="plan-filtro-btn activo" type="button" data-fplan="todos" onclick="setFiltroPlanes('todos')">Todos</button>
+        <button class="plan-filtro-btn" type="button" data-fplan="gratis" onclick="setFiltroPlanes('gratis')">Planes gratis</button>
+        <button class="plan-filtro-btn" type="button" data-fplan="pendientes" onclick="setFiltroPlanes('pendientes')">Por cumplir</button>
       </div>
-      <div class="frasco-acciones">
-        <div style="display:flex;gap:.65rem;flex-wrap:wrap">
-          <button class="btn" type="button" onclick="sacarRazon()">Sacar un papelito</button>
-          <button class="pill" type="button" style="background-color:var(--papel);color:var(--papel-ink);font-weight:700" onclick="descargarPostalRazon()">Guardar postal</button>
+
+      <details class="form-toggle" style="margin-top:0;margin-bottom:1.5rem">
+        <summary>Agregar otro plan a la lista</summary>
+        <div class="form" style="margin-top:1rem">
+          <label class="lbl" for="pNuevo">Nuevo plan</label>
+          <div class="row2" style="margin-top:.4rem">
+            <div style="flex:3 1 220px"><input id="pNuevo" placeholder="Ej. Picnic viendo el atardecer" autocomplete="off"></div>
+            <div style="flex:1 1 130px;display:flex"><button class="btn" type="button" style="width:100%" onclick="agregarPlan()">Añadir plan</button></div>
+          </div>
+          <div id="msgP" class="msg" aria-live="polite"></div>
         </div>
-        <div class="frasco-contador" id="frascoContador">50 razones guardadas para ti</div>
+      </details>
+
+      <div id="listaPlanes"></div>
+    </section>
+
+    <section id="secEventos" style="display:none" aria-label="Eventos">
+      <div id="listaEv"></div>
+      <details class="form-toggle" id="detailsFormEvento">
+        <summary>Agendar nueva cita o evento</summary>
+        <div class="form" style="margin-top:1rem">
+          <h2>Agendar cita o evento</h2>
+          <p>Crea citas, aniversarios o salidas. Se guardan aquí y puedes enviarlos a Google Calendar.</p>
+          <div class="form-grid-2">
+            <div class="input-field">
+              <label class="lbl" for="eTitulo">Título</label>
+              <input id="eTitulo" placeholder="Ej. Cena de aniversario" autocomplete="off">
+            </div>
+            <div class="input-field">
+              <label class="lbl" for="eFecha">Fecha</label>
+              <input id="eFecha" type="date">
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="input-field">
+              <label class="lbl" for="eHoraI">Inicia</label>
+              <input id="eHoraI" type="time" value="19:00">
+            </div>
+            <div class="input-field">
+              <label class="lbl" for="eHoraF">Termina</label>
+              <input id="eHoraF" type="time" value="21:00">
+            </div>
+          </div>
+          <div class="input-field">
+            <label class="lbl" for="eLugar">Lugar (opcional)</label>
+            <input id="eLugar" placeholder="Ej. Mirador, cine, casa" autocomplete="off">
+          </div>
+          <div class="input-field">
+            <label class="lbl" for="eDesc">Detalles (opcional)</label>
+            <textarea id="eDesc" placeholder="Ej. Llevo flores, playlist y tu chocolate favorito" style="min-height:86px"></textarea>
+          </div>
+          <button class="btn" type="button" onclick="agregarEvento()">Guardar evento</button>
+          <div id="msgE" class="msg" aria-live="polite"></div>
+          <div class="hint"><b>Dos tipos:</b> <b>En la página</b> lo vemos los dos siempre. <b>Solo en este dispositivo</b> es tu borrador. Para compartirlo usa <b>WhatsApp</b> o <b>Google Calendar</b>.</div>
+        </div>
+      </details>
+    </section>
+
+    <section id="secLugares" style="display:none" aria-label="Nuestros lugares en Bogotá">
+      <div class="lugares-head">
+        <div>
+          <p style="margin-top:0">Sitios donde ya dejamos recuerdos y rincones pendientes por descubrir juntos. Toca el estado para marcar un lugar como visitado.</p>
+        </div>
+        <div class="plan-filtros" style="margin-bottom:0" role="group" aria-label="Filtrar lugares">
+          <button class="plan-filtro-btn activo" type="button" data-flugar="todos" onclick="setFiltroLugares('todos')">Todos</button>
+          <button class="plan-filtro-btn" type="button" data-flugar="visitado" onclick="setFiltroLugares('visitado')">Ya fuimos</button>
+          <button class="plan-filtro-btn" type="button" data-flugar="pendiente" onclick="setFiltroLugares('pendiente')">Por visitar</button>
+        </div>
       </div>
-    </div>
-
-    <div class="cartas-intro">
-      <h2>Cartas: Abrir cuando...</h2>
-      <p>Sobres guardados para momentos exactos. Abre cada uno cuando llegue su día.</p>
-    </div>
-    <div class="cartas-grid" id="listaCartas"></div>
-
-    <div id="cartaVisor" role="dialog" aria-modal="false" aria-labelledby="cvTitulo">
-      <div class="visor-inner">
-        <div class="visor-bar">
-          <div class="carta-para" style="margin-bottom:0">Para: Cindy</div>
-          <div class="visor-tools">
-            <button class="vbtn sec" type="button" onclick="ajustarLetraVisor(-1)" aria-label="Reducir tamaño de letra">A-</button>
-            <button class="vbtn sec" type="button" onclick="ajustarLetraVisor(1)" aria-label="Aumentar tamaño de letra">A+</button>
-            <button class="vbtn" type="button" id="btnZenCarta" onclick="toggleZen('cartaVisor','btnZenCarta')">Modo lectura</button>
+      <div class="lugares-grid" id="lugaresGrid"></div>
+      <details class="lugar-add-details">
+        <summary>Añadir un nuevo lugar nuestro</summary>
+        <div class="lugar-add-form">
+          <input id="lNombre" placeholder="Nombre del lugar (ej. Parque de los Novios)" autocomplete="off">
+          <input id="lZona" placeholder="Zona o barrio (ej. Chapinero, Centro)" autocomplete="off">
+          <textarea id="lNota" class="full" placeholder="Recuerdo o plan que queremos hacer ahí..." style="min-height:74px"></textarea>
+          <div class="full">
+            <button class="btn" type="button" onclick="agregarLugar()">Guardar lugar</button>
+            <div id="msgLugar" class="msg" aria-live="polite"></div>
           </div>
         </div>
-        <h2 id="cvTitulo"></h2>
-        <div class="fecha-v" id="cvCuando"></div>
-        <div class="texto" id="cvTexto"></div>
-        <div class="carta-firma">Con todo mi amor,<br>Antonio</div>
-        <button class="cerrar" type="button" onclick="cerrarCarta()">Doblar y guardar carta</button>
-      </div>
-    </div>
+      </details>
+    </section>
+  </div>
+</div>
 
-    <div class="form">
-      <h2>Escribir una nueva carta</h2>
-      <p>Crea un sobre nuevo para una ocasión especial.</p>
-      <div class="form-grid-2">
-        <div class="input-field">
-          <label class="lbl" for="cTitulo">Ocasión o título</label>
-          <input id="cTitulo" placeholder="Ej. Abrir cuando cumplamos 6 meses" autocomplete="off">
-        </div>
-        <div class="input-field">
-          <label class="lbl" for="cEmoji">Etiqueta breve (opcional)</label>
-          <input id="cEmoji" placeholder="Ej. Carta especial" value="Carta">
-        </div>
-      </div>
-      <div class="input-field">
-        <label class="lbl" for="cTexto">Contenido de la carta</label>
-        <textarea id="cTexto" placeholder="Escribe aquí con todo tu corazón..."></textarea>
-      </div>
-      <button class="btn" type="button" onclick="agregarCarta()">Sellar y guardar sobre</button>
-      <div id="msgC" class="msg" aria-live="polite"></div>
+<!-- MODALES GLOBALES (ALBUM + LIGHTBOX) -->
+<div id="modalAlbum" class="modal-album" role="dialog" aria-modal="true" aria-label="Nuestro Álbum de Recuerdos" style="display:none" onclick="cerrarModalAlbumSiFondo(event)">
+  <div class="modal-album-header">
+    <div class="modal-album-titulos">
+      <h2 class="modal-album-titulo">Nuestro álbum de fotos</h2>
+      <p class="modal-album-sub">Toca cualquier foto para ampliarla con su recuerdo.</p>
     </div>
-  </section>
+    <div class="modal-album-acciones">
+      <button class="modal-album-btn-add" onclick="abrirSelectorNuevaFoto()" type="button">Añadir foto</button>
+      <button class="modal-album-btn-cerrar" onclick="cerrarModalAlbum()" aria-label="Cerrar álbum" type="button">Cerrar</button>
+    </div>
+  </div>
+  <div class="modal-album-body">
+    <div class="album-grid" id="albumGrid"></div>
+  </div>
+  <input type="file" id="inputNuevaFoto" accept="image/*" style="display:none" onchange="subirFotoDirecta(this)">
+</div>
 
+<div id="lightbox" onclick="cerrarFoto()" role="dialog" aria-modal="true" aria-label="Visor de fotografía">
+  <button class="lightbox-close-btn" type="button" onclick="cerrarFoto()" aria-label="Cerrar visor">Cerrar</button>
+  <button class="lightbox-nav-btn lb-prev" type="button" onclick="cambiarFotoLightbox(-1);event.stopPropagation()" aria-label="Foto anterior" title="Foto anterior">Anterior</button>
+  <div class="lightbox-wrap" onclick="event.stopPropagation()">
+    <img id="lightboxImg" src="foto-14-11-2026.jpg" alt="Recuerdo ampliado">
+    <div class="lightbox-info">
+      <div class="lightbox-title" id="lbTitle"></div>
+      <div class="lightbox-date" id="lbDate"></div>
+      <div class="lightbox-desc" id="lbDesc"></div>
+    </div>
+  </div>
+  <button class="lightbox-nav-btn lb-next" type="button" onclick="cambiarFotoLightbox(1);event.stopPropagation()" aria-label="Foto siguiente" title="Foto siguiente">Siguiente</button>
+</div>
+
+<div class="wrap">
   <div class="nube-footer-box">
     <span class="nube" id="nubeEstado">Guardado en esta página y en este dispositivo</span>
     <div class="nube-wrap">
@@ -3079,7 +3256,7 @@ function toggleNube(id, btn){
     const nube = document.getElementById('nubeInfo');
     const src = document.getElementById(id);
     const txt = src? src.textContent.trim() : '';
-    document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('activo'));
+    document.querySelectorAll('.tbtn,.fact-btn').forEach(b=>b.classList.remove('activo'));
     if(nubeAbiertaId===id){
       nube.style.display='none'; nubeAbiertaId=null; return;
     }
@@ -3568,38 +3745,80 @@ document.addEventListener('keydown', (e) => {
 
 actualizarBadgeAlbum();
 
-// --- TABS con hash (sin sticky, se va al hacer scroll) ---
+// --- NAVEGACION DE 4 VISTAS PRINCIPALES + SUB-SECCIONES ---
+const VISTAS_MAP = {
+  inicio: {vista:'vistaInicio', nav:'navInicio'},
+  poemas: {vista:'vistaLecturas', nav:'navLecturas', sec:'secPoemas', tab:'tabPoemas'},
+  cartas: {vista:'vistaLecturas', nav:'navLecturas', sec:'secCartas', tab:'tabCartas'},
+  nosotros: {vista:'vistaNosotros', nav:'navNosotros', sec:'secNosotros', tab:'tabNosotros'},
+  ideas: {vista:'vistaNosotros', nav:'navNosotros', sec:'secIdeas', tab:'tabIdeas'},
+  musica: {vista:'vistaNosotros', nav:'navNosotros', sec:'secMusica', tab:'tabMusica'},
+  planes: {vista:'vistaSalidas', nav:'navSalidas', sec:'secPlanes', tab:'tabPlanes'},
+  eventos: {vista:'vistaSalidas', nav:'navSalidas', sec:'secEventos', tab:'tabEventos'},
+  lugares: {vista:'vistaSalidas', nav:'navSalidas', sec:'secLugares', tab:'tabLugares'}
+};
+let vistaActualKey = 'inicio';
+
 function mostrar(cual){
-  const secs={poemas:'secPoemas',eventos:'secEventos',ideas:'secIdeas',musica:'secMusica',planes:'secPlanes',cartas:'secCartas'};
-  let activeSec = null;
-  Object.entries(secs).forEach(([k,id])=>{
-    const s=document.getElementById(id);
-    if(!s) return;
-    const show=(k===cual);
-    s.style.display=show?'block':'none';
-    if(show){
-      activeSec = s;
-      s.classList.remove('fade');
-      void s.offsetWidth;
-      s.classList.add('fade');
+  const cfg = VISTAS_MAP[cual] || VISTAS_MAP.inicio;
+  const key = VISTAS_MAP[cual] ? cual : 'inicio';
+  const cambioVista = (vistaActualKey !== key);
+  vistaActualKey = key;
+
+  ['vistaInicio','vistaLecturas','vistaNosotros','vistaSalidas'].forEach(id => {
+    const el = document.getElementById(id);
+    if(!el) return;
+    const show = (id === cfg.vista);
+    el.style.display = show ? 'block' : 'none';
+    if(show && cambioVista){
+      el.classList.remove('fade');
+      void el.offsetWidth;
+      el.classList.add('fade');
     }
   });
-  document.getElementById('tabPoemas').classList.toggle('activo', cual==='poemas');
-  document.getElementById('tabEventos').classList.toggle('activo', cual==='eventos');
-  document.getElementById('tabIdeas').classList.toggle('activo', cual==='ideas');
-  const tm=document.getElementById('tabMusica'); if(tm) tm.classList.toggle('activo', cual==='musica');
-  const tp=document.getElementById('tabPlanes'); if(tp) tp.classList.toggle('activo', cual==='planes');
-  const tc=document.getElementById('tabCartas'); if(tc) tc.classList.toggle('activo', cual==='cartas');
-  if(('#'+cual)!==location.hash){ history.replaceState(null,'','#'+cual); }
-  const btnActivo=document.getElementById('tab'+cual.charAt(0).toUpperCase()+cual.slice(1));
-  if(btnActivo && btnActivo.scrollIntoView){ try{ btnActivo.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'}); }catch(e){} }
-  if(cual==='eventos') pintarEv();
-  if(cual==='ideas') pintarIdeas();
-  if(cual==='musica') pintarMusica();
-  if(cual==='planes') pintarPlanes();
-  if(cual==='cartas') pintarCartas();
+
+  ['navInicio','navLecturas','navNosotros','navSalidas'].forEach(id => {
+    const b = document.getElementById(id);
+    if(b) b.classList.toggle('activo', id === cfg.nav);
+  });
+
+  if(cfg.sec){
+    const grupos = {
+      vistaLecturas: ['secPoemas','secCartas'],
+      vistaNosotros: ['secNosotros','secIdeas','secMusica'],
+      vistaSalidas: ['secPlanes','secEventos','secLugares']
+    };
+    const tabsGrupos = {
+      vistaLecturas: ['tabPoemas','tabCartas'],
+      vistaNosotros: ['tabNosotros','tabIdeas','tabMusica'],
+      vistaSalidas: ['tabPlanes','tabEventos','tabLugares']
+    };
+    (grupos[cfg.vista] || []).forEach(id => {
+      const s = document.getElementById(id);
+      if(s) s.style.display = (id === cfg.sec) ? 'block' : 'none';
+    });
+    (tabsGrupos[cfg.vista] || []).forEach(id => {
+      const t = document.getElementById(id);
+      if(t) t.classList.toggle('activo', id === cfg.tab);
+    });
+  }
+
+  if(('#' + key) !== location.hash){ history.replaceState(null, '', '#' + key); }
+  if(key === 'eventos') pintarEv();
+  if(key === 'ideas') pintarIdeas();
+  if(key === 'musica') pintarMusica();
+  if(key === 'planes') pintarPlanes();
+  if(key === 'cartas') pintarCartas();
+  if(key === 'lugares') pintarLugares();
+  if(cambioVista && window.scrollY > 180){
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
 }
-(function initTab(){ const h=(location.hash||'').replace('#',''); if(['poemas','eventos','ideas','musica','planes','cartas'].includes(h)) mostrar(h); })();
+(function initTab(){
+  const h = (location.hash || '').replace('#', '');
+  if(VISTAS_MAP[h]) mostrar(h);
+  else mostrar('inicio');
+})();
 
 // --- EVENTOS FIJOS EN LA PÁGINA (los ve todo el mundo) ---
 // Para fijar uno para siempre, dime "fija este evento: ..." y yo lo agrego aquí y lo publico 
@@ -3871,7 +4090,7 @@ function planAEvento(titulo){
     const et=document.getElementById('eTitulo'); if(et) et.value=titulo;
     const ed=document.getElementById('eDesc'); if(ed&&!ed.value) ed.value='De nuestra lista de planes a futuro: '+titulo;
     toast('msgE','Listo para agendar “'+titulo+'”. Elige fecha y guarda.');
-    const form=document.querySelector('#secEventos .form'); if(form) form.scrollIntoView({behavior:'smooth',block:'start'});
+    const det=document.getElementById('detailsFormEvento'); if(det) det.open=true; const form=document.querySelector('#secEventos .form'); if(form) form.scrollIntoView({behavior:'smooth',block:'start'});
     if(et) et.focus({preventScroll:true});
   },80);
 }
@@ -4134,7 +4353,7 @@ function agregarCarta(){
 
 // --- GESTOS SWIPE ENTRE PESTAÑAS ---
 (function initSwipeGestures(){
-  const TABS_ORDEN = ['poemas', 'eventos', 'ideas', 'musica', 'planes', 'cartas'];
+  const TABS_ORDEN = ['inicio', 'poemas', 'nosotros', 'planes'];
   let touchStartX = 0, touchStartY = 0, touchStartTime = 0;
 
   document.addEventListener('touchstart', (e) => {

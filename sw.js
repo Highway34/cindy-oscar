@@ -1,5 +1,5 @@
 /* SW mínimo para permitir Instalar / Añadir a inicio */
-const CACHE = 'rincon-v37'; // v37: cambiar nombre a Antonio en todo el blog
+const CACHE = 'rincon-v38'; // v38: reorganización limpia en 4 vistas principales y formularios colapsables
 self.addEventListener('install', e => {
   self.skipWaiting();
 });
