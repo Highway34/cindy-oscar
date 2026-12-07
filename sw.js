@@ -1,5 +1,5 @@
 /* SW mínimo para permitir Instalar / Añadir a inicio */
-const CACHE = 'rincon-v38'; // v38: reorganización limpia en 4 vistas principales y formularios colapsables
+const CACHE = 'rincon-v39'; // v39: grano de papel editorial, revelado 35mm, scroll-reveal escalonado y paralaje sutil
 self.addEventListener('install', e => {
   self.skipWaiting();
 });
